@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#125d4b">
+  <title>Atelier VSM</title>
+  <link rel="stylesheet" href="atelier.css">
+  <script src="modele.js" defer></script>
+  <script src="carte.js" defer></script>
+  <script src="atelier.js" defer></script>
+</head>
+<body>
+  <header class="appbar">
+    <div class="bar-inner">
+      <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 8h9v6H4zM19 18h9v6h-9zM13 11h8v7M8 14v7h11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg></span>Atelier <b>VSM</b></div>
+      <nav class="bar-actions" aria-label="Gestion du projet">
+        <button data-action="nouveau"><i data-icon="plus"></i>Nouveau</button>
+        <button data-action="importer"><i data-icon="import"></i>Importer</button>
+        <button data-action="save" class="bordered"><i data-icon="save"></i>Enregistrer<span class="wide"> le projet</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <section class="project-head">
+      <div>
+        <div class="eyebrow"><span class="status-line"></span> État actuel <span id="demo-label" class="demo">Exemple fictif</span></div>
+        <h1 id="project-name"></h1>
+        <div id="project-meta" class="meta"></div>
+      </div>
+      <div class="approval"><span id="state" class="status"></span><button data-action="valider" class="primary"><i data-icon="check"></i>Valider la carte</button></div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <div id="issues" class="issues" role="alert" hidden></div>
+    <section class="stats" aria-label="Indicateurs Lean" id="stats"></section>
+    <section class="work">
+      <div class="workbar">
+        <nav class="view-switch" aria-label="Vue du projet">
+          <button data-view="carte" aria-pressed="true"><i data-icon="map"></i>Cartographie</button>
+          <button data-view="donnees" aria-pressed="false"><i data-icon="table"></i>Données</button>
+        </nav>
+        <div id="tools-map" class="map-actions">
+          <div class="zoom"><button aria-label="Réduire la carte" data-action="moins">−</button><button id="zoom-value" title="Ajuster à la largeur" data-action="ajuster">100 %</button><button aria-label="Agrandir la carte" data-action="plus">+</button></div>
+          <button data-action="export" class="bordered"><i data-icon="download"></i>Exporter</button>
+        </div>
+      </div>
+      <div id="map-panel">
+        <div id="map-scroll" tabindex="0" aria-label="Aperçu de la cartographie"></div>
+        <div class="legend"><span><b class="line-sample"></b>Flux physique</span><span><b class="line-sample info"></b>Information</span><span><b class="triangle">△</b>Stock en unités</span><span>n.r. = non renseigné</span></div>
+      </div>
+      <div id="data-panel" hidden>
+        <nav id="editor-tabs" aria-label="Données à modifier">
+          <button data-tab="etapes">Étapes</button><button data-tab="projet">Projet et sortie</button><button data-tab="flux">Flux d’information</button>
+        </nav>
+        <div id="editor"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-head"><h2 id="import-title">Importer les données</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>
+    <p>Le JSON ouvre un projet complet. Un tableau CSV ou Excel crée un projet à partir de ses étapes, dans l’ordre des lignes.</p>
+    <label class="filepick" for="import-file"><i data-icon="import"></i><span id="file-caption">Choisir un fichier JSON, CSV ou TSV</span></label>
+    <input id="import-file" class="sr" type="file" accept=".json,.csv,.tsv,.txt,application/json,text/csv">
+    <label class="field">Ou coller les données<textarea id="source" rows="7" spellcheck="false" placeholder="Coller le JSON ou le tableau avec ses en-têtes…"></textarea></label>
+    <div class="models"><span>Modèles</span><button data-action="modele-json">Projet JSON</button><button data-action="modele-csv">Étapes CSV</button></div>
+    <div id="import-error" class="error" role="alert"></div>
+    <div class="dialog-actions"><button data-close class="bordered">Annuler</button><button data-action="lire" class="primary">Importer pour vérification</button></div>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-head"><h2 id="export-title">Exporter la carte</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>
+    <p id="export-status"></p>
+    <div class="export-options">
+      <button data-action="svg" class="bordered"><i data-icon="download"></i> Télécharger le SVG</button>
+      <button data-action="print" class="bordered"><i data-icon="print"></i> Imprimer / PDF</button>
+    </div>
+    <div class="dialog-actions"><button data-close class="bordered">Fermer</button></div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-head"><h2 id="confirm-title">Confirmer</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions"><button data-close class="bordered">Annuler</button><button id="confirm-ok" class="primary">Continuer</button></div>
+  </dialog>
+  <div id="print-area"></div>
+</body>
+</html>

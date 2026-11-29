@@ -1,0 +1,355 @@
+"use strict";
+
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const icons = {
+    plus: "M12 5v14M5 12h14", import: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5", save: "M4 4h13l3 3v13H4zM8 4v6h8V4M8 20v-6h8v6",
+    check: "m5 12 4 4L19 6", map: "M3 4h7v5H3zM14 15h7v5h-7zM10 6h7v9M6 9v9h8",
+    table: "M3 4h18v16H3zM3 9h18M9 9v11M3 14h18", download: "M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4",
+    print: "M7 8V3h10v5M7 17H3V9h18v8h-4M7 14h10v7H7z", time: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7v5l3 2",
+    wait: "M6 3h12M6 21h12M7 3c0 6 3 6 5 9-2 3-5 3-5 9m10-18c0 6-3 6-5 9 2 3 5 3 5 9",
+    va: "m3 13 5 4 11-11M15 6h4v4", takt: "M2 13h5l3-8 4 14 3-9 2 3h3",
+    up: "M12 19V5m-6 6 6-6 6 6", down: "M12 5v14m-6-6 6 6 6-6",
+    trash: "M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"
+  };
+  function el(tag, attrs = {}, value = "") {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== undefined) node.setAttribute(k, v);
+    if (value !== "") node.textContent = value;
+    return node;
+  }
+  function icone(key) {
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    for (const [k, v] of Object.entries({viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 1.65, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true"})) svg.setAttribute(k, v);
+    path.setAttribute("d", icons[key]); svg.append(path);
+    return svg;
+  }
+  for (const place of $$("[data-icon]")) place.append(icone(place.dataset.icon));
+  function button(label, action, classe = "", icon = "") {
+    const b = el("button", {"data-action": action, class: classe, type: "button"});
+    if (icon) b.append(icone(icon));
+    b.append(document.createTextNode(label));
+    return b;
+  }
+  function iconButton(label, action, icon, disabled = false) {
+    const b = button("", action, action.includes("supprimer") ? "danger bordered" : "bordered", icon);
+    b.title = label; b.setAttribute("aria-label", label); b.disabled = disabled; return b;
+  }
+
+  let p = Modele.charger(Modele.exemple);
+  let selection = p.etapes[0].id, vue = "carte", onglet = "etapes";
+  let valide = false, modifie = false, demo = true, erreursVisibles = false;
+  let zoom = 1, timer = 0;
+  const notes = $("#notice"), editeur = $("#editor");
+  function annonce(message) {
+    notes.textContent = message;
+    notes.hidden = !message;
+    clearTimeout(timer);
+    if (message) timer = setTimeout(() => { notes.hidden = true; }, 6500);
+  }
+  function signaler() {
+    modifie = true; valide = false; $("#print-area").replaceChildren();
+  }
+  function titre() { return p.nom.trim() || "Projet sans titre"; }
+  function erreurs() {
+    const section = $("#issues");
+    const liste = erreursVisibles ? Modele.problemes(p) : [];
+    section.replaceChildren(); section.hidden = !liste.length;
+    if (!liste.length) return;
+    section.append(el("strong", {}, "À corriger avant validation"));
+    const ul = el("ul"); liste.forEach(s => ul.append(el("li", {}, s)));
+    section.append(ul, button("Ouvrir les données", "corriger"));
+  }
+  function entete() {
+    $("#project-name").textContent = titre();
+    document.title = titre() + " · Atelier VSM";
+    $("#demo-label").hidden = !demo;
+    const plural = (n, un, plusieurs) => n + " " + (n === 1 ? un : plusieurs);
+    $("#project-meta").textContent = plural(p.etapes.length, "étape", "étapes") + "   ·   " + plural(p.flux_information.length, "flux d’information", "flux d’information");
+    $("#state").textContent = valide ? "Validée" : "À valider";
+    $("#state").classList.toggle("ok", valide);
+    $("[data-action=valider]").disabled = valide;
+    const i = Modele.indicateurs(p), stats = $("#stats");
+    stats.replaceChildren();
+    const liste = [
+      ["time", "Temps de traversée", Modele.duree(i.traversee), "Cycles + attentes déclarées"],
+      ["wait", "Temps d’attente", Modele.duree(i.attente === null ? null : 60 * i.attente), "Attentes en amont et en sortie"],
+      ["va", "Temps à valeur ajoutée", Modele.duree(i.va), "Somme des durées déclarées"],
+      ["takt", "Takt time", Modele.valeur(i.takt, "s/u."), "Temps disponible / demande"]
+    ];
+    for (const [icon, label, valeur, aide] of liste) {
+      const card = el("div", {class: "metric"}), name = el("span", {class: "metric-label"});
+      name.append(icone(icon), document.createTextNode(label));
+      card.append(name, el("strong", {}, valeur), el("small", {}, aide));
+      stats.append(card);
+    }
+    erreurs();
+  }
+  function taille() {
+    const svg = $("#map-scroll svg");
+    if (!svg || vue !== "carte") return;
+    const w = Number(svg.getAttribute("width"));
+    const base = Math.max($("#map-scroll").clientWidth, Math.min(w, Math.max(760, w * .77)));
+    svg.style.width = Math.round(base * zoom) + "px";
+    $("#zoom-value").textContent = Math.round(zoom * 100) + " %";
+    $("[data-action=moins]").disabled = zoom <= .35;
+    $("[data-action=plus]").disabled = zoom >= 2.5;
+  }
+  function carte() {
+    $("#map-scroll").replaceChildren(Carte.dessiner(p));
+    taille();
+  }
+  function afficher(focusKey) {
+    $("#map-panel").hidden = vue !== "carte"; $("#tools-map").hidden = vue !== "carte";
+    $("#data-panel").hidden = vue !== "donnees";
+    for (const b of $$("[data-view]")) b.setAttribute("aria-pressed", b.dataset.view === vue);
+    if (vue === "carte") carte();
+    else {
+      for (const b of $$("[data-tab]")) b.setAttribute("aria-pressed", b.dataset.tab === onglet);
+      editer(focusKey);
+    }
+  }
+  function rafraichir() { entete(); afficher(); }
+  function champ(parent, cible, cle, label, options = {}) {
+    const wrap = el("label", {class: "field"}, label);
+    let input;
+    if (options.choices) {
+      input = el("select");
+      for (const [v, txt] of options.choices) input.append(el("option", {value: v}, txt));
+      if (cible[cle] && !options.choices.some(c => c[0] === cible[cle])) input.append(el("option", {value: cible[cle]}, "À vérifier · " + cible[cle]));
+    } else {
+      input = el("input", {type: options.number ? "number" : "text", placeholder: options.number ? "Non renseigné" : (options.placeholder || "")});
+      if (options.number) { input.min = 0; input.step = "any"; input.inputMode = "decimal"; }
+    }
+    input.dataset.key = cle; input.value = cible[cle] ?? "";
+    input.addEventListener(options.choices ? "change" : "input", () => {
+      if (options.number && !input.validity.valid) return;
+      const value = options.number ? (input.value === "" ? null : input.valueAsNumber) : input.value;
+      if (cible[cle] === value) return;
+      cible[cle] = value; signaler(); entete();
+      if (cle === "nom" && onglet === "etapes") {
+        const current = editeur.querySelector(".step-list [aria-current=true] .step-name");
+        if (current) current.textContent = value || "Étape à nommer";
+      }
+    });
+    if (options.number) input.addEventListener("blur", () => {
+      if (!input.validity.valid) {
+        input.value = cible[cle] ?? "";
+        annonce(label + " · saisie incorrecte. La dernière valeur valide a été conservée.");
+      }
+    });
+    wrap.append(input); parent.append(wrap);
+    return input;
+  }
+  function champs(parent, classe = "") { const div = el("div", {class: "fields " + classe}); parent.append(div); return div; }
+  function section(parent, label) {
+    const s = el("section", {class: "form-section"});
+    s.append(el("h3", {}, label)); parent.append(s); return s;
+  }
+  const transferts = {choices: Modele.transferts.map(t => [t, t])};
+  const num = {number: true};
+  function editerEtapes() {
+    const bloc = el("div", {class: "edit-layout"}), liste = el("div", {class: "step-list"}), form = el("div");
+    bloc.append(liste, form); editeur.append(bloc);
+    p.etapes.forEach((e, i) => {
+      const b = el("button", {"data-step": e.id, "aria-current": e.id === selection});
+      b.append(el("span", {class: "index"}, String(i + 1).padStart(2, "0")), el("span", {class: "step-name"}, e.nom || "Étape à nommer")); liste.append(b);
+    });
+    liste.append(button("Ajouter une étape", "ajouter-etape", "bordered", "plus"));
+    const i = p.etapes.findIndex(e => e.id === selection);
+    if (i < 0) { form.append(el("p", {class: "empty"}, "Ajoute la première étape du processus.")); return; }
+    const e = p.etapes[i], head = el("div", {class: "editor-head"}), actions = el("div", {class: "actions"});
+    actions.append(iconButton("Déplacer vers le début", "monter", "up", i === 0), iconButton("Déplacer vers la fin", "descendre", "down", i === p.etapes.length - 1), iconButton("Supprimer l’étape", "supprimer-etape", "trash"));
+    head.append(el("h3", {}, "Étape " + (i + 1)), actions); form.append(head);
+    const infos = champs(form, "two");
+    champ(infos, e, "nom", "Nom de l’étape"); champ(infos, e, "acteur", "Acteur responsable");
+    const durations = champs(form, "two"); durations.style.marginTop = "13px";
+    champ(durations, e, "cycle_s", "Temps de cycle (s / unité)", num); champ(durations, e, "va_s", "Dont valeur ajoutée (s / unité)", num);
+    const entree = section(form, "Avant cette étape"); entree.style.marginTop = "21px";
+    const box = champs(entree);
+    champ(box, e, "attente_avant_min", "Attente (min)", num); champ(box, e, "stock_avant", "Stock (unités)", num); champ(box, e, "transfert", "Mode de transfert", transferts);
+    form.append(el("p", {class: "hint"}, "Une case vide signifie « non renseigné ». Saisis 0 pour une absence observée. L’attente et le stock restent rattachés à l’étape si tu la déplaces."));
+  }
+  function editerProjet() {
+    const general = champs(section(editeur, "Identification du projet"), "two");
+    champ(general, p, "nom", "Nom du projet"); champ(general, p, "pilotage", "Pilotage / planification");
+    champ(general, p, "fournisseur", "Fournisseur"); champ(general, p, "client", "Client");
+    const rythme = champs(section(editeur, "Rythme de la demande"), "two");
+    champ(rythme, p, "minutes_disponibles_par_jour", "Temps net disponible (min / jour)", num); champ(rythme, p, "demande_par_jour", "Demande client (unités / jour)", num);
+    const out = champs(section(editeur, "Après la dernière étape"));
+    champ(out, p.sortie, "attente_min", "Attente avant livraison (min)", num); champ(out, p.sortie, "stock", "Stock de sortie (unités)", num); champ(out, p.sortie, "transfert", "Mode de transfert", transferts);
+  }
+  function editerFlux() {
+    const head = el("div", {class: "editor-head"});
+    head.append(el("h3", {}, "Flux d’information"), button("Ajouter un flux", "ajouter-flux", "bordered", "plus")); editeur.append(head);
+    const noms = {fournisseur: "Fournisseur", pilotage: "Pilotage", client: "Client"};
+    const options = [["", "Choisir…"], ...Modele.acteurs.filter(k => p[k].trim()).map(k => [k, noms[k] + " · " + p[k]]), ...p.etapes.map((e, i) => [e.id, (i + 1) + " · " + (e.nom || "Étape à nommer")])];
+    p.flux_information.forEach((f, i) => {
+      const row = el("div", {class: "flow-row", "data-row": i});
+      row.append(el("strong", {class: "flow-id"}, "F" + (i + 1)));
+      champ(row, f, "de", "Émetteur", {choices: options}); champ(row, f, "vers", "Destinataire", {choices: options}); champ(row, f, "libelle", "Information transmise");
+      const del = iconButton("Supprimer le flux F" + (i + 1), "supprimer-flux", "trash"); del.dataset.row = i; row.append(del); editeur.append(row);
+    });
+    if (!p.flux_information.length) editeur.append(el("p", {class: "empty"}, "Aucun flux d’information renseigné."));
+    editeur.append(el("p", {class: "hint"}, "Les étapes et les acteurs nommés dans « Projet et sortie » peuvent émettre ou recevoir un flux."));
+  }
+  function editer(focusKey) {
+    editeur.replaceChildren();
+    ({etapes: editerEtapes, projet: editerProjet, flux: editerFlux})[onglet]();
+    if (focusKey) editeur.querySelector(focusKey)?.focus();
+  }
+  function confirmer(titre, phrase, ok) {
+    const d = $("#confirm-dialog"); $("#confirm-title").textContent = titre; $("#confirm-message").textContent = phrase; $("#confirm-ok").textContent = ok;
+    d.returnValue = ""; d.showModal();
+    return new Promise(resolve => d.addEventListener("close", () => resolve(d.returnValue === "ok"), {once: true}));
+  }
+  function remplacer(projet, mode, sousOnglet = "etapes") {
+    p = projet; valide = false; demo = false; erreursVisibles = false; selection = p.etapes[0]?.id || "";
+    modifie = false; zoom = 1; vue = mode; onglet = sousOnglet; $("#print-area").replaceChildren(); annonce(""); rafraichir();
+  }
+  async function autoriserRemplacement() {
+    return !modifie || await confirmer("Remplacer le projet ouvert ?", "Les modifications en cours n’ont pas été enregistrées en JSON.", "Remplacer");
+  }
+  function telecharger(contenu, nom, type) {
+    const blob = new Blob([contenu], {type});
+    const url = URL.createObjectURL(blob), a = el("a", {href: url, download: nom});
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  function basename() {
+    return titre().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 100) || "projet-vsm";
+  }
+  function donneesManquantes() {
+    let total = 0;
+    for (const e of p.etapes) for (const k of Modele.mesures) if (e[k] === null) total++;
+    for (const k of ["attente_min", "stock"]) if (p.sortie[k] === null) total++;
+    return total;
+  }
+  function montrerImport() {
+    $("#source").value = ""; $("#import-file").value = ""; $("#file-caption").textContent = "Choisir un fichier JSON, CSV ou TSV"; $("#import-error").textContent = ""; $("#import-dialog").showModal();
+  }
+  $("#import-file").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const contenu = await file.text();
+      if (event.target.files[0] !== file) return;
+      $("#source").value = contenu; $("#file-caption").textContent = file.name; $("#import-error").textContent = "";
+    } catch { $("#import-error").textContent = "Lecture impossible. Essaie de coller le contenu du fichier."; }
+  });
+  function ouvrirEditeur(type, id) {
+    vue = "donnees";
+    if (type === "etape") { selection = id; onglet = "etapes"; afficher('[data-key="nom"]'); }
+    else if (type === "projet") { onglet = "projet"; afficher('[data-key="' + id + '"]'); }
+    else { onglet = "flux"; afficher('[data-row="' + Number(id) + '"] [data-key="libelle"]'); }
+  }
+  async function action(nom, cible) {
+    const i = p.etapes.findIndex(e => e.id === selection);
+    switch (nom) {
+      case "nouveau":
+        if (await autoriserRemplacement()) { remplacer(Modele.projetVide(), "donnees", "projet"); editeur.querySelector("input").focus(); }
+        break;
+      case "importer": montrerImport(); break;
+      case "lire": {
+        try {
+          const next = Modele.lire($("#source").value);
+          if (!$("#source").value.trimStart().startsWith("{") && !next.nom) next.nom = "Projet importé";
+          if (!await autoriserRemplacement()) return;
+          $("#import-dialog").close(); remplacer(next, "donnees"); modifie = true;
+          annonce("Données importées. Vérifie les étapes, les acteurs et les flux avant de valider la carte.");
+        } catch (e) { $("#import-error").textContent = e.message; }
+        break;
+      }
+      case "save":
+        telecharger(JSON.stringify(p, null, 2), basename() + ".json", "application/json;charset=utf-8"); modifie = false; annonce("Projet enregistré au format JSON."); break;
+      case "modele-json":
+        telecharger(JSON.stringify(Modele.exemple, null, 2), "exemple-pompes.json", "application/json;charset=utf-8"); break;
+      case "modele-csv": {
+        const keys = ["id", "nom", "acteur", ...Modele.mesures, "transfert"];
+        const rows = [keys.join(";"), ...Modele.exemple.etapes.map(e => keys.map(k => e[k]).join(";"))];
+        telecharger("\uFEFF" + rows.join("\r\n"), "exemple-etapes.csv", "text/csv;charset=utf-8"); break;
+      }
+      case "corriger":
+        vue = "donnees";
+        onglet = !p.nom.trim() || p.demande_par_jour === 0 || p.minutes_disponibles_par_jour === 0 ? "projet" : "etapes";
+        if (onglet === "etapes") {
+          const souci = p.etapes.find(e => !e.nom.trim() || (e.va_s !== null && e.cycle_s !== null && e.va_s > e.cycle_s));
+          if (souci) selection = souci.id;
+          else if (p.etapes.length) onglet = "flux";
+        }
+        afficher(); break;
+      case "valider": {
+        erreursVisibles = true; erreurs();
+        if (Modele.problemes(p).length) { $("#issues").scrollIntoView({block: "nearest"}); return; }
+        const n = donneesManquantes();
+        if (n && !await confirmer("Valider avec des données manquantes ?", n + " mesure(s) de temps ou de stock restent non renseignées. La carte les indiquera par « n.r. » et seuls les totaux calculables seront affichés.", "Valider la carte")) return;
+        valide = true; vue = "carte"; rafraichir(); annonce("Carte validée. L’export SVG et l’impression sont disponibles."); break;
+      }
+      case "export":
+        $("#export-status").textContent = valide ? "Le SVG conserve le diagramme vectoriel. Pour un PDF, sélectionne « Enregistrer au format PDF » dans la fenêtre d’impression." : "Valide les données du projet pour exporter la cartographie.";
+        for (const b of $$(".export-options button")) b.disabled = !valide;
+        $("#export-dialog").showModal(); break;
+      case "svg":
+        if (valide) { telecharger(new XMLSerializer().serializeToString(Carte.dessiner(p, {exporter: true})), basename() + ".svg", "image/svg+xml;charset=utf-8"); $("#export-dialog").close(); }
+        break;
+      case "print":
+        if (valide) { $("#export-dialog").close(); preparerImpression(); window.print(); }
+        break;
+      case "moins": zoom = Math.max(.35, zoom - .15); taille(); break;
+      case "plus": zoom = Math.min(2.5, zoom + .15); taille(); break;
+      case "ajuster": {
+        const box = $("#map-scroll"), svg = box.querySelector("svg");
+        zoom = 1; taille();
+        zoom = box.clientWidth / Number.parseFloat(svg.style.width); taille(); break;
+      }
+      case "ajouter-etape": {
+        let n = p.etapes.length + 1;
+        while (p.etapes.some(e => e.id === "etape-" + n)) n++;
+        const e = Modele.etapeVide("etape-" + n);
+        p.etapes.push(e); selection = e.id; signaler(); entete(); editer('[data-key="nom"]'); break;
+      }
+      case "monter":
+      case "descendre": {
+        const j = i + (nom === "monter" ? -1 : 1);
+        if (i < 0 || j < 0 || j >= p.etapes.length) break;
+        [p.etapes[i], p.etapes[j]] = [p.etapes[j], p.etapes[i]]; signaler(); rafraichir(); break;
+      }
+      case "supprimer-etape": {
+        if (i < 0) return;
+        const nb = p.flux_information.filter(f => f.de === selection || f.vers === selection).length;
+        if (!await confirmer("Supprimer cette étape ?", (p.etapes[i].nom || "L’étape") + " sera supprimée" + (nb ? " ainsi que " + nb + " flux d’information associé(s)" : "") + ".", "Supprimer")) return;
+        p.flux_information = p.flux_information.filter(f => f.de !== selection && f.vers !== selection);
+        p.etapes.splice(i, 1); selection = p.etapes[Math.min(i, p.etapes.length - 1)]?.id || ""; signaler(); rafraichir(); break;
+      }
+      case "ajouter-flux":
+        p.flux_information.push({de: "", vers: "", libelle: ""}); signaler(); entete(); editer('[data-row="' + (p.flux_information.length - 1) + '"] select'); break;
+      case "supprimer-flux":
+        if (await confirmer("Supprimer ce flux ?", "Le lien F" + (Number(cible.dataset.row) + 1) + " sera retiré de la carte.", "Supprimer")) {
+          p.flux_information.splice(Number(cible.dataset.row), 1); signaler(); rafraichir();
+        }
+        break;
+    }
+  }
+  function preparerImpression() {
+    const zone = $("#print-area"); zone.replaceChildren(valide ? Carte.dessiner(p, {exporter: true}) : el("p", {}, "Valide la carte dans Atelier VSM avant de l’imprimer."));
+  }
+  document.addEventListener("click", event => {
+    const t = event.target.closest("button,[data-type]");
+    if (!t) return;
+    if (t.matches("[data-close]")) { t.closest("dialog").close(); return; }
+    if (t.id === "confirm-ok") { $("#confirm-dialog").close("ok"); return; }
+    if (t.dataset.view) { vue = t.dataset.view; afficher(); return; }
+    if (t.dataset.tab) { onglet = t.dataset.tab; afficher(); return; }
+    if (t.hasAttribute("data-step")) { selection = t.dataset.step; editer(); return; }
+    if (t.dataset.type) { ouvrirEditeur(t.dataset.type, t.dataset.id); return; }
+    if (t.dataset.action) action(t.dataset.action, t);
+  });
+  $("#map-scroll").addEventListener("keydown", e => {
+    const g = e.target.closest("[data-type]");
+    if (g && ["Enter", " "].includes(e.key)) { e.preventDefault(); ouvrirEditeur(g.dataset.type, g.dataset.id); }
+  });
+  window.addEventListener("beforeprint", preparerImpression);
+  window.addEventListener("beforeunload", event => { if (modifie) { event.preventDefault(); event.returnValue = ""; } });
+  new ResizeObserver(taille).observe($("#map-scroll"));
+  rafraichir();
+})();
