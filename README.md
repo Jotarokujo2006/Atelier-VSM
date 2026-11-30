@@ -1,0 +1,50 @@
+# Atelier VSM
+
+Une application locale pour passer de l’enregistrement d’une réunion à une cartographie Lean validée. L’interface est en français. Le serveur Python assure la connexion, les droits d’accès, la file de transcription et la sauvegarde SQLite. L’éditeur reprend les diagrammes, indicateurs, exports JSON/SVG et l’impression PDF de `feature/vsm`.
+
+## Démarrer sous Windows
+
+Depuis le dossier du dépôt sur `main`, avec Python 3.12 installé :
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r audio/requirements.txt
+.\.venv\Scripts\python.exe serveur.py init-admin --login ilyas
+```
+
+Choisir le mot de passe au clavier. Avant la première transcription, accepter les conditions du [modèle de séparation des intervenants](https://huggingface.co/pyannote/speaker-diarization-community-1) avec un compte Hugging Face et utiliser un jeton de lecture de ce compte. Dans PowerShell 7 :
+
+```powershell
+$env:HF_TOKEN = Read-Host "Jeton Hugging Face" -MaskInput
+.\.venv\Scripts\python.exe serveur.py run
+```
+
+Ouvrir [Atelier VSM](http://127.0.0.1:8000). Le serveur lie son port à l’interface locale. La première transcription télécharge les poids des modèles. Le traitement s’effectue ensuite sur la machine. Si un environnement audio fonctionne déjà, définir `VSM_AUDIO_PYTHON` avec le chemin absolu de son exécutable Python avant de lancer le serveur. Le portail et les tests utilisent uniquement la bibliothèque standard Python et peuvent démarrer avant l’installation des modèles.
+
+## Comptes
+
+| Rôle | Accès |
+| --- | --- |
+| Administrateur | Crée les comptes depuis le portail, consulte et modifie tous les projets et relance les traitements en échec. |
+| Analyste | Charge les réunions, relance ses traitements, corrige et valide ses projets. Consulte aussi les cartes validées de l’équipe. |
+| Lecteur | Consulte et exporte les cartes validées. |
+
+Les cartes validées sont partagées avec les comptes du même atelier. Les transcriptions sont réservées au propriétaire analyste et aux administrateurs. Les mots de passe sont salés et dérivés avec PBKDF2. La session expire après douze heures ou à la déconnexion.
+
+## De l’audio à la carte
+
+1. Sélectionner un enregistrement, puis la qualité **Rapide** (small), **Équilibrée** (medium) ou **Haute précision** (large-v3). Les largeurs de faisceau sont respectivement 1, 3 et 5. Utiliser Rapide pour un premier essai sur CPU.
+2. Lancer le traitement. Le serveur exécute `audio/transcribe.py` en arrière-plan puis appelle le convertisseur sur le JSON horodaté. On peut quitter le portail et retrouver le travail après reconnexion. Les tâches en cours reprennent après redémarrage du serveur.
+3. Ouvrir la cartographie et le volet **Transcription et points à vérifier**. Le convertisseur reconnaît les formulations françaises documentées dans [CONVERSION.md](CONVERSION.md). Un entretien sans étape reconnue ouvre un brouillon vide avec sa transcription pour la saisie manuelle.
+4. Corriger les valeurs, enregistrer le brouillon ou **Valider la carte**. La validation la rend visible aux lecteurs. Réenregistrer en brouillon retire cette visibilité. Les modifications simultanées sont détectées par un numéro de révision.
+5. Exporter en SVG, en JSON ou imprimer en PDF depuis le même éditeur. Les mesures inconnues restent indiquées « n.r. ».
+
+Les données privées sont stockées dans `instance/` ou le chemin défini par `VSM_DATA`. L’audio est supprimé après conversion réussie et conservé en cas d’échec pour permettre une nouvelle tentative. Utiliser un seul processus serveur par dossier de données. Les réglages GPU et les dépendances audio figurent dans [audio/README.md](audio/README.md).
+
+## Vérifier l’intégration
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Les tests utilisent une base temporaire. Ils contrôlent les permissions et la publication et utilisent un résultat de reconnaissance déjà calculé pour tester le passage du script audio au convertisseur sans télécharger les modèles.

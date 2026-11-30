@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier VSM · Projets</title>
+  <link rel="stylesheet" href="/assets/atelier.css">
+  <link rel="stylesheet" href="/assets/portail.css">
+  <script defer src="/assets/portail.js"></script>
+</head>
+<body>
+<header class="appbar"><div class="bar-inner"><div class="brand"><span class="brandmark">↳</span>Atelier <b>VSM</b></div>
+<div class="bar-actions"><span id="identity"></span><button id="logout" hidden class="bordered">Déconnexion</button></div></div></header>
+<main class="page">
+<section id="login-pane" hidden class="access-card">
+  <h1>Connexion</h1>
+  <form id="login"><label class="field">Identifiant<input name="login" autocomplete="username" required autofocus></label>
+  <label class="field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="primary">Se connecter</button></form>
+</section>
+<div id="message" role="status" hidden class="notice"></div>
+<section id="workspace" hidden>
+  <div class="project-head"><h1>Projets VSM</h1></div>
+  <div class="workspace-grid">
+    <section id="upload-pane" class="panel" hidden><h2>Nouvelle cartographie</h2>
+      <form id="upload">
+        <label class="field">Enregistrement audio<input name="file" type="file" required accept=".wav,.mp3,.m4a,.ogg,.flac,.webm,.aac,.mp4"></label>
+        <label class="field">Qualité de transcription<select name="quality">
+          <option value="rapide">Rapide · Whisper small</option>
+          <option value="equilibree">Équilibrée · Whisper medium</option>
+          <option value="precision">Haute précision · Whisper large-v3</option>
+        </select></label>
+        <p class="hint">Les modèles plus grands demandent plus de mémoire et de temps. Taille maximale du fichier : 200 Mio.</p>
+        <button class="primary">Transcrire et créer la carte</button>
+      </form>
+    </section>
+    <section class="panel list-panel"><h2>Cartographies accessibles</h2><div id="projects"></div></section>
+  </div>
+  <details id="account-pane" hidden class="panel"><summary>Créer un compte</summary><form id="account">
+    <label class="field">Identifiant<input name="login" required pattern="[A-Za-z0-9_.\-]{2,64}" autocomplete="off"></label>
+    <label class="field">Mot de passe initial<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+    <label class="field">Rôle<select name="role"><option value="lecteur">Lecteur</option><option value="analyste">Analyste</option><option value="admin">Administrateur</option></select></label>
+    <button class="bordered">Créer le compte</button>
+  </form></details>
+</section>
+</main></body></html>
