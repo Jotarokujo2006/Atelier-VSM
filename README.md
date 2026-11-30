@@ -43,6 +43,18 @@ Les données privées sont stockées dans `instance/` ou le chemin défini par `
 
 ## Vérifier l’intégration
 
+### Analyse contextuelle avec Ollama
+
+L’extraction locale rapproche les fragments voisins et affiche leurs passages horodatés dans **Transcription et points à vérifier**. Les fragments incertains restent visibles. Pour analyser aussi les corrections, les répétitions, les objectifs et les désaccords, installer Ollama et démarrer un modèle local, par exemple :
+
+```powershell
+ollama pull qwen2.5:7b
+$env:VSM_OLLAMA_MODEL = "qwen2.5:7b"
+.\.venv\Scripts\python.exe serveur.py run
+```
+
+La transcription est envoyée à Ollama sur cette machine, via le port 11434. Les propositions accompagnées de leurs sources restent à vérifier. En cas d’erreur d’Ollama ou de transcription dépassant 12 000 caractères, l’application revient aux règles locales et le signale dans le brouillon.
+
 ```powershell
 python -m unittest discover -s tests -v
 ```

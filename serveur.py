@@ -23,7 +23,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from wsgiref.simple_server import make_server
 
-from convertir_transcription import convert
+from extraction_vsm import extract
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("VSM_DATA", ROOT / "instance")).resolve()
@@ -265,7 +265,7 @@ def process_one(engine=transcribe):
             transcript = engine(job, source, Path(temp))
         transcript["source_file"] = job["name"]
         try:
-            project, notes = convert(transcript)
+            project, notes = extract(transcript)
         except ValueError as exc:
             project = {"version": 1, "nom": Path(job["name"]).stem, "etapes": []}
             notes = [str(exc), "Compléter les étapes à partir de la transcription."]
