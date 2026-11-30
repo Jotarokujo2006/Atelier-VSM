@@ -1,11 +1,10 @@
 import json
 import os
 import re
-from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, build_opener, ProxyHandler
 
-from convertir_transcription import COUNT, DURATION, convert, normalized, quantity
+from convertir_transcription import COUNT, DURATION, convert, normalized, quantity, review_only
 
 
 def literal_numbers(text):
@@ -94,7 +93,7 @@ def extract(transcript, model=None):
             if sum(len(r["text"]) for r in rows) > 12000:
                 raise ValueError("Transcription trop longue pour une seule requête.")
             facts = ollama_claims(rows, model)
-            if not isinstance(facts, list):
+            if not isinstance(facts, list) or not facts:
                 raise ValueError("Liste de faits attendue.")
             held = set()
             for fact in facts:
@@ -103,11 +102,17 @@ def extract(transcript, model=None):
                     raise ValueError("Référence de transcription invalide.")
                 sources = [rows[i-1] for i in sorted(set(ids))]
                 evidence = normalized(" ".join(r["text"] for r in sources))
+                if status not in {"actuel", "historique", "cible", "corrige", "conflit", "incertain", "hors_perimetre"}:
+                    raise ValueError("Statut de fait inconnu.")
+                if status == "actuel" and literal_numbers(phrase) and review_only(evidence):
+                    notes.append(f"Mesure à vérifier · {phrase} · {source_note(sources)}")
+                    continue
                 if not literal_numbers(phrase) <= literal_numbers(evidence):
                     notes.append(f"Mesure sans nombre correspondant dans ses sources : {phrase} · {source_note(sources)}")
                     continue
                 unit = re.search(DURATION, normalized(phrase))
-                if unit and not re.search(r"\b" + {"s":"(?:s|secondes?)", "m":"(?:min|minutes?)", "h":"(?:h|heures?)"}[unit["unit"][0]] + r"\b", evidence):
+                if unit and not any(quantity(m["number"]) == quantity(unit["number"]) and m["unit"][0] == unit["unit"][0]
+                                    for m in re.finditer(DURATION, evidence)):
                     notes.append(f"Unité absente des sources : {phrase} · {source_note(sources)}")
                     continue
                 key = re.split(rf"(?<!\w){COUNT}(?!\w)", normalized(phrase), maxsplit=1)[0].strip(" :")
@@ -126,12 +131,12 @@ def extract(transcript, model=None):
     if not used_model:
         claims = list(contextual_segments(rows))
 
-    parsed = {"source_file": transcript.get("source_file"), "segments":[{"text":text} for text,_ in claims]}
-    try:
-        project, warnings = convert(parsed)
-    except ValueError as exc:
-        project = {"version": 1, "nom": Path(transcript.get("source_file") or "Transcription").stem, "etapes": []}
-        warnings = [str(exc), "Compléter les étapes à partir de la transcription."]
+    parsed = {"source_file": transcript.get("source_file"), "segments": [
+        {"text": text, "start": sources[0].get("start", 0),
+         "end": sources[-1].get("end", sources[-1].get("start", 0))}
+        for text, sources in claims
+    ]}
+    project, warnings = convert(parsed, allow_empty=True)
     for text, sources in claims:
         notes.append(f"Source · {text} · {source_note(sources)}")
     return project, warnings + notes

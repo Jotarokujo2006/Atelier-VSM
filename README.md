@@ -45,7 +45,9 @@ Les données privées sont stockées dans `instance/` ou le chemin défini par `
 
 ### Analyse contextuelle avec Ollama
 
-L’extraction locale rapproche les fragments voisins et affiche leurs passages horodatés dans **Transcription et points à vérifier**. Les fragments incertains restent visibles. Pour analyser aussi les corrections, les répétitions, les objectifs et les désaccords, installer Ollama et démarrer un modèle local, par exemple :
+L’extraction locale rapproche les fragments voisins et affiche leurs passages horodatés dans **Transcription et points à vérifier**. Par exemple, après « Montage : cycle 4 minutes », « Non, je corrige : 3 minutes » donne un cycle de 180 secondes. Deux valeurs incompatibles sans correction explicite laissent le champ vide. Une question, un objectif ou une mesure par lot reconnus restent dans les points à vérifier. Ces règles fonctionnent sans Ollama.
+
+Pour interpréter des formulations plus libres, installer Ollama et démarrer un modèle local, par exemple :
 
 ```powershell
 ollama pull qwen2.5:7b

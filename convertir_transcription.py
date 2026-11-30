@@ -12,6 +12,10 @@ NUMBERS = dict(zip(
 NUMBERS["une"] = 1
 COUNT = r"(?:\d+(?:[.,]\d+)?|" + "|".join(NUMBERS) + r")"
 DURATION = rf"(?P<number>{COUNT})\s*(?P<unit>secondes?|minutes?|heures?|s|min|h)\b"
+CORRECTION = re.compile(
+    r"^(?:(?:non[, ]+)?(?:je corrige|je rectifie|rectification|correction)|non(?=\s*[, :]))"
+    r"\b[\s,:-]*(?:plutot\s+)?"
+)
 FLAGS = re.IGNORECASE
 ACTORS = {"fournisseur", "pilotage", "client"}
 
@@ -33,18 +37,31 @@ def seconds(match):
     return quantity(match["number"]) * multiplier
 
 
-def convert(transcript):
+def review_only(sentence):
+    """Reasons a spoken measurement cannot describe a confirmed current value."""
+    text = normalized(sentence)
+    if "?" in text or re.search(r"\b(?:est-ce que|est-ce qu')", text):
+        return "Question"
+    if re.search(r"\b(?:objectif|cible|on vise|on voudrait|a terme|auparavant|autrefois|avant on|anciennement|hier|prenait|durait|etait)\b|^avant,", text):
+        return "Objectif ou valeur historique"
+    if re.search(r"\b(?:par|pour (?:un|le|chaque))\s+lots?\b|\blot de\b", text):
+        return "Mesure par lot"
+    if re.search(r"\b(?:peut-etre|environ|a peu pres|entre|pas|jamais)\b", text):
+        return "Mesure à vérifier"
+
+
+def convert(transcript, *, allow_empty=False):
     if not isinstance(transcript, dict):
         raise ValueError("Le JSON doit contenir un objet de transcription.")
     segments = transcript.get("speaker_segments") or transcript.get("segments")
-    if not isinstance(segments, list) or not segments:
+    if not isinstance(segments, list) or (not segments and not allow_empty):
         raise ValueError("La transcription doit contenir des segments avec du texte.")
 
     project = {
         "version": 1, "nom": Path(str(transcript.get("source_file") or "Transcription")).stem,
         "fournisseur": "", "pilotage": "", "client": "", "demande_par_jour": None,
         "minutes_disponibles_par_jour": None, "etapes": [],
-        "sortie": {"attente_min": None, "stock": None},
+        "sortie": {"attente_min": None, "stock": None, "transfert": "Transfert"},
         "flux_information": [],
     }
     warnings, steps, order, pending, conflicts = [], {}, [], [], set()
@@ -74,21 +91,53 @@ def convert(transcript):
             }
         return key, steps[key]
 
-    def read_metric(name, field, match, transform):
-        _, target = step(name)
-        assign(target, field, transform(match), f"{name} · {field}")
+    def correct(target, field, value, label):
+        previous = target[field]
+        warnings.append(f"Correction · {label} : {previous} → {value}")
+        conflicts.discard((id(target), field))
+        target[field] = value
 
+    last_metric = None
+    qualifier = None
     for segment in segments:
         if not isinstance(segment, dict) or not isinstance(segment.get("text"), str):
             raise ValueError("Chaque segment doit contenir un champ text.")
         if segment.get("overlap") or segment.get("uncertain"):
+            last_metric = None
+            qualifier = None
             warnings.append(f"Segment incertain ignoré à {segment.get('start', '?')} s : {segment['text']}")
             continue
-        for sentence in re.split(r"[;\n]+|[.!?](?!\d)(?:\s+|$)", segment["text"]):
-            sentence = sentence.strip().rstrip(".!?")
+        for sentence in re.split(r"[;\n]+|(?<=[.!?])\s+", segment["text"]):
+            sentence = sentence.strip().rstrip(".!")
             text = normalized(sentence)
             if not text:
                 continue
+            antecedent, last_metric = last_metric, None
+            reason = review_only(sentence)
+            if qualifier:
+                prefix, source = qualifier
+                if segment is source or 0 <= segment.get("start", 0) - source.get("end", source.get("start", 0)) <= 3:
+                    reason = reason or prefix
+                qualifier = None
+            if text.strip(" :") in {"objectif", "cible", "auparavant", "autrefois", "hier"}:
+                qualifier = reason, segment
+                continue
+            if reason and re.search(rf"(?<!\w){COUNT}(?!\w)", text):
+                warnings.append(f"{reason} · {sentence}")
+                continue
+            marker = CORRECTION.match(text)
+            if marker:
+                sentence = sentence[marker.end():]
+                text = normalized(sentence)
+                short = re.fullmatch(DURATION, text)
+                if short and antecedent:
+                    target, field, label, previous_segment = antecedent
+                    gap = 0 if segment is previous_segment else segment.get("start", 0) - previous_segment.get("end", previous_segment.get("start", 0))
+                    if field in {"cycle_s", "va_s", "attente_avant_min", "attente_min"} and -0.2 <= gap <= 5:
+                        value = seconds(short) / (60 if field in {"attente_avant_min", "attente_min"} else 1)
+                        correct(target, field, value, label)
+                        last_metric = target, field, label, segment
+                        continue
 
             sequence = re.fullmatch(r"(?:etapes|ordre des etapes|le processus se deroule ainsi)\s*:\s*(.+)", text)
             if sequence:
@@ -152,16 +201,26 @@ def convert(transcript):
                 name = sentence[match.start(1):match.end(1)]
                 if normalized(name) in {"livraison", "la livraison", "sortie", "la sortie"} and field in {"attente_avant_min", "stock_avant"}:
                     output_field = {"attente_avant_min": "attente_min", "stock_avant": "stock"}[field]
-                    assign(project["sortie"], output_field, transform(match), name + " · " + output_field)
+                    target, field = project["sortie"], output_field
                 else:
-                    read_metric(name, field, match, transform)
+                    _, target = step(name)
+                label = f"{name} · {field}"
+                value = transform(match)
+                if marker:
+                    correct(target, field, value, label)
+                else:
+                    assign(target, field, value, label)
+                last_metric = target, field, label, segment
                 break
             else:
                 warnings.append(f"Phrase non extraite : {sentence}")
 
     project["etapes"] = [steps[k] for k in dict.fromkeys(order + list(steps))]
     if not project["etapes"]:
-        raise ValueError("Aucune étape reconnue. Utiliser « Étapes : Préparation puis Assemblage » ou les formulations du guide.")
+        message = "Aucune étape reconnue. Utiliser « Étapes : Préparation puis Assemblage » ou les formulations du guide."
+        if not allow_empty:
+            raise ValueError(message)
+        warnings.append(message)
     if len(steps) > 1 and set(order) != set(steps):
         warnings.append("L’ordre complet des étapes n’est pas explicite. Vérifier l’ordre proposé.")
 

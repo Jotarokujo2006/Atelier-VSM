@@ -81,7 +81,6 @@ class PortalTest(unittest.TestCase):
         self.assertIn("SPEAKER_00",job["transcript"])
         project = job["project"]
         self.assertEqual(project["etapes"][0]["cycle_s"],240)
-        project["sortie"]["transfert"] = "Transfert"
         update = {"project":project,"approved":True,"revision":0}
         self.assertEqual(self.request("POST",url,update,analyst)[0],200)
         self.assertEqual(self.request("POST",url,update,analyst)[0],409)
