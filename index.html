@@ -10,13 +10,25 @@
 </head>
 <body>
 <header class="appbar"><div class="bar-inner"><div class="brand"><span class="brandmark">↳</span>Atelier <b>VSM</b></div>
-<div class="bar-actions"><span id="identity"></span><button id="logout" hidden class="bordered">Déconnexion</button></div></div></header>
+<div class="bar-actions"><span id="identity"></span><button id="settings-open" hidden class="bordered">Paramètres</button><button id="logout" hidden class="bordered">Déconnexion</button></div></div></header>
 <main class="page">
 <section id="login-pane" hidden class="access-card">
   <h1>Connexion</h1>
   <form id="login"><label class="field">Identifiant<input name="login" autocomplete="username" required autofocus></label>
   <label class="field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
   <button class="primary">Se connecter</button></form>
+  <button id="register-open" class="bordered auth-link">Créer un compte</button>
+</section>
+<section id="register-pane" hidden class="access-card">
+  <h1>Créer un compte</h1>
+  <p class="hint">Le rôle Lecteur permet de consulter les cartes validées. Un administrateur peut créer un compte Analyste pour traiter des audios.</p>
+  <form id="register">
+    <label class="field">Identifiant<input name="login" required autocomplete="username"></label>
+    <label class="field">Mot de passe (12 caractères minimum)<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+    <label class="field">Confirmer le mot de passe<input name="confirmation" type="password" autocomplete="new-password" required></label>
+    <button class="primary">Créer le compte</button>
+  </form>
+  <button id="login-open" class="bordered auth-link">Retour à la connexion</button>
 </section>
 <div id="message" role="status" hidden class="notice"></div>
 <section id="workspace" hidden>
@@ -36,7 +48,19 @@
     </section>
     <section class="panel list-panel"><h2>Cartographies accessibles</h2><div id="projects"></div></section>
   </div>
-  <details id="account-pane" hidden class="panel"><summary>Créer un compte</summary><form id="account">
+</section>
+<section id="settings-pane" hidden>
+  <div class="project-head"><h1>Paramètres</h1><button id="settings-back" class="bordered">Retour aux projets</button></div>
+  <section class="panel settings-account">
+    <h2>Mon compte</h2>
+    <form id="password-change">
+      <label class="field">Mot de passe actuel<input name="current" type="password" autocomplete="current-password" required></label>
+      <label class="field">Nouveau mot de passe (12 caractères minimum)<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+      <label class="field">Confirmer le nouveau mot de passe<input name="confirmation" type="password" autocomplete="new-password" required></label>
+      <button class="primary">Changer le mot de passe</button>
+    </form>
+  </section>
+  <details id="account-pane" hidden class="panel"><summary>Créer un compte avec un rôle</summary><form id="account">
     <label class="field">Identifiant<input name="login" required pattern="[A-Za-z0-9_.\-]{2,64}" autocomplete="off"></label>
     <label class="field">Mot de passe initial<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
     <label class="field">Rôle<select name="role"><option value="lecteur">Lecteur</option><option value="analyste">Analyste</option><option value="admin">Administrateur</option></select></label>

@@ -6,6 +6,9 @@
 .panel h2 { margin-bottom:18px; }
 form { display:grid; gap:16px; }
 form button { justify-self:start; }
+.auth-link { margin-top:16px; }
+.settings-account form { max-width:520px; }
+#register-pane .hint { margin-bottom:18px; }
 form input[type=file] { padding:16px; border-style:dashed; background:#f5f8f1; }
 #message { margin:16px auto; }
 #account-pane,.evidence { margin:18px 0; }

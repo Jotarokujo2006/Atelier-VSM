@@ -31,7 +31,8 @@ if (document.querySelector("#workspace")) {
     clearTimeout(timer);
     get("identity").textContent = "";
     get("projects").replaceChildren();
-    get("workspace").hidden = get("logout").hidden = true;
+    get("workspace").hidden = get("logout").hidden = get("settings-open").hidden = true;
+    get("settings-pane").hidden = get("register-pane").hidden = true;
     get("login-pane").hidden = false;
     get("login").elements.login.focus();
   }
@@ -73,8 +74,8 @@ if (document.querySelector("#workspace")) {
   }
   async function open(user) {
     connected = true;
-    get("login-pane").hidden = true;
-    get("workspace").hidden = get("logout").hidden = false;
+    get("login-pane").hidden = get("register-pane").hidden = get("settings-pane").hidden = true;
+    get("workspace").hidden = get("logout").hidden = get("settings-open").hidden = false;
     get("identity").textContent = user.login + " · " + labels[user.role];
     get("upload-pane").hidden = user.role === "lecteur";
     get("account-pane").hidden = user.role !== "admin";
@@ -105,6 +106,45 @@ if (document.querySelector("#workspace")) {
   });
   handle("account", async data => {
     await Api.post("/api/users", Object.fromEntries(data)); get("account").reset(); notice("Compte créé.");
+  });
+  get("register-open").onclick = () => {
+    get("login").reset();
+    notice("");
+    get("login-pane").hidden = true;
+    get("register-pane").hidden = false;
+    get("register").elements.login.focus();
+  };
+  get("login-open").onclick = () => { get("register").reset(); notice(""); signedOut(); };
+  handle("register", async data => {
+    const {login, password, confirmation} = Object.fromEntries(data);
+    if (password !== confirmation) throw Error("Les mots de passe diffèrent.");
+    await Api.post("/api/register", {login, password});
+    get("register").reset();
+    signedOut();
+    get("login").elements.login.value = login;
+    get("login").elements.password.focus();
+    notice("Compte créé. Tu peux te connecter.");
+  });
+  get("settings-open").onclick = () => {
+    notice("");
+    get("workspace").hidden = true;
+    get("settings-pane").hidden = false;
+    get("settings-back").focus();
+  };
+  get("settings-back").onclick = () => {
+    get("password-change").reset();
+    get("account").reset();
+    notice("");
+    get("settings-pane").hidden = true;
+    get("workspace").hidden = false;
+    get("settings-open").focus();
+  };
+  handle("password-change", async data => {
+    const {current, password, confirmation} = Object.fromEntries(data);
+    if (password !== confirmation) throw Error("Les mots de passe diffèrent.");
+    await Api.post("/api/password", {current, password});
+    get("password-change").reset();
+    notice("Mot de passe modifié.");
   });
   get("logout").onclick = async () => {
     try { await Api.post("/api/logout"); location.replace("/"); } catch (error) { failed(error); }

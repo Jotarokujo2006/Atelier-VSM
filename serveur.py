@@ -165,6 +165,29 @@ def can_edit(user, job):
     return user["role"] == "admin" or (user["role"] == "analyste" and job["owner"] == user["id"])
 
 
+def change_password(environ, user, session):
+    data = body(environ)
+    current, password = data.get("current"), data.get("password")
+    if not isinstance(password, str) or not 12 <= len(password) <= 256:
+        raise Problem(400, "Choisir un mot de passe de 12 à 256 caractères.")
+    if not isinstance(current, str) or len(current) > 256:
+        raise Problem(400, "Mot de passe actuel incorrect.")
+    with database() as db:
+        credentials = db.execute("SELECT salt,digest FROM users WHERE id=?", (user["id"],)).fetchone()
+    digest = hash_password(current, credentials["salt"])
+    if not hmac.compare_digest(digest, credentials["digest"]):
+        raise Problem(400, "Mot de passe actuel incorrect.")
+    salt = secrets.token_bytes(16)
+    new_digest = hash_password(password, salt)
+    with database() as db:
+        changed = db.execute("UPDATE users SET salt=?,digest=? WHERE id=? AND digest=?",
+                             (salt, new_digest, user["id"], digest)).rowcount
+        if not changed:
+            raise Problem(409, "Le mot de passe a déjà changé. Réessayer.")
+        db.execute("DELETE FROM sessions WHERE user_id=? AND token<>?", (user["id"], session))
+    return json_response({})
+
+
 def visible_job(user, job_id):
     with database() as db:
         row = db.execute("SELECT * FROM jobs WHERE id=?", (job_id,)).fetchone()
@@ -330,6 +353,10 @@ def route(e):
         return file_response(path.rsplit("/", 1)[-1])
     if path == "/api/login" and method == "POST":
         return login(e)
+    if path == "/api/register" and method == "POST":
+        data = body(e)
+        create_user(data.get("login"), data.get("password"), "lecteur")
+        return json_response({}, 201)
     digest = token_hash(cookie_value(e))
     with database() as db:
         user = db.execute("SELECT u.id,u.login,u.role FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token=? AND s.expires>?",
@@ -340,6 +367,8 @@ def route(e):
         raise Problem(401, "Veuillez vous connecter.")
     if path == "/api/me" and method == "GET":
         return json_response(dict(user))
+    if path == "/api/password" and method == "POST":
+        return change_password(e, user, digest)
     if path == "/api/logout" and method == "POST":
         with database() as db:
             db.execute("DELETE FROM sessions WHERE token=?", (digest,))
