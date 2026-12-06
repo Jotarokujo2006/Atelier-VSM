@@ -30,3 +30,22 @@ python -m venv .venv-dataset
 
 Keep datasets, tokens, models, reference transcripts and generated results out
 of Git. The main tool does not import or require the benchmark module.
+
+## Automatic speaker-count tuning
+
+`tune_diarization.py` evaluates VBx threshold, Fa, Fb and the minimum clean
+speech fraction. It loads the segmentation and speaker-embedding model once
+and reuses the features across configurations for each recording. Human
+annotations are used only for scoring; the number of speakers is never passed
+to the model. Select the profile on development recordings and then use
+`--profiles-from` with disjoint recordings for validation.
+
+The optional `--feature-cache` stores local acoustic features for repeated
+experiments; keep it private and out of Git. A local `--model-path` lets a
+previously downloaded Community-1 model run offline. `--batch-size 1` is safe
+for a small GPU; larger CPU batches can accelerate local tests.
+
+`prepare_short_validation.py` crops one- and two-speaker intervals from other
+annotated recordings (actual recorded speech, not generated voices).
+`evaluate_saved_attribution.py` measures speaker-attributed word error with
+fixed ASR words and alternative timelines, without running Whisper again.
