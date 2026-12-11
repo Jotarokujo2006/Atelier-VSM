@@ -1,4 +1,6 @@
-pyannote.audio>=4.0,<5
+pyannote.audio==4.1.1
+pyannote.pipeline==4.1.0
 av>=14,<19
 numpy>=1.26
 faster-whisper==1.2.1
+socksio>=1,<2

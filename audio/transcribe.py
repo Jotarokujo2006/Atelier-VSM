@@ -10,8 +10,14 @@ from pathlib import Path
 import sys
 import time
 import unicodedata
+import re
 
-from diarization import build_timeline, decode_audio, diarize_audio
+from gpu_runtime import configure, whisper_device, recognize, recognize_regions
+from speech_recovery import recover_missing_speech, uncovered_speech
+
+configure()
+
+from diarization import build_timeline, decode_audio, diarize_audio, validate_profile
 
 
 @contextmanager
@@ -35,16 +41,19 @@ def lexical_words(words):
         if merged and word["start"] - merged[-1]["end"] <= 0.15 and (punctuation or continuation):
             merged[-1]["text"] += text
             merged[-1]["end"] = max(merged[-1]["end"], word["end"])
+            if word.get("probability") is not None:
+                previous = merged[-1].get("probability")
+                merged[-1]["probability"] = word["probability"] if previous is None else min(previous, word["probability"])
         else:
             merged.append(dict(word))
     return merged
 
 
-def label_words(result):
+def label_words(result, max_speaker_gap=0.1):
     turns = result.get("exclusive_turns") or result["speaker_turns"]
     regular_labels = {t["speaker"] for t in result["speaker_turns"]}
     exclusive_labels = {t["speaker"] for t in turns}
-    result["quality_warnings"] = []
+    result["quality_warnings"] = list(result.get('quality_warnings') or [])
     if len(regular_labels) > 1 and len(exclusive_labels) == 1:
         warning = ("DIARIZATION FAILED QUALITY CHECK: multiple speakers appear in regular turns, "
                    "but only one survives in the exclusive timeline. Speaker labels are unreliable; "
@@ -53,6 +62,7 @@ def label_words(result):
         print(warning, file=sys.stderr)
     overlaps = [s for s in build_timeline(result["speaker_turns"]) if len(s["speakers"]) > 1]
     groups = []
+    nearby_words = 0
     for segment in result["segments"]:
         if "words" not in segment:
             raise ValueError("Word timestamps missing: rerun without --reuse-results")
@@ -77,23 +87,57 @@ def label_words(result):
                 # mostly unknown or outside the detected speech timeline.
                 if scores[speaker] < 0.5 * (word["end"] - word["start"]):
                     speaker = None
+            inferred_nearby = False
+            if speaker is None and max_speaker_gap > 0:
+                # Word alignment and speech boundaries can differ slightly.
+                # A uniquely nearby speaker is useful but remains uncertain.
+                midpoint = (word["start"] + word["end"]) / 2
+                distances = {}
+                for turn in turns:
+                    label = turn["speaker"]
+                    if label is not None:
+                        gap = max(turn["start"] - midpoint, midpoint - turn["end"], 0.0)
+                        distances[label] = min(distances.get(label, float("inf")), gap)
+                nearby = sorted(distances, key=distances.get)
+                if nearby and distances[nearby[0]] <= max_speaker_gap and (len(nearby) == 1 or distances[nearby[1]] - distances[nearby[0]] > 0.05):
+                    speaker = nearby[0]
+                    inferred_nearby = True
+                    nearby_words += 1
             overlap = any(min(word["end"], s["end"]) > max(word["start"], s["start"])
                           or (word["end"] <= word["start"] and s["start"] <= word["start"] < s["end"])
                           for s in overlaps)
-            uncertain = speaker is None or overlap or len(ranked) > 1 or word.get("alignment_status") in {"failed", "unsupported", "conflict"} or any(
+            uncertain = speaker is None or inferred_nearby or overlap or len(ranked) > 1 or word.get("alignment_status") in {"failed", "unsupported", "conflict"} or any(
                 t.get("uncertain", False) and min(word["end"], t["end"]) > max(word["start"], t["start"])
                 for t in turns)
             key = (speaker, overlap, uncertain)
+            probability = word.get("probability")
             if (groups and (groups[-1]["speaker"], groups[-1]["overlap"], groups[-1]["uncertain"]) == key
                     and 0 <= word["start"] - groups[-1]["end"] <= 0.8):
                 groups[-1]["text"] += word["text"]
                 groups[-1]["end"] = word["end"]
+                if probability is not None:
+                    previous = groups[-1]["min_word_probability"]
+                    groups[-1]["min_word_probability"] = probability if previous is None else min(previous, probability)
             else:
                 groups.append({"start": word["start"], "end": word["end"], "speaker": speaker,
-                               "text": word["text"], "overlap": overlap, "uncertain": uncertain})
+                               "text": word["text"], "overlap": overlap, "uncertain": uncertain,
+                               "min_word_probability": probability})
     for group in groups:
         group["text"] = group["text"].strip()
+        probability = group["min_word_probability"]
+        group["review_required"] = group["uncertain"] or (probability is not None and probability < 0.65)
+        # Flag quantities for the downstream team without changing the source text.
+        group["contains_quantity"] = bool(re.search(r"\d|\b(?:zéro|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|cents|mille|million)\b", group["text"], re.IGNORECASE))
     result.update(schema_version=4, speaker_segments=groups, overlaps=overlaps)
+    result["review_summary"] = {
+        "speaker_count": len(regular_labels),
+        "nearby_attributed_words": nearby_words,
+        "unknown_speaker_segments": sum(g["speaker"] is None for g in groups),
+        "max_speaker_gap_seconds": max_speaker_gap,
+        "segments_to_review": sum(g["review_required"] for g in groups),
+        "quantity_segments_to_review": sum(g["review_required"] and g["contains_quantity"] for g in groups),
+        "note": "Confidence threshold is heuristic, not a calibrated accuracy estimate; quantities should be checked against audio.",
+    }
     result["overlap_text_warning"] = "Speaker attribution is estimated. Overlapping words may be missing; no source separation is performed."
     return result
 
@@ -108,27 +152,46 @@ def save_json(path, data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audio", type=Path)
-    parser.add_argument("--model", default="small")
-    parser.add_argument("--whisper-device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--model", default="large-v3", help="large-v3 for quality; medium or small for faster CPU inference")
+    parser.add_argument("--model-dir", type=Path, default=None, help="Optional Whisper download/cache directory (e.g. external SSD)")
+    parser.add_argument("--whisper-device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--language", default="fr")
     parser.add_argument("--num-speakers", type=int)
-    parser.add_argument("--beam-size", type=int, default=1, help="1 for speed; 5 for quality comparison")
+    parser.add_argument("--diarization-profile", nargs=3, type=float, metavar=("THRESHOLD", "FA", "FB"), help="Optional VBx clustering parameters")
+    parser.add_argument("--min-active-ratio", type=float, help="Optional minimum clean speech ratio for clustering")
+    parser.add_argument("--adaptive-diarization", action=argparse.BooleanOptionalAction, default=True, help="Choose clustering profile from predicted turn-taking conditions (default)")
+    parser.add_argument("--diarization-model-path", type=Path, help="Optional local Community-1 model directory")
+    parser.add_argument("--speaker-gap", type=float, default=0.1, help="Maximum time gap for uncertain nearest-speaker attribution (0 disables)")
+    parser.add_argument("--beam-size", type=int, default=5, help="5 for quality; 1 for speed")
     parser.add_argument("--no-vad", action="store_true", help="Transcribe without filtering speech intervals")
+    parser.add_argument('--repair-gaps', action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--align-words", action=argparse.BooleanOptionalAction, default=True, help="Re-estimate French word timestamps with a CTC acoustic model")
     parser.add_argument("--alignment-device", choices=["auto", "cpu", "cuda"], default="auto")
-    parser.add_argument("--threads", type=int, default=min(4, os.cpu_count() or 1))
+    parser.add_argument("--threads", type=int, default=min(8, max(1, (os.cpu_count() or 2) // 2)))
     parser.add_argument("--diarization-device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs_labeled"))
     parser.add_argument("--cache-dir", type=Path, default=Path(".audio_cache"))
     parser.add_argument("--reuse-results", type=Path, help="Saved JSON with words and speaker_turns")
     parser.add_argument("--reuse-speakers", type=Path, help="Reuse speaker turns while recalculating transcription")
+    parser.add_argument("--relabel-with", type=Path, help="Replace speaker turns in --reuse-results with a new diarization JSON")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args(argv)
+    args.whisper_device = whisper_device(args.whisper_device)
+    try:
+        validate_profile(args.diarization_profile, args.min_active_ratio)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if (args.diarization_profile is not None or args.min_active_ratio is not None) and (args.reuse_results or args.reuse_speakers):
+        parser.error("Clustering parameters require new diarization, not reused speaker turns")
+    if not 0 <= args.speaker_gap <= 1:
+        parser.error("--speaker-gap must be between zero and one second")
     audio = args.audio.expanduser().resolve()
     if not audio.is_file():
         parser.error(f"Audio not found: {audio}")
     if args.reuse_results and args.reuse_speakers:
         parser.error("Choose --reuse-results or --reuse-speakers")
+    if args.relabel_with and not args.reuse_results:
+        parser.error("--relabel-with requires --reuse-results")
     if min(args.threads, args.beam_size, args.num_speakers or 1) < 1 or args.num_speakers == 0:
         parser.error("Thread, beam and speaker counts must be positive")
     output_dir = args.output_dir.expanduser().resolve()
@@ -137,33 +200,58 @@ def main(argv=None):
         parser.error("Choose another output directory to protect the source")
     if args.reuse_speakers and args.reuse_speakers.resolve() in outputs:
         parser.error("Choose another output directory to protect the speaker source")
+    if args.relabel_with and args.relabel_with.resolve() in outputs:
+        parser.error("Choose another output directory to protect the diarization source")
     if not args.overwrite and any(p.exists() for p in outputs):
         parser.error("Output exists. Use another --output-dir or --overwrite")
     timings = {}
     total_start = time.perf_counter()
     try:
+        with measure(timings, "audio_hash"):
+            with audio.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+
+        def validate_source(saved):
+            if saved.get("source_file") != audio.name or "speaker_turns" not in saved:
+                raise ValueError("Saved result must refer to this audio and contain speaker turns")
+            if saved.get("source_sha256") and saved["source_sha256"] != digest:
+                raise ValueError("Saved result belongs to different audio content")
+
         if args.reuse_results:
             with measure(timings, "reuse_saved_results"):
                 result = json.loads(args.reuse_results.read_text(encoding="utf-8"))
-                if result.get("source_file") != audio.name or "speaker_turns" not in result:
-                    raise ValueError("Saved result must refer to this audio and contain speaker turns")
+                validate_source(result)
             for key in ('refined_turns', 'speaker_refinement', 'speaker_refinement_device'):
                 result.pop(key, None)
+            if args.relabel_with:
+                diar = json.loads(args.relabel_with.read_text(encoding="utf-8"))
+                validate_source(diar)
+                for key in ("speaker_turns", "exclusive_turns", "diarization_model", "diarization_device", "diarization_profile", "diarization_mode", "diarization_routing"):
+                    result.pop(key, None)
+                    if key in diar:
+                        result[key] = diar[key]
+                if "threshold" in diar:
+                    result["diarization_profile"] = {"threshold": diar["threshold"], "fa": diar.get("fa", 0.07), "fb": diar.get("fb", 0.80), "min_active_ratio": diar.get("min_active_ratio", 0.20)}
         else:
-            with measure(timings, "audio_hash"):
-                with audio.open("rb") as stream:
-                    digest = hashlib.file_digest(stream, "sha256").hexdigest()
             def cached_path(task, options):
                 key = hashlib.sha256(json.dumps([3, digest, task, options], sort_keys=True).encode()).hexdigest()
                 return args.cache_dir / (key + ".json")
-            # Preserve previous ASR keys unless VAD behavior actually changes.
-            asr_options = [args.model, args.language, args.beam_size]
+            # Separate the upgraded cache from older outputs without confidence scores.
+            asr_options = [args.model, args.language, args.beam_size, "word_probability_v1"]
             if args.whisper_device != "cpu":
                 asr_options.extend([args.whisper_device, "int8_float16"])
             if args.no_vad:
                 asr_options.append("no_vad")
             asr_path = cached_path("transcription", asr_options)
-            diar_options = ["community-1", args.num_speakers, args.diarization_device]
+            diar_options = ["community-1-fp32-v3", args.num_speakers, args.diarization_device]
+            if args.diarization_profile is not None:
+                diar_options.extend(args.diarization_profile)
+            if args.min_active_ratio is not None:
+                diar_options.extend(["min_active_ratio", args.min_active_ratio])
+            if args.adaptive_diarization and args.num_speakers is None and args.diarization_profile is None and args.min_active_ratio is None:
+                diar_options.append("adaptive_v2")
+            if args.diarization_model_path is not None:
+                diar_options.extend(["local_model", str(args.diarization_model_path.resolve())])
             diar_path = cached_path("diarization", diar_options)
             samples = None
             if asr_path.exists():
@@ -174,29 +262,16 @@ def main(argv=None):
                     samples = decode_audio(audio)
                 with measure(timings, "whisper_imports"):
                     from faster_whisper import WhisperModel
-                with measure(timings, "whisper_model_loading"):
-                    model = WhisperModel(args.model, device=args.whisper_device,
-                                         compute_type="int8_float16" if args.whisper_device == "cuda" else "int8",
-                                         cpu_threads=args.threads,
-                                         download_root=str(Path(__file__).parent / "models"))
-                with measure(timings, "transcription_inference"):
-                    segments, info = model.transcribe(samples, task="transcribe",
-                        language=None if args.language == "auto" else args.language,
-                        beam_size=args.beam_size, word_timestamps=True, vad_filter=not args.no_vad)
-                    rows = [{"start": float(s.start), "end": float(s.end), "text": s.text.strip(),
-                             "words": [{"start": float(w.start), "end": float(w.end), "text": w.word}
-                                       for w in (s.words or [])]} for s in segments]
-                    result = {"source_file": audio.name, "language": info.language,
-                              "model": args.model, "whisper_device": args.whisper_device, "beam_size": args.beam_size, "vad_filter": not args.no_vad,
-                              "duration_seconds": info.duration, "segments": rows,
-                              "text": " ".join(s["text"] for s in rows)}
+                rows, info = recognize(samples, args, timings, measure)
+                result = {"source_file": audio.name, "language": info.language,
+                          "model": args.model, "whisper_device": args.whisper_device, "beam_size": args.beam_size, "vad_filter": not args.no_vad,
+                          "duration_seconds": info.duration, "segments": rows,
+                          "text": " ".join(s["text"] for s in rows)}
                 save_json(asr_path, result)
-                del model
             if args.reuse_speakers:
                 with measure(timings, "reuse_saved_speakers"):
                     diar = json.loads(args.reuse_speakers.read_text(encoding="utf-8"))
-                    if diar.get("source_file") != audio.name or "speaker_turns" not in diar:
-                        raise ValueError("Speaker result must refer to this audio and contain speaker turns")
+                    validate_source(diar)
             elif diar_path.exists():
                 print("Reusing cached speaker turns.", file=sys.stderr)
                 diar = json.loads(diar_path.read_text(encoding="utf-8"))
@@ -206,14 +281,38 @@ def main(argv=None):
                         samples = decode_audio(audio)
                 with measure(timings, "diarization_total"):
                     diar = diarize_audio(audio, num_speakers=args.num_speakers, samples=samples,
-                                         timings=timings, device=args.diarization_device)
+                                         timings=timings, device=args.diarization_device, profile=args.diarization_profile, min_active_ratio=args.min_active_ratio, adaptive=args.adaptive_diarization, model_path=args.diarization_model_path)
                 save_json(diar_path, diar)
-            for key in ("speaker_turns", "exclusive_turns", "diarization_model", "diarization_device"):
+            for key in ("speaker_turns", "exclusive_turns", "diarization_model", "diarization_device", "diarization_profile", "diarization_mode", "diarization_routing"):
                 if key in diar:
                     result[key] = diar[key]
             result["source_file"] = audio.name
+        if args.repair_gaps and not args.reuse_results:
+            recovery_path = None if args.reuse_results else cached_path('speech_recovery', asr_options + diar_options + ['coverage-v2'])
+            if recovery_path and recovery_path.exists():
+                repaired = json.loads(recovery_path.read_text(encoding='utf-8'))
+                result.update(repaired)
+            else:
+                turns = result.get('exclusive_turns') or result.get('speaker_turns', [])
+                if uncovered_speech(result['segments'], turns):
+                    if args.reuse_results or samples is None:
+                        with measure(timings, 'recovery_audio_decode'):
+                            samples = decode_audio(audio)
+                    try:
+                        result = recover_missing_speech(result, samples,
+                            lambda audio_samples, gaps: recognize_regions(audio_samples, args, gaps, timings, measure))
+                    except (OSError, RuntimeError) as exc:
+                        result['speech_recovery'] = {'version': 1, 'error': str(exc)}
+                        result.setdefault('quality_warnings', []).append('Récupération des passages manquants impossible ; transcription à vérifier.')
+                else:
+                    result = recover_missing_speech(result, None, lambda *_: [])
+                if recovery_path and 'error' not in result['speech_recovery']:
+                    save_json(recovery_path, {key: result[key] for key in ('segments', 'text', 'speech_recovery', 'quality_warnings')})
         if args.align_words and result.get("language") == "fr" and args.reuse_results is None:
-            align_path = cached_path("word_alignment", asr_options + ["french_ctc_v1"])
+            alignment_options = asr_options + ['french_ctc_v1']
+            if args.repair_gaps:
+                alignment_options += ['coverage-v2', result.get('speech_recovery', {})]
+            align_path = cached_path("word_alignment", alignment_options)
             if align_path.exists():
                 aligned = json.loads(align_path.read_text(encoding="utf-8"))
                 result.update(segments=aligned["segments"], word_alignment=aligned["word_alignment"])
@@ -227,7 +326,8 @@ def main(argv=None):
             with measure(timings, "forced_word_alignment"):
                 result = force_align_words(audio, result, device=args.alignment_device)
         with measure(timings, "speaker_word_alignment"):
-            result = label_words(result)
+            result = label_words(result, max_speaker_gap=args.speaker_gap)
+        result["source_sha256"] = digest
         result.pop('overlap_candidates', None)
         result.pop('overlap_recovery', None)
         lines = []
@@ -235,6 +335,8 @@ def main(argv=None):
             speaker = row["speaker"]
             label = "Speaker " + str(int(speaker.rsplit("_", 1)[-1])) if speaker else "Speaker unknown"
             flag = " [overlap; attribution uncertain]" if row["overlap"] else (" [uncertain]" if row["uncertain"] else "")
+            if row["review_required"] and not row["uncertain"]:
+                flag += " [low ASR confidence]"
             lines.append(f"[{row['start']:.2f}–{row['end']:.2f}] {label}{flag}: {row['text']}")
         timings["total_before_export"] = time.perf_counter() - total_start
         result["timings_seconds"] = {k: round(v, 3) for k, v in timings.items()}

@@ -65,7 +65,19 @@ def force_align_words(audio, result, *, device="auto", samples=None):
             try:
                 waveform = torch.from_numpy(samples[a:b]).unsqueeze(0).to(chosen)
                 with torch.inference_mode():
-                    logits, _ = model(waveform)
+                    if chosen == "cuda":
+                        try:
+                            with torch.autocast("cuda", dtype=torch.float16):
+                                logits, _ = model(waveform)
+                        except torch.cuda.OutOfMemoryError:
+                            model = model.cpu()
+                            waveform = waveform.cpu()
+                            chosen = "cpu"
+                            torch.cuda.empty_cache()
+                            logits, _ = model(waveform)
+                        logits = logits.float()
+                    else:
+                        logits, _ = model(waveform)
                     log_probs = torch.log_softmax(logits, dim=-1).cpu()
                 target = torch.tensor([tokens], dtype=torch.int32)
                 path, scores = torchaudio.functional.forced_align(log_probs, target, blank=0)
