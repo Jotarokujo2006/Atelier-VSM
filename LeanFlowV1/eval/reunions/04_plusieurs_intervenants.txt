@@ -1,0 +1,9 @@
+[Animatrice] Quelle est la demande client ?
+[Responsable] 300 boîtiers par jour.
+[Animatrice] Quelle est la première étape ?
+[Responsable] L'injection, cycle 45 secondes.
+[Animatrice] Et ensuite ?
+[Opérateur] L'ébavurage, cycle 30 secondes. Il y a 500 pièces en stock avant l'ébavurage.
+[Animatrice] Le montage prend 3 minutes ?
+[Opérateur] Non, 2 minutes par boîtier.
+[Responsable] Dernière étape, le contrôle final, cycle 20 secondes.

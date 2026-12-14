@@ -1,0 +1,10 @@
+{
+  "demande_par_jour": 300,
+  "minutes_disponibles_par_jour": null,
+  "etapes": [
+    {"nom": "Injection", "cycle_s": 45, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Ébavurage", "cycle_s": 30, "va_s": null, "attente_avant_min": null, "stock_avant": 500},
+    {"nom": "Montage", "cycle_s": 120, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Contrôle final", "cycle_s": 20, "va_s": null, "attente_avant_min": null, "stock_avant": null}
+  ]
+}

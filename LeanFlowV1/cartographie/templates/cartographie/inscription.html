@@ -1,0 +1,12 @@
+{% extends "cartographie/_acces.html" %}
+{% block title %}Créer un compte{% endblock %}
+{% block form %}
+<h1>Créer un compte</h1>
+<p class="hint">Le rôle Lecteur permet de consulter les cartes validées. Un administrateur peut vous donner le rôle Analyste pour traiter des audios.</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="alert">{{ e }}</p>{% endfor %}
+  {% for champ in form %}{% include "cartographie/_champ.html" %}{% endfor %}
+  <button class="primary wide-btn">Créer le compte</button>
+</form>
+<p class="switch">Déjà inscrit ? <a href="{% url 'connexion' %}">Se connecter</a></p>
+{% endblock %}

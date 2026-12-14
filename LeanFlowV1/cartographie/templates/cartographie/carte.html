@@ -1,0 +1,69 @@
+{% extends "cartographie/base.html" %}
+{% load static %}
+{% block title %}{{ carte.titre }}{% endblock %}
+{% block head %}
+  <script defer src="{% static 'cartographie/api.js' %}?v=3"></script>
+  <script defer src="{% static 'cartographie/modele.js' %}?v=3"></script>
+  <script defer src="{% static 'cartographie/carte.js' %}?v=3"></script>
+  <script defer src="{% static 'cartographie/atelier.js' %}?v=3"></script>
+{% endblock %}
+{% block body_attrs %}data-carte="{{ carte.pk }}" class="editor-page"{% endblock %}
+{% block content %}<div class="editor-toolbar"><a class="crumb" href="{% url 'projets' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cartographies</a>
+<div class="bar-actions" id="editor-actions">
+          <button id="store-draft" class="bordered" hidden>Enregistrer le brouillon</button>
+          <button data-action="save" class="bordered"><i data-icon="save"></i>Télécharger le JSON</button>
+        </div>
+</div>
+
+    <section class="project-head">
+      <div>
+        <div class="kicker">Carte de l’état actuel</div>
+        <h1 id="project-name"></h1>
+        <div id="project-meta" class="meta"></div>
+      </div>
+      <div class="approval"><span id="state" class="status"></span><button data-action="valider" class="primary"><i data-icon="check"></i>Valider la carte</button></div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <details id="evidence" hidden class="evidence"><summary>Transcription et points à vérifier</summary><ul id="extraction-notes"></ul><pre id="transcript"></pre></details>
+    <div id="issues" class="issues" role="alert" hidden></div>
+    <section class="stats" aria-label="Indicateurs Lean" id="stats"></section>
+    <section class="work">
+      <div class="workbar">
+        <nav class="view-switch" aria-label="Vue du projet">
+          <button data-view="carte" aria-pressed="true"><i data-icon="map"></i>Cartographie</button>
+          <button data-view="donnees" aria-pressed="false"><i data-icon="table"></i>Données</button>
+        </nav>
+        <div id="tools-map" class="map-actions">
+          <div class="zoom"><button aria-label="Réduire la carte" data-action="moins">−</button><button id="zoom-value" title="Ajuster à la largeur" data-action="ajuster">100 %</button><button aria-label="Agrandir la carte" data-action="plus">+</button></div>
+          <button data-action="export" class="bordered"><i data-icon="download"></i>Exporter</button>
+        </div>
+      </div>
+      <div id="map-panel">
+        <div id="map-scroll" tabindex="0" aria-label="Aperçu de la cartographie"></div>
+        <div class="legend"><span><b class="line-sample"></b>Flux physique</span><span><b class="line-sample info"></b>Information</span><span><b class="triangle">△</b>Stock en unités</span><span>n.r. = non renseigné</span></div>
+      </div>
+      <div id="data-panel" hidden>
+        <nav id="editor-tabs" aria-label="Données à modifier">
+          <button data-tab="etapes">Étapes</button><button data-tab="projet">Projet et sortie</button><button data-tab="flux">Flux d’information</button>
+        </nav>
+        <div id="editor"></div>
+      </div>
+    </section>
+{% endblock %}
+{% block after %}
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="dialog-head"><h2 id="export-title">Exporter la carte</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>
+    <p id="export-status"></p>
+    <div class="export-options">
+      <button data-action="svg" class="bordered"><i data-icon="download"></i> Télécharger le SVG</button>
+      <button data-action="print" class="bordered"><i data-icon="print"></i> Imprimer / PDF</button>
+    </div>
+    <div class="dialog-actions"><button data-close class="bordered">Fermer</button></div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-head"><h2 id="confirm-title">Confirmer</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions"><button data-close class="bordered">Annuler</button><button id="confirm-ok" class="primary">Continuer</button></div>
+  </dialog>
+  <div id="print-area"></div>
+{% endblock %}

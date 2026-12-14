@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2632">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}LeanFlow{% endblock %} · LeanFlow</title>
+  <link rel="stylesheet" href="{% static 'cartographie/atelier.css' %}?v=6">
+  {% block head %}{% endblock %}
+</head>
+<body {% block body_attrs %}{% endblock %}>
+  <header class="appbar">
+    <div class="bar-inner">
+      <a class="brand" href="{% url 'projets' %}"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 28V13l7 5v-5l7 5v-5l7 5V5h5v23z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span class="brand-copy"><span class="brand-name">Lean<b>Flow</b></span><span class="brand-tagline">Intelligence industrielle</span></span></a>
+      {% if user.is_authenticated %}
+      <nav class="mainnav" aria-label="Navigation principale">
+        <a href="{% url 'projets' %}" {% if request.resolver_match.url_name == 'projets' %}aria-current="page"{% endif %}>Cartographies</a>
+        <a href="{% url 'parametres' %}" {% if request.resolver_match.url_name == 'parametres' %}aria-current="page"{% endif %}>Paramètres</a>
+      </nav>
+      <div class="bar-actions">
+        {% block actions %}{% endblock %}
+        <span class="user-chip" title="Connecté en tant que {{ user.username }}"><span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span>{{ user.username }}<small>{{ user.get_role_display }}</small></span>
+        <form method="post" action="{% url 'deconnexion' %}">{% csrf_token %}<button class="bordered">Déconnexion</button></form>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+  <main class="page">
+    {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block after %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "demande_par_jour": 50,
+  "minutes_disponibles_par_jour": 450,
+  "etapes": [
+    {"nom": "Réception", "cycle_s": 300, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Contrôle", "cycle_s": 480, "va_s": null, "attente_avant_min": 120, "stock_avant": null},
+    {"nom": "Stockage", "cycle_s": null, "va_s": null, "attente_avant_min": null, "stock_avant": 60}
+  ]
+}

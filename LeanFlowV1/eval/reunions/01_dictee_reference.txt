@@ -1,0 +1,12 @@
+Bonjour, nous commençons la réunion de cartographie du flux pour la ligne de fabrication des pompes.
+Le client demande 480 pièces par jour.
+Première étape, Découpe : cycle 2 minutes, changement de série 10 minutes, un opérateur.
+Stock avant Soudure : 200 pièces.
+Deuxième étape, Soudure : cycle 5 minutes, deux opérateurs.
+Non, je corrige : Soudure : cycle 3 minutes.
+Stock avant Assemblage : 150 pièces.
+Troisième étape, Assemblage : cycle 4 minutes, deux opérateurs.
+Est-ce que le contrôle final prend bien 1 minute ?
+Quatrième étape, Contrôle final : cycle 1 minute, un opérateur.
+L'an prochain, nous voulons passer l'assemblage à 2 minutes.
+Fin de la réunion.

@@ -1,0 +1,25 @@
+{% extends "cartographie/base.html" %}
+{% block content %}
+<div class="auth{% block auth_class %}{% endblock %}">
+  {% block intro %}
+  <aside class="auth-intro">
+    <svg class="schema" viewBox="0 0 360 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M8 52V30l10 7v-7l10 7v-7l10 7V18h6v34z"/>
+      <path d="M62 24h64v28H62zM156 24h64v28h-64zM250 24h64v28h-64z"/>
+      <path d="M44 38h12M126 38h24M220 38h24M314 38h24" stroke-dasharray="4 3"/>
+      <path d="M150 33l6 5-6 5M244 33l6 5-6 5M338 33l6 5-6 5"/>
+      <path d="M138 62l8 14h-16zM232 62l8 14h-16z"/>
+      <path d="M8 104h46v-16h80v16h14v-16h80v16h14v-16h80v16h30" stroke-width="2.6"/>
+    </svg>
+    <h2>De l’enregistrement de réunion à la carte de l’état actuel</h2>
+    <ol>
+      <li><b>Déposer</b> l’audio de la réunion</li>
+      <li><b>Vérifier</b> les étapes et les temps extraits</li>
+      <li><b>Valider</b> puis exporter en SVG ou PDF</li>
+    </ol>
+    <p class="hint">Tout reste sur ce poste : transcription et extraction se font hors ligne.</p>
+  </aside>
+  {% endblock %}
+  <section class="auth-card">{% block form %}{% endblock %}</section>
+</div>
+{% endblock %}

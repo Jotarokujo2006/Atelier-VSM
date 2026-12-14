@@ -1,0 +1,15 @@
+Fournisseur : Magasin composants.
+Client : Service irrigation.
+Pilotage : Atelier.
+Étapes : Préparation du kit puis Assemblage puis Emballage.
+Demande client : 80 pompes par jour.
+Temps net disponible : 420 minutes par jour.
+Préparation du kit : cycle 120 secondes.
+Préparation du kit : valeur ajoutée 90 secondes.
+Attente avant Assemblage : 45 minutes.
+Stock avant Assemblage : 18 kits.
+L'assemblage prend quatre minutes par pompe.
+Assemblage : valeur ajoutée 210 secondes.
+Emballage : cycle 60 secondes.
+Attente avant livraison : 0 minute.
+Stock avant livraison : 25 unités.

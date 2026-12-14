@@ -1,0 +1,41 @@
+{% extends "cartographie/_acces.html" %}
+{% block title %}Connexion{% endblock %}
+{% block auth_class %} auth-login{% endblock %}
+{% block intro %}
+<aside class="auth-intro login-intro">
+  <p class="login-overline">LeanFlow <span>Intelligence industrielle</span></p>
+  <h2>Comprendre le flux.<br>Faire avancer l’atelier.</h2>
+  <p class="login-description">Retrouvez les cartographies de votre équipe et poursuivez vos analyses.</p>
+  <svg class="login-map" viewBox="0 0 520 220" aria-hidden="true" fill="none">
+    <path class="map-rail" d="M20 111h480"/>
+    <path class="map-flow" d="M20 111h480"/>
+    <path class="map-arrow" d="m493 103 9 8-9 8"/>
+    <rect class="map-cell" x="35" y="58" width="112" height="106" rx="2"/>
+    <rect class="map-cell" x="204" y="58" width="112" height="106" rx="2"/>
+    <rect class="map-cell" x="373" y="58" width="112" height="106" rx="2"/>
+    <path class="map-icon" d="M63 125V95l17 11V95l17 11V83h17v42z"/>
+    <path class="map-icon" d="M233 128V94h52v34M246 94V80h25v14M244 107h10m10 0h10m-30 11h10m10 0h10"/>
+    <path class="map-icon" d="M401 128V98h12v30m9 0V82h12v46m9 0V91h12v37m-49 10h52"/>
+    <circle class="map-node" cx="176" cy="111" r="5"/>
+    <circle class="map-node" cx="345" cy="111" r="5"/>
+  </svg>
+  <ul class="login-stages" aria-label="Du terrain à la cartographie">
+    <li>Réunion</li>
+    <li>Cartographie</li>
+    <li>Décision</li>
+  </ul>
+  <p class="hint">Vos transcriptions et vos données restent sur ce poste.</p>
+</aside>
+{% endblock %}
+{% block form %}
+<h1>Connexion</h1>
+<p class="login-lede">Connectez-vous pour retrouver votre espace de travail.</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="alert">{{ e }}</p>{% endfor %}
+  {% with champ=form.username %}{% include "cartographie/_champ.html" %}{% endwith %}
+  {% with champ=form.password %}{% include "cartographie/_champ.html" %}{% endwith %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="primary wide-btn">Se connecter</button>
+</form>
+<p class="switch">Pas encore de compte ? <a href="{% url 'inscription' %}">Créer un compte lecteur</a></p>
+{% endblock %}

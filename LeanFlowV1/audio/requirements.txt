@@ -1,0 +1,4 @@
+pyannote.audio>=4.0,<5
+av>=14,<19
+numpy>=1.26
+faster-whisper==1.2.1

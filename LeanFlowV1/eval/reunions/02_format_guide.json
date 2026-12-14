@@ -1,0 +1,13 @@
+{
+  "fournisseur": "Magasin composants",
+  "client": "Service irrigation",
+  "pilotage": "Atelier",
+  "demande_par_jour": 80,
+  "minutes_disponibles_par_jour": 420,
+  "etapes": [
+    {"nom": "Préparation du kit", "cycle_s": 120, "va_s": 90, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Assemblage", "cycle_s": 240, "va_s": 210, "attente_avant_min": 45, "stock_avant": 18},
+    {"nom": "Emballage", "cycle_s": 60, "va_s": null, "attente_avant_min": null, "stock_avant": null}
+  ],
+  "sortie": {"attente_min": 0, "stock": 25}
+}

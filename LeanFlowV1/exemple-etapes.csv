@@ -1,0 +1,4 @@
+﻿id;nom;acteur;cycle_s;va_s;attente_avant_min;stock_avant;transfert
+kit;Préparation du kit;Magasinier;120;60;30;12;Transfert
+montage;Assemblage;Monteur;240;210;45;18;Poussé
+controle;Contrôle final;Technicien qualité;90;0;15;6;FIFO

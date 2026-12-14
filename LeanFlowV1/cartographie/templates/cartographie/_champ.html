@@ -1,0 +1,1 @@
+<label class="field{% if champ.errors %} invalid{% endif %}">{{ champ.label }}{{ champ }}{% if champ.help_text %}<span class="help">{{ champ.help_text|safe }}</span>{% endif %}{% for e in champ.errors %}<span class="error">{{ e }}</span>{% endfor %}</label>

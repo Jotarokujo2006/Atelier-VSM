@@ -1,0 +1,11 @@
+{
+  "demande_par_jour": 120,
+  "minutes_disponibles_par_jour": 420,
+  "etapes": [
+    {"nom": "Sciage", "cycle_s": 90, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Pliage", "cycle_s": 120, "va_s": null, "attente_avant_min": null, "stock_avant": 40},
+    {"nom": "Soudage", "cycle_s": 240, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Peinture", "cycle_s": null, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Contrôle", "cycle_s": 90, "va_s": null, "attente_avant_min": null, "stock_avant": null}
+  ]
+}

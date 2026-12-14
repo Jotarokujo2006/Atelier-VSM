@@ -1,0 +1,9 @@
+Bonjour à tous. Alors, on va parler de la ligne de cadres de vélo.
+Le client nous demande 120 cadres par jour.
+On commence par le sciage, euh, le cycle c'est 90 secondes.
+Ensuite il y a le pliage, cycle 2 minutes.
+Avant le pliage on a un stock de 40 tubes.
+Puis le soudage, ça prend 4 minutes par cadre.
+La peinture, à peu près 6 minutes, je ne suis pas sûr.
+Et enfin le contrôle, cycle 1 minute 30.
+On a 7 heures de temps disponible par jour.

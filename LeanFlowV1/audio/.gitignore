@@ -1,0 +1,13 @@
+models/
+.audio_cache/
+outputs*/
+__pycache__/
+*.pyc
+.venv*/
+.env
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+!testaudio.m4a

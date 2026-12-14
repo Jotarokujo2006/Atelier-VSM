@@ -1,0 +1,30 @@
+{% extends "cartographie/base.html" %}
+{% block title %}Paramètres{% endblock %}
+{% block content %}
+<section class="project-head"><div>
+  <h1>Paramètres</h1>
+  <p class="meta">Connecté en tant que <b>{{ user.username }}</b>, rôle {{ user.get_role_display|lower }}</p>
+</div></section>
+<div class="settings-grid">
+  <section class="panel">
+    <h2>Changer le mot de passe</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="mot_de_passe" value="1">
+      {% for e in mot_de_passe.non_field_errors %}<p class="alert">{{ e }}</p>{% endfor %}
+      {% for champ in mot_de_passe %}{% include "cartographie/_champ.html" %}{% endfor %}
+      <button class="primary">Enregistrer le mot de passe</button>
+    </form>
+  </section>
+  {% if user.est_admin %}
+  <section class="panel">
+    <h2>Créer un compte</h2>
+    <p class="hint">Analyste : dépose des audios et valide ses cartes. Lecteur : consulte les cartes validées.</p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="compte" value="1">
+      {% for e in compte.non_field_errors %}<p class="alert">{{ e }}</p>{% endfor %}
+      {% for champ in compte %}{% include "cartographie/_champ.html" %}{% endfor %}
+      <button class="bordered">Créer le compte</button>
+    </form>
+    <p class="hint">Pour modifier un rôle ou désactiver un compte : <a href="{% url 'admin:cartographie_utilisateur_changelist' %}">Administration › Utilisateurs</a>.</p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

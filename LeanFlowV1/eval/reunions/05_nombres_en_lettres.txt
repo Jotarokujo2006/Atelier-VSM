@@ -1,0 +1,6 @@
+Le client demande quatre cent quatre-vingts pièces par jour.
+Première étape, Découpe : cycle deux minutes et demie.
+Stock avant Pliage : cent cinquante pièces.
+Deuxième étape, Pliage : cycle quatre-vingt-dix secondes.
+Stock avant Soudure : deux cents pièces.
+Troisième étape, Soudure : cycle trois minutes.

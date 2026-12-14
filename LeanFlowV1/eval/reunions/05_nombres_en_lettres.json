@@ -1,0 +1,9 @@
+{
+  "demande_par_jour": 480,
+  "minutes_disponibles_par_jour": null,
+  "etapes": [
+    {"nom": "Découpe", "cycle_s": 150, "va_s": null, "attente_avant_min": null, "stock_avant": null},
+    {"nom": "Pliage", "cycle_s": 90, "va_s": null, "attente_avant_min": null, "stock_avant": 150},
+    {"nom": "Soudure", "cycle_s": 180, "va_s": null, "attente_avant_min": null, "stock_avant": 200}
+  ]
+}

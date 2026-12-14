@@ -1,0 +1,12 @@
+Étapes : Réception puis Contrôle puis Stockage.
+Demande client : 50 palettes par jour.
+Temps net disponible : 450 minutes par jour.
+Réception : cycle 5 minutes.
+Avant, la réception prenait 10 minutes.
+Attente avant Contrôle : 2 heures.
+Contrôle : cycle 10 minutes.
+Non, je corrige : 8 minutes.
+Objectif. Contrôle : cycle 5 minutes.
+Stock avant Stockage : 60 palettes.
+Stockage : cycle 3 minutes par lot.
+Est-ce que le stockage prend 3 minutes ?

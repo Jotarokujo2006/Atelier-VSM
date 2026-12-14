@@ -1,0 +1,74 @@
+{% extends "cartographie/base.html" %}
+{% load static %}
+{% block title %}Cartographies{% endblock %}
+{% block head %}<script defer src="{% static 'cartographie/api.js' %}?v=3"></script><script defer src="{% static 'cartographie/projets.js' %}?v=3"></script>{% endblock %}
+{% block content %}
+<section class="project-head"><div>
+  <h1>Cartographies de flux</h1>
+  <p class="meta">{% if user.peut_transcrire %}Déposez l’enregistrement d’une réunion : la carte de l’état actuel est préparée automatiquement, puis vous la vérifiez.{% else %}Cartes validées par les analystes.{% endif %}</p>
+</div></section>
+
+<nav class="flux" aria-label="Filtrer par état">
+  <a class="total" href="?" {% if not filtre %}aria-current="true"{% endif %}><span>Toutes</span><strong>{{ resume.total }}</strong></a>
+  <a class="etape" href="?etat=en_cours" {% if filtre == 'en_cours' %}aria-current="true"{% endif %}><span>En transcription</span><strong>{{ resume.en_cours }}</strong></a>
+  <a class="etape" href="?etat=brouillon" {% if filtre == 'brouillon' %}aria-current="true"{% endif %}><span>À vérifier</span><strong>{{ resume.brouillon }}</strong></a>
+  <a class="etape" href="?etat=valide" {% if filtre == 'valide' %}aria-current="true"{% endif %}><span>Validées</span><strong>{{ resume.valide }}</strong></a>
+  <a class="rebut" href="?etat=erreur" {% if filtre == 'erreur' %}aria-current="true"{% endif %}><span>Échecs</span><strong>{{ resume.erreur }}</strong></a>
+</nav>
+
+<div class="dashboard{% if not user.peut_transcrire %} solo{% endif %}">
+  {% if user.peut_transcrire %}
+  <section class="panel">
+    <h2>Nouvelle cartographie</h2>
+    <form method="post" enctype="multipart/form-data" id="depot">{% csrf_token %}
+      {% for e in form.non_field_errors %}<p class="alert">{{ e }}</p>{% endfor %}
+      <label class="dropzone{% if form.audio.errors %} invalid{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="drop-title" data-vide="Choisir ou déposer un enregistrement">Choisir ou déposer un enregistrement</span>
+        <small>WAV, MP3, M4A, OGG, OPUS ou note vocale WhatsApp, 200 Mo au plus</small>
+        <input type="file" name="audio" required accept=".wav,.mp3,.m4a,.ogg,.opus,.flac,.webm,.aac,.mp4,.mpeg">
+      </label>
+      {% for e in form.audio.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      <fieldset class="qualites">
+        <legend>Qualité de transcription</legend>
+        {% for value, label in form.fields.qualite.choices %}
+        <label class="qualite"><input type="radio" name="qualite" value="{{ value }}" {% if form.qualite.value == value %}checked{% endif %}>
+          <span><b>{{ label }}{% if value == 'equilibree' %} <em>recommandée</em>{% endif %}</b>
+          <small>{% if value == 'rapide' %}Le plus rapide, peut mal entendre les noms d’étapes{% elif value == 'equilibree' %}Bon compromis sur un PC sans GPU{% else %}Le plus fidèle, plusieurs fois plus lent{% endif %}</small></span>
+        </label>
+        {% endfor %}
+      </fieldset>
+      <button class="primary wide-btn">Transcrire et créer la carte</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="panel list-panel"{% if attente %} data-suivi="{% url 'api_etats' %}"{% endif %}>
+    <div class="list-head"><h2>{% if filtre %}{{ cartes|length }} résultat{{ cartes|length|pluralize }}{% else %}Toutes les cartographies{% endif %}</h2>
+      {% if attente %}<span class="live"><i class="dot run"></i>Mise à jour automatique</span>{% endif %}</div>
+    {% for carte in cartes %}
+    <article class="row {{ carte.etat }}">
+      <div class="row-main">
+        {% if carte.projet %}<a class="row-title" href="{% url 'carte' carte.pk %}">{{ carte.titre }}</a>{% else %}<strong class="row-title">{{ carte.titre }}</strong>{% endif %}
+        <ul class="row-meta"><li>{{ carte.cree|date:"d M Y, H:i" }}</li>{% if carte.projet %}<li>{{ carte.nb_etapes }} étape{{ carte.nb_etapes|pluralize }}</li>{% endif %}<li>Qualité {{ carte.get_qualite_display|lower }}</li>{% if user.est_admin %}<li>{{ carte.proprietaire.username }}</li>{% endif %}</ul>
+        {% if carte.erreur %}<p class="row-error">{{ carte.erreur }}</p>{% endif %}
+      </div>
+      <span class="badge {{ carte.etat }}">{% if carte.en_cours %}<i class="spinner" aria-hidden="true"></i>{% endif %}{{ carte.get_etat_display }}</span>
+      <div class="row-actions">
+        {% if carte.projet %}<a class="button {% if carte.etat == 'brouillon' %}primary{% else %}bordered{% endif %}" href="{% url 'carte' carte.pk %}">{% if carte.etat == 'brouillon' %}Vérifier{% else %}Ouvrir{% endif %}</a>{% endif %}
+        {% if carte.etat == 'erreur' and carte.audio %}<form method="post" action="{% url 'relancer' carte.pk %}">{% csrf_token %}<button class="bordered">Réessayer</button></form>{% endif %}
+        {% if carte.proprietaire_id == user.pk or user.est_admin %}{% if carte.etat != 'transcription' %}
+        <form method="post" action="{% url 'supprimer' carte.pk %}" data-confirm="Supprimer définitivement « {{ carte.titre }} » ?">{% csrf_token %}<button class="icon-only danger" aria-label="Supprimer {{ carte.titre }}" title="Supprimer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+        {% endif %}{% endif %}
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state">
+      <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 8h16v14H2zM46 8h16v14H46zM18 15h28M2 34h12v-6h14v6h8v-6h14v6h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <p><b>{% if filtre %}Aucune cartographie dans cet état.{% else %}Aucune cartographie pour le moment.{% endif %}</b></p>
+      <p class="hint">{% if user.peut_transcrire %}Déposez l’enregistrement d’une réunion pour créer la première carte.{% else %}Les cartes validées par les analystes apparaîtront ici.{% endif %}</p>
+    </div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}
