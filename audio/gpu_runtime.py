@@ -1,0 +1,132 @@
+import gc
+import os
+from pathlib import Path
+import sys
+
+
+_handles = []
+
+# A style example only. No measurements or industrial facts in the prompt.
+VERBATIM_FR = "Eh bien, euh, alors, en fait, on a... on a commencé, euh, du coup, voilà. Oui, d'accord."
+
+
+def configure():
+    root = Path(__file__).resolve().parents[1]
+    packages = root / ".gpu-packages"
+    folders = []
+    if (packages / "ready.json").exists() and os.environ.get("VSM_GPU_PACKAGES", "1") != "0":
+        sys.path.insert(0, str(packages))
+        folders.append(packages / "torch/lib")
+    folders.append(root.parent / ".runtime-ollama/lib/ollama/cuda_v12")
+    for folder in reversed(folders):
+        if folder.is_dir():
+            os.environ["PATH"] = str(folder) + os.pathsep + os.environ.get("PATH", "")
+            if hasattr(os, "add_dll_directory"):
+                _handles.append(os.add_dll_directory(str(folder)))
+
+
+def whisper_device(requested):
+    if requested != "auto":
+        return requested
+    try:
+        import ctranslate2
+        return "cuda" if ctranslate2.get_cuda_device_count() else "cpu"
+    except (ImportError, RuntimeError):
+        return "cpu"
+
+
+def local_model(name, directory):
+    snapshots = directory / ("models--Systran--faster-whisper-" + name) / "snapshots"
+    if snapshots.exists():
+        for snapshot in snapshots.iterdir():
+            if (snapshot / "model.bin").exists():
+                return str(snapshot)
+    return name
+
+
+def segment_rows(segments, offset=0):
+    rows = []
+    for segment in segments:
+        row = {'start': offset + float(segment.start), 'end': offset + float(segment.end),
+               'text': segment.text.strip(), 'words': []}
+        for key in ('avg_logprob', 'no_speech_prob'):
+            value = getattr(segment, key, None)
+            if value is not None:
+                row[key] = float(value)
+        for word in segment.words or []:
+            item = {'start': offset + float(word.start), 'end': offset + float(word.end), 'text': word.word}
+            probability = getattr(word, 'probability', None)
+            if probability is not None:
+                item['probability'] = float(probability)
+            row['words'].append(item)
+        rows.append(row)
+    return rows
+
+
+def recognize(samples, args, timings, measure):
+    from faster_whisper import WhisperModel
+    directory = Path(getattr(args, 'model_dir', None) or Path(__file__).parent / "models").expanduser()
+    devices = [args.whisper_device]
+    if args.whisper_device == "cuda":
+        devices.append("cpu")
+    for device in devices:
+        model = None
+        try:
+            with measure(timings, "whisper_model_loading"):
+                model = WhisperModel(local_model(args.model, directory), device=device,
+                                     compute_type="int8_float16" if device == "cuda" else "int8",
+                                     cpu_threads=args.threads, download_root=str(directory))
+            with measure(timings, "transcription_inference"):
+                segments, info = model.transcribe(samples, task="transcribe",
+                    initial_prompt=VERBATIM_FR if getattr(args, "verbatim_fr", False) else None,
+                    language=None if args.language == "auto" else args.language,
+                    beam_size=args.beam_size, word_timestamps=True, vad_filter=not args.no_vad)
+                rows = segment_rows(segments)
+            args.whisper_device = device
+            return rows, info
+        except RuntimeError as exc:
+            if device == "cpu":
+                raise
+            print(f"GPU transcription unavailable, retrying on CPU: {exc}", file=sys.stderr)
+            timings["gpu_fallback"] = True
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+
+
+def recognize_regions(samples, args, regions, timings, measure):
+    from faster_whisper import WhisperModel
+    directory = Path(getattr(args, 'model_dir', None) or Path(__file__).parent / 'models').expanduser()
+    devices = [args.whisper_device] + (['cpu'] if args.whisper_device == 'cuda' else [])
+    for device in devices:
+        model = None
+        try:
+            with measure(timings, 'recovery_model_loading'):
+                model = WhisperModel(local_model(args.model, directory), device=device,
+                                     compute_type='int8_float16' if device == 'cuda' else 'int8',
+                                     cpu_threads=args.threads, download_root=str(directory))
+            rows = []
+            with measure(timings, 'recovery_inference'):
+                for start, end in regions:
+                    offset = max(0, start - 1)
+                    crop = samples[int(offset * 16000):int((end + 1) * 16000)]
+                    # Short retries should not repeatedly sample a hallucinated
+                    # phrase on noise. Bound decoding to the padded crop.
+                    budget = min(360, 24 + int(len(crop) / 16000 * 12))
+                    segments, _ = model.transcribe(crop, temperature=0.0,
+                                                   max_new_tokens=budget, language=None if args.language == 'auto' else args.language,
+                                                   beam_size=args.beam_size, word_timestamps=True,
+                                                   vad_filter=False, condition_on_previous_text=False)
+                    for row in segment_rows(segments, offset):
+                        row["window"] = (start, end)
+                        rows.append(row)
+            return rows
+        except RuntimeError:
+            if device == 'cpu':
+                raise
+            timings['recovery_gpu_fallback'] = True
+        finally:
+            if model is not None:
+                del model
+            gc.collect()

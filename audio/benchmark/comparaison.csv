@@ -1,0 +1,16 @@
+mode,clip,errors,words,errors_without_euh,words_without_euh
+baseline,018a_EARZ_020_050,18,98,14,94
+baseline,021b_EADD_005_035,26,88,21,83
+baseline,027a_EBRH_025_055,23,109,16,102
+baseline,033c_EBPH_000_030,11,120,5,113
+baseline,TOTAL,78,415,56,392
+verbatim,018a_EARZ_020_050,12,98,11,94
+verbatim,021b_EADD_005_035,17,88,16,83
+verbatim,027a_EBRH_025_055,19,109,18,102
+verbatim,033c_EBPH_000_030,9,120,4,113
+verbatim,TOTAL,57,415,49,392
+fast,018a_EARZ_020_050,17,98,13,94
+fast,021b_EADD_005_035,24,88,19,83
+fast,027a_EBRH_025_055,25,109,18,102
+fast,033c_EBPH_000_030,18,120,11,113
+fast,TOTAL,84,415,61,392
