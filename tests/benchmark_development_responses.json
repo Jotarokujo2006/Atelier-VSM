@@ -1,0 +1,697 @@
+[
+  {
+    "case": {
+      "name": "dev_impression",
+      "split": "development",
+      "segments": [
+        "On cartographie les affiches A12. Le parcours normal est impression puis massicotage. Nora est responsable de l'impression et Yanis est responsable du massicotage. Le fournisseur est Papier Bleu et le client est Expo Sud. Le service planning pilote la production. La demande est 120 affiches par jour. Le temps net disponible est 390 minutes par jour.",
+        "En impression le cycle est 48 secondes par affiche dont 30 secondes de valeur ajoutée. Avant impression le stock est 15 affiches et l'attente 8 minutes. Au massicotage le cycle est 22 secondes par affiche dont 18 secondes de valeur ajoutée. Avant massicotage le stock est 6 affiches et l'attente 3 minutes. Après massicotage les produits finis attendent l'expédition : stock 12 affiches et attente 25 minutes."
+      ],
+      "expected": {
+        "Impression": {
+          "cycle_s": 48,
+          "va_s": 30,
+          "stock_avant": 15,
+          "attente_avant_min": 8
+        },
+        "Massicotage": {
+          "cycle_s": 22,
+          "va_s": 18,
+          "stock_avant": 6,
+          "attente_avant_min": 3
+        }
+      },
+      "actors": {
+        "Impression": "Nora",
+        "Massicotage": "Yanis"
+      },
+      "project": {
+        "fournisseur": "Papier Bleu",
+        "client": "Expo Sud",
+        "pilotage": "planning",
+        "demande_par_jour": 120,
+        "minutes_disponibles_par_jour": 390
+      },
+      "output": {
+        "stock": 12,
+        "attente_min": 25
+      },
+      "strict": true
+    },
+    "facts": [
+      {
+        "champ": "cycle_s",
+        "etape": "impression",
+        "preuve": "Le cycle est 48 secondes par affiche",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 48
+      },
+      {
+        "champ": "va_s",
+        "etape": "impression",
+        "preuve": "dont 30 secondes de valeur ajoutée",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 30
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "impression",
+        "preuve": "l'attente 8 minutes",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 8
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "impression",
+        "preuve": "Avant impression le stock est 15 affiches",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "affiches",
+        "valeur": 15
+      },
+      {
+        "champ": "demande_par_jour",
+        "etape": "sortie",
+        "preuve": "La demande est 120 affiches par jour",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "affiches",
+        "valeur": 120
+      },
+      {
+        "champ": "minutes_disponibles_par_jour",
+        "etape": "sortie",
+        "preuve": "Le temps net disponible est 390 minutes par jour",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 390
+      },
+      {
+        "champ": "acteur",
+        "etape": "impression",
+        "preuve": "Nora est responsable de l'impression",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "Nora"
+      },
+      {
+        "champ": "acteur",
+        "etape": "massicotage",
+        "preuve": "Yanis est responsable du massicotage",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "Yanis"
+      },
+      {
+        "champ": "fournisseur",
+        "etape": "sortie",
+        "preuve": "Le fournisseur est Papier Bleu",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "Papier Bleu"
+      },
+      {
+        "champ": "client",
+        "etape": "sortie",
+        "preuve": "le client est Expo Sud",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "Expo Sud"
+      },
+      {
+        "champ": "pilotage",
+        "etape": "sortie",
+        "preuve": "Le service planning pilote la production",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "service planning"
+      },
+      {
+        "champ": "cycle_s",
+        "etape": "massicotage",
+        "preuve": "Au massicotage le cycle est 22 secondes par affiche",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 22
+      },
+      {
+        "champ": "va_s",
+        "etape": "massicotage",
+        "preuve": "dont 18 secondes de valeur ajoutée",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 18
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "massicotage",
+        "preuve": "l'attente 3 minutes",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 3
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "massicotage",
+        "preuve": "Avant massicotage le stock est 6 affiches",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "affiches",
+        "valeur": 6
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "sortie",
+        "preuve": "Après massicotage les produits finis attendent l'expédition : stock 12 affiches",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "affiches",
+        "valeur": 12
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "sortie",
+        "preuve": "attente 25 minutes",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 25
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "dev_correctif",
+      "split": "development",
+      "segments": [
+        "Le parcours normal est perçage puis vissage. Sami est responsable du perçage. Le cycle du perçage est 40 secondes par pièce. Je corrige : le cycle du perçage est 34 secondes par pièce. Avant perçage le stock est 0 et l'attente 0 minute.",
+        "Au vissage le cycle est une minute quinze par pièce dont 50 secondes de valeur ajoutée. Avant vissage le stock est 9 pièces et l'attente 4 minutes. L'objectif futur au vissage est 60 secondes par pièce."
+      ],
+      "expected": {
+        "Perçage": {
+          "cycle_s": 34,
+          "stock_avant": 0,
+          "attente_avant_min": 0
+        },
+        "Vissage": {
+          "cycle_s": 75,
+          "va_s": 50,
+          "stock_avant": 9,
+          "attente_avant_min": 4
+        }
+      },
+      "actors": {
+        "Perçage": "Sami"
+      },
+      "strict": true
+    },
+    "facts": [
+      {
+        "champ": "cycle_s",
+        "etape": "perçage",
+        "preuve": "Le cycle du perçage est 34 secondes par pièce.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 34
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "perçage",
+        "preuve": "Avant perçage le stock est 0 et l'attente 0 minute.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "pièces",
+        "valeur": 0
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "perçage",
+        "preuve": "Avant perçage le stock est 0 et l'attente 0 minute.",
+        "sources": [
+          0
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 0
+      },
+      {
+        "champ": "cycle_s",
+        "etape": "vissage",
+        "preuve": "Au vissage le cycle est 1 minute 15 par pièce",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 75
+      },
+      {
+        "champ": "va_s",
+        "etape": "vissage",
+        "preuve": "Au vissage le cycle est 1 minute 15 par pièce dont 50 secondes de valeur ajoutée.",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 50
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "vissage",
+        "preuve": "Avant vissage le stock est 9 pièces et l'attente 4 minutes.",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "pièces",
+        "valeur": 9
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "vissage",
+        "preuve": "Avant vissage le stock est 9 pièces et l'attente 4 minutes.",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 4
+      },
+      {
+        "champ": "demande_par_jour",
+        "etape": "vissage",
+        "preuve": "L'objectif futur au vissage est 60 secondes par pièce.",
+        "sources": [
+          2
+        ],
+        "statut": "cible",
+        "unite": "secondes",
+        "valeur": 60
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "dev_flux",
+      "split": "development",
+      "segments": [
+        "Le parcours normal est lavage puis séchage. Le fournisseur est Aqua et le client est Hotel Azur. Le service ordonnancement pilote la production. Au lavage le cycle est 55 secondes par pièce. Au séchage le cycle est 90 secondes par pièce.",
+        "Hotel Azur envoie une commande quotidienne à l'ordonnancement, qui transmet un programme quotidien au poste lavage. Entre lavage et séchage le transfert est FIFO."
+      ],
+      "expected": {
+        "Lavage": {
+          "cycle_s": 55
+        },
+        "Séchage": {
+          "cycle_s": 90
+        }
+      },
+      "actors": {},
+      "project": {
+        "fournisseur": "Aqua",
+        "client": "Hotel Azur",
+        "pilotage": "ordonnancement"
+      },
+      "transfers": {
+        "Séchage": "FIFO"
+      },
+      "flows": [
+        {
+          "de": "client",
+          "vers": "pilotage",
+          "keywords": [
+            "commande",
+            "quotid"
+          ]
+        },
+        {
+          "de": "pilotage",
+          "vers": "lavage",
+          "keywords": [
+            "programme",
+            "quotid"
+          ]
+        }
+      ],
+      "strict": true,
+      "transfer_convention": "incoming"
+    },
+    "facts": [
+      {
+        "champ": "cycle_s",
+        "etape": "lavage",
+        "preuve": "Au lavage le cycle est 55 secondes par pièce.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 55
+      },
+      {
+        "champ": "cycle_s",
+        "etape": "séchage",
+        "preuve": "Au séchage le cycle est 90 secondes par pièce.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 90
+      },
+      {
+        "champ": "transfert",
+        "etape": "lavage",
+        "preuve": "Entre lavage et séchage le transfert est FIFO.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "FIFO",
+        "valeur": "FIFO"
+      },
+      {
+        "champ": "acteur",
+        "etape": "lavage",
+        "preuve": "Le service ordonnancement pilote la production.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "service ordonnancement"
+      },
+      {
+        "champ": "fournisseur",
+        "etape": "",
+        "preuve": "Le fournisseur est Aqua et le client est Hotel Azur.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "Aqua"
+      },
+      {
+        "champ": "client",
+        "etape": "",
+        "preuve": "Le fournisseur est Aqua et le client est Hotel Azur.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "Hotel Azur"
+      },
+      {
+        "champ": "ordre",
+        "etape": "lavage",
+        "preuve": "Le parcours normal est lavage puis séchage.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "lavage puis séchage"
+      },
+      {
+        "champ": "ordre",
+        "etape": "séchage",
+        "preuve": "Le parcours normal est lavage puis séchage.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "lavage puis séchage"
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "dev_reference",
+      "split": "development",
+      "segments": [
+        "On décrit la fabrication des boitiers B16. Le parcours normal est moulage puis contrôle. Au moulage le cycle actuel est 42 secondes par boitier. Avant moulage le stock est 21 boitiers et l'attente 6 minutes.",
+        "Au contrôle le cycle est 18 secondes par boitier. La valeur ajoutée du contrôle est inconnue. Pour les produits B17, le moulage dure 160 secondes. Cette autre référence est hors périmètre."
+      ],
+      "expected": {
+        "Moulage": {
+          "cycle_s": 42,
+          "stock_avant": 21,
+          "attente_avant_min": 6
+        },
+        "Contrôle": {
+          "cycle_s": 18,
+          "va_s": null
+        }
+      },
+      "actors": {},
+      "strict": true
+    },
+    "facts": [
+      {
+        "champ": "cycle_s",
+        "etape": "moulage",
+        "preuve": "Au moulage le cycle actuel est 42 secondes par boitier.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 42
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "moulage",
+        "preuve": "Avant moulage le stock est 21 boitiers et l'attente 6 minutes.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "boitiers",
+        "valeur": 21
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "moulage",
+        "preuve": "Avant moulage le stock est 21 boitiers et l'attente ",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 6
+      },
+      {
+        "champ": "ordre",
+        "etape": "moulage",
+        "preuve": "Le parcours normal est moulage puis contrôle.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "moulage puis contrôle"
+      },
+      {
+        "champ": "ordre",
+        "etape": "controle",
+        "preuve": "Le parcours normal est moulage puis contrôle.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "",
+        "valeur": "moulage puis contrôle"
+      },
+      {
+        "champ": "cycle_s",
+        "etape": "controle",
+        "preuve": "Au contrôle le cycle est 18 secondes par boitier.",
+        "sources": [
+          2
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 18
+      },
+      {
+        "champ": "stock_avant",
+        "etape": "moulage",
+        "preuve": "Avant moulage le stock est 21 boitiers et l'attente 6 minutes.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "boitiers",
+        "valeur": 21
+      },
+      {
+        "champ": "attente_avant_min",
+        "etape": "moulage",
+        "preuve": "Avant moulage le stock est 21 boitiers et l'attente ",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "minutes",
+        "valeur": 6
+      },
+      {
+        "champ": "cycle_s",
+        "etape": "moulage",
+        "preuve": "Au moulage le cycle actuel est 42 secondes par boitier.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "secondes",
+        "valeur": 42
+      },
+      {
+        "champ": "demande_par_jour",
+        "etape": "controle",
+        "preuve": "N/A",
+        "sources": [
+          2
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      },
+      {
+        "champ": "minutes_disponibles_par_jour",
+        "etape": "controle",
+        "preuve": "N/A",
+        "sources": [
+          2
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      },
+      {
+        "champ": "acteur",
+        "etape": "controle",
+        "preuve": "N/A",
+        "sources": [
+          2
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      },
+      {
+        "champ": "fournisseur",
+        "etape": "controle",
+        "preuve": "N/A",
+        "sources": [
+          2
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      },
+      {
+        "champ": "client",
+        "etape": "controle",
+        "preuve": "N/A",
+        "sources": [
+          2
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      },
+      {
+        "champ": "pilotage",
+        "etape": "controle",
+        "preuve": "N/A",
+        "sources": [
+          2
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      },
+      {
+        "champ": "ordre",
+        "etape": "moulage",
+        "preuve": "Le parcours normal est moulage puis contrôle.",
+        "sources": [
+          1
+        ],
+        "statut": "actuel",
+        "unite": "N/A",
+        "valeur": "moulage puis controle"
+      },
+      {
+        "champ": "transfert",
+        "etape": "moulage",
+        "preuve": "N/A",
+        "sources": [
+          1
+        ],
+        "statut": "incertain",
+        "unite": "N/A",
+        "valeur": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,330 @@
+[
+  {
+    "name": "dev_impression",
+    "split": "development",
+    "segments": [
+      "On cartographie les affiches A12. Le parcours normal est impression puis massicotage. Nora est responsable de l'impression et Yanis est responsable du massicotage. Le fournisseur est Papier Bleu et le client est Expo Sud. Le service planning pilote la production. La demande est 120 affiches par jour. Le temps net disponible est 390 minutes par jour.",
+      "En impression le cycle est 48 secondes par affiche dont 30 secondes de valeur ajoutée. Avant impression le stock est 15 affiches et l'attente 8 minutes. Au massicotage le cycle est 22 secondes par affiche dont 18 secondes de valeur ajoutée. Avant massicotage le stock est 6 affiches et l'attente 3 minutes. Après massicotage les produits finis attendent l'expédition : stock 12 affiches et attente 25 minutes."
+    ],
+    "expected": {
+      "Impression": {
+        "cycle_s": 48,
+        "va_s": 30,
+        "stock_avant": 15,
+        "attente_avant_min": 8
+      },
+      "Massicotage": {
+        "cycle_s": 22,
+        "va_s": 18,
+        "stock_avant": 6,
+        "attente_avant_min": 3
+      }
+    },
+    "actors": {
+      "Impression": "Nora",
+      "Massicotage": "Yanis"
+    },
+    "project": {
+      "fournisseur": "Papier Bleu",
+      "client": "Expo Sud",
+      "pilotage": "planning",
+      "demande_par_jour": 120,
+      "minutes_disponibles_par_jour": 390
+    },
+    "output": {
+      "stock": 12,
+      "attente_min": 25
+    },
+    "strict": true
+  },
+  {
+    "name": "dev_correctif",
+    "split": "development",
+    "segments": [
+      "Le parcours normal est perçage puis vissage. Sami est responsable du perçage. Le cycle du perçage est 40 secondes par pièce. Je corrige : le cycle du perçage est 34 secondes par pièce. Avant perçage le stock est 0 et l'attente 0 minute.",
+      "Au vissage le cycle est une minute quinze par pièce dont 50 secondes de valeur ajoutée. Avant vissage le stock est 9 pièces et l'attente 4 minutes. L'objectif futur au vissage est 60 secondes par pièce."
+    ],
+    "expected": {
+      "Perçage": {
+        "cycle_s": 34,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      },
+      "Vissage": {
+        "cycle_s": 75,
+        "va_s": 50,
+        "stock_avant": 9,
+        "attente_avant_min": 4
+      }
+    },
+    "actors": {
+      "Perçage": "Sami"
+    },
+    "strict": true
+  },
+  {
+    "name": "dev_flux",
+    "split": "development",
+    "segments": [
+      "Le parcours normal est lavage puis séchage. Le fournisseur est Aqua et le client est Hotel Azur. Le service ordonnancement pilote la production. Au lavage le cycle est 55 secondes par pièce. Au séchage le cycle est 90 secondes par pièce.",
+      "Hotel Azur envoie une commande quotidienne à l'ordonnancement, qui transmet un programme quotidien au poste lavage. Entre lavage et séchage le transfert est FIFO."
+    ],
+    "expected": {
+      "Lavage": {
+        "cycle_s": 55
+      },
+      "Séchage": {
+        "cycle_s": 90
+      }
+    },
+    "actors": {},
+    "project": {
+      "fournisseur": "Aqua",
+      "client": "Hotel Azur",
+      "pilotage": "ordonnancement"
+    },
+    "transfers": {
+      "Séchage": "FIFO"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "lavage",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "strict": true,
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "dev_reference",
+    "split": "development",
+    "segments": [
+      "On décrit la fabrication des boitiers B16. Le parcours normal est moulage puis contrôle. Au moulage le cycle actuel est 42 secondes par boitier. Avant moulage le stock est 21 boitiers et l'attente 6 minutes.",
+      "Au contrôle le cycle est 18 secondes par boitier. La valeur ajoutée du contrôle est inconnue. Pour les produits B17, le moulage dure 160 secondes. Cette autre référence est hors périmètre."
+    ],
+    "expected": {
+      "Moulage": {
+        "cycle_s": 42,
+        "stock_avant": 21,
+        "attente_avant_min": 6
+      },
+      "Contrôle": {
+        "cycle_s": 18,
+        "va_s": null
+      }
+    },
+    "actors": {},
+    "strict": true
+  },
+  {
+    "name": "validation_dossiers",
+    "split": "validation",
+    "segments": [
+      "Bon, euh, pour nos dossiers on commence par l'accueil, ensuite c'est la validation. Notre client c'est Agence Atlas. Moi c'est Salma, je suis responsable de l'accueil. Adam est responsable de la validation. On reçoit une demande de quatre-vingt-cinq dossiers par jour. En retirant les pauses, le temps net disponible est de trois cent soixante minutes par jour.",
+      "Alors à l'accueil, le cycle c'est quarante-cinq secondes par dossier. Là-dedans on a vingt secondes de valeur ajoutée. Avant accueil, on a sept dossiers en stock, et onze minutes d'attente. A la validation le cycle est de deux minutes par dossier, dont quatre-vingts secondes de valeur ajoutée. Avant validation on n'a aucun stock, et zéro minute d'attente, c'est vraiment zéro."
+    ],
+    "expected": {
+      "Accueil": {
+        "cycle_s": 45,
+        "va_s": 20,
+        "stock_avant": 7,
+        "attente_avant_min": 11
+      },
+      "Validation": {
+        "cycle_s": 120,
+        "va_s": 80,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Accueil": "Salma",
+      "Validation": "Adam"
+    },
+    "project": {
+      "client": "Agence Atlas",
+      "demande_par_jour": 85,
+      "minutes_disponibles_par_jour": 360
+    },
+    "strict": true
+  },
+  {
+    "name": "validation_bocaux",
+    "split": "validation",
+    "segments": [
+      "Pour les bocaux, le parcours normal est remplissage puis fermeture. Le fournisseur est Verre Clair et le client est Epicerie Centrale. Le service logistique pilote la production. La demande est 240 bocaux par jour. Le temps net disponible est 420 minutes par jour.",
+      "Au remplissage le cycle est 28 secondes par bocal dont 19 secondes de valeur ajoutée. Avant remplissage le stock est 40 bocaux et l'attente 15 minutes. A la fermeture le cycle est 16 secondes par bocal dont 12 secondes de valeur ajoutée. Avant fermeture le stock est 13 bocaux et l'attente 5 minutes. Entre remplissage et fermeture le transfert est poussé."
+    ],
+    "expected": {
+      "Remplissage": {
+        "cycle_s": 28,
+        "va_s": 19,
+        "stock_avant": 40,
+        "attente_avant_min": 15
+      },
+      "Fermeture": {
+        "cycle_s": 16,
+        "va_s": 12,
+        "stock_avant": 13,
+        "attente_avant_min": 5
+      }
+    },
+    "actors": {},
+    "project": {
+      "fournisseur": "Verre Clair",
+      "client": "Epicerie Centrale",
+      "pilotage": "logistique",
+      "demande_par_jour": 240,
+      "minutes_disponibles_par_jour": 420
+    },
+    "transfers": {
+      "Fermeture": "Poussé"
+    },
+    "strict": true,
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "validation_correction",
+    "split": "validation",
+    "segments": [
+      "Le parcours normal est ponçage puis vernissage. Le cycle du ponçage est 65 secondes par pièce. Non, je rectifie : le cycle actuel du ponçage est 58 secondes par pièce dont 40 secondes de valeur ajoutée. Avant ponçage le stock est 17 pièces et l'attente 14 minutes.",
+      "Au vernissage le cycle actuel est 100 secondes par pièce. Le temps à valeur ajoutée du vernissage n'a pas été mesuré. Avant vernissage le stock est 4 pièces et l'attente 2 minutes. L'objectif futur du vernissage est 70 secondes par pièce. Après vernissage les produits finis attendent l'expédition : stock 8 pièces et attente 35 minutes."
+    ],
+    "expected": {
+      "Ponçage": {
+        "cycle_s": 58,
+        "va_s": 40,
+        "stock_avant": 17,
+        "attente_avant_min": 14
+      },
+      "Vernissage": {
+        "cycle_s": 100,
+        "va_s": null,
+        "stock_avant": 4,
+        "attente_avant_min": 2
+      }
+    },
+    "actors": {},
+    "output": {
+      "stock": 8,
+      "attente_min": 35
+    },
+    "strict": true
+  },
+  {
+    "name": "validation_chemises",
+    "split": "validation",
+    "segments": [
+      "Nous étudions la référence C44. Le parcours normal est couture puis repassage. Lina est responsable de la couture et Mehdi est responsable du repassage. En couture le cycle actuel est 110 secondes par chemise dont 85 secondes de valeur ajoutée. Avant couture le stock est 26 chemises et l'attente 18 minutes.",
+      "Au repassage le cycle est 75 secondes par chemise dont 60 secondes de valeur ajoutée. Avant repassage le stock est 5 chemises et l'attente 3 minutes. Pour les modèles C45, la couture dure 200 secondes. Ces modèles sont hors périmètre. Entre couture et repassage le transfert est tiré."
+    ],
+    "expected": {
+      "Couture": {
+        "cycle_s": 110,
+        "va_s": 85,
+        "stock_avant": 26,
+        "attente_avant_min": 18
+      },
+      "Repassage": {
+        "cycle_s": 75,
+        "va_s": 60,
+        "stock_avant": 5,
+        "attente_avant_min": 3
+      }
+    },
+    "actors": {
+      "Couture": "Lina",
+      "Repassage": "Mehdi"
+    },
+    "transfers": {
+      "Repassage": "Tiré"
+    },
+    "strict": true,
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "validation_flux",
+    "split": "validation",
+    "segments": [
+      "Le parcours normal est préparation puis emballage. Le client est Boutique Jade et le fournisseur est Depot Est. Le service planification pilote la production. En préparation le cycle est 38 secondes par colis. A l'emballage le cycle est 26 secondes par colis.",
+      "Boutique Jade envoie une commande quotidienne à la planification. La planification transmet un programme quotidien à la préparation. Entre préparation et emballage le transfert est FIFO. Après emballage les produits finis attendent l'expédition : stock 10 colis et attente 40 minutes."
+    ],
+    "expected": {
+      "Préparation": {
+        "cycle_s": 38
+      },
+      "Emballage": {
+        "cycle_s": 26
+      }
+    },
+    "actors": {},
+    "project": {
+      "client": "Boutique Jade",
+      "fournisseur": "Depot Est",
+      "pilotage": "planification"
+    },
+    "transfers": {
+      "Emballage": "FIFO"
+    },
+    "output": {
+      "stock": 10,
+      "attente_min": 40
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "préparation",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "strict": true,
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "validation_incomplet",
+    "split": "validation",
+    "segments": [
+      "Alors les appareils, ils passent d'abord par la réception puis par le diagnostic. A la réception, le cycle est de cinquante secondes par appareil. Avant réception, stock zéro appareil, attente zéro minute. Pour la réception, le temps à valeur ajoutée, on ne l'a pas mesuré.",
+      "Pour le diagnostic, le cycle et la valeur ajoutée, franchement on ne sait pas encore. Avant diagnostic il reste trois appareils en stock et sept minutes d'attente. On voudrait un cycle de quatre-vingt-dix secondes au diagnostic le mois prochain, mais ce n'est pas une mesure actuelle."
+    ],
+    "expected": {
+      "Réception": {
+        "cycle_s": 50,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      },
+      "Diagnostic": {
+        "cycle_s": null,
+        "va_s": null,
+        "stock_avant": 3,
+        "attente_avant_min": 7
+      }
+    },
+    "actors": {},
+    "strict": true
+  }
+]

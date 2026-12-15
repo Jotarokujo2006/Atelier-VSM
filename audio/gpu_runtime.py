@@ -1,5 +1,6 @@
 import gc
 import os
+import json
 from pathlib import Path
 import sys
 
@@ -41,7 +42,7 @@ def local_model(name, directory):
     return name
 
 
-def segment_rows(segments, offset=0):
+def segment_rows(segments, offset=0, progress=None):
     rows = []
     for segment in segments:
         row = {'start': offset + float(segment.start), 'end': offset + float(segment.end),
@@ -57,6 +58,8 @@ def segment_rows(segments, offset=0):
                 item['probability'] = float(probability)
             row['words'].append(item)
         rows.append(row)
+        if progress:
+            progress(row['end'])
     return rows
 
 
@@ -76,8 +79,16 @@ def recognize(samples, args, timings, measure):
             with measure(timings, "transcription_inference"):
                 segments, info = model.transcribe(samples, task="transcribe",
                     language=None if args.language == "auto" else args.language,
-                    beam_size=args.beam_size, word_timestamps=True, vad_filter=not args.no_vad)
-                rows = segment_rows(segments)
+                    beam_size=args.beam_size, word_timestamps=True, vad_filter=not args.no_vad,
+                    **({'initial_prompt': args.initial_prompt} if getattr(args, 'initial_prompt', '') else {}))
+                duration = getattr(info, 'duration', 0) or 0
+                last = [-1]
+                def notify(end):
+                    percent = min(100, int(100 * end / duration)) if duration else -1
+                    if percent > last[0]:
+                        last[0] = percent
+                        print('@@VSM_PROGRESS ' + json.dumps({'stage': 'transcription', 'fraction': percent / 100}), file=sys.stderr, flush=True)
+                rows = segment_rows(segments, progress=notify)
             args.whisper_device = device
             return rows, info
         except RuntimeError as exc:
@@ -109,7 +120,8 @@ def recognize_regions(samples, args, regions, timings, measure):
                     crop = samples[int(offset * 16000):int((end + 1) * 16000)]
                     segments, _ = model.transcribe(crop, language=None if args.language == 'auto' else args.language,
                                                    beam_size=args.beam_size, word_timestamps=True,
-                                                   vad_filter=False, condition_on_previous_text=False)
+                                                   vad_filter=False, condition_on_previous_text=False,
+                                                   **({'initial_prompt': args.initial_prompt} if getattr(args, 'initial_prompt', '') else {}))
                     rows.extend(segment_rows(segments, offset))
             return rows
         except RuntimeError:

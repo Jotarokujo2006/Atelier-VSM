@@ -10,7 +10,22 @@ NUMBERS = dict(zip(
     range(17),
 ))
 NUMBERS["une"] = 1
-COUNT = r"(?:\d+(?:[.,]\d+)?|" + "|".join(NUMBERS) + r")"
+for number in range(17, 100):
+    if number < 20:
+        word = "dix-" + next(k for k, v in NUMBERS.items() if v == number - 10)
+    elif number < 70:
+        tens = {2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante"}[number // 10]
+        rest = number % 10
+        word = tens if not rest else tens + ("-et-" if rest == 1 else "-") + next(k for k, v in NUMBERS.items() if v == rest)
+    elif number < 80:
+        word = "soixante-" + ("et-" if number == 71 else "") + next(k for k, v in NUMBERS.items() if v == number - 60)
+    else:
+        rest = number - 80
+        word = "quatre-vingts" if not rest else "quatre-vingt-" + next(k for k, v in NUMBERS.items() if v == rest)
+    NUMBERS[word] = number
+    NUMBERS[word.replace("-", " ")] = number
+NUMBERS.update({"quatre-vingt": 80, "quatre vingt": 80, "cent": 100, "mille": 1000})
+COUNT = r"(?:\d+(?:[.,]\d+)?|" + "|".join(re.escape(word) for word in sorted(NUMBERS, key=len, reverse=True)) + r")"
 DURATION = rf"(?P<number>{COUNT})\s*(?P<unit>secondes?|minutes?|heures?|s|min|h)\b"
 CORRECTION = re.compile(
     r"^(?:(?:non[, ]+)?(?:je corrige|je rectifie|rectification|correction)|non(?=\s*[, :]))"
@@ -46,7 +61,7 @@ def review_only(sentence):
         return "Objectif ou valeur historique"
     if re.search(r"\b(?:par|pour (?:un|le|chaque))\s+lots?\b|\blot de\b", text):
         return "Mesure par lot"
-    if re.search(r"\b(?:peut-etre|environ|a peu pres|entre|pas|jamais)\b", text):
+    if re.search(r"\b(?:peut-etre|environ|a peu pres|pas|jamais)\b", text) or re.search(rf"\bentre\s+{COUNT}\b", text):
         return "Mesure à vérifier"
 
 

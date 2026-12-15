@@ -1,70 +1,21 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atelier VSM · Projets</title>
-  <link rel="stylesheet" href="/assets/atelier.css">
-  <link rel="stylesheet" href="/assets/portail.css">
-  <script defer src="/assets/portail.js"></script>
-</head>
-<body>
-<header class="appbar"><div class="bar-inner"><div class="brand"><span class="brandmark">↳</span>Atelier <b>VSM</b></div>
-<div class="bar-actions"><span id="identity"></span><button id="settings-open" hidden class="bordered">Paramètres</button><button id="logout" hidden class="bordered">Déconnexion</button></div></div></header>
-<main class="page">
-<section id="login-pane" hidden class="access-card">
-  <h1>Connexion</h1>
-  <form id="login"><label class="field">Identifiant<input name="login" autocomplete="username" required autofocus></label>
-  <label class="field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
-  <button class="primary">Se connecter</button></form>
-  <button id="register-open" class="bordered auth-link">Créer un compte</button>
-</section>
-<section id="register-pane" hidden class="access-card">
-  <h1>Créer un compte</h1>
-  <p class="hint">Le rôle Lecteur permet de consulter les cartes validées. Un administrateur peut créer un compte Analyste pour traiter des audios.</p>
-  <form id="register">
-    <label class="field">Identifiant<input name="login" required autocomplete="username"></label>
-    <label class="field">Mot de passe (12 caractères minimum)<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
-    <label class="field">Confirmer le mot de passe<input name="confirmation" type="password" autocomplete="new-password" required></label>
-    <button class="primary">Créer le compte</button>
-  </form>
-  <button id="login-open" class="bordered auth-link">Retour à la connexion</button>
-</section>
-<div id="message" role="status" hidden class="notice"></div>
-<section id="workspace" hidden>
-  <div class="project-head"><h1>Projets VSM</h1></div>
-  <div class="workspace-grid">
-    <section id="upload-pane" class="panel" hidden><h2>Nouvelle cartographie</h2>
-      <form id="upload">
-        <label class="field">Enregistrement audio<input name="file" type="file" required accept=".wav,.mp3,.m4a,.ogg,.flac,.webm,.aac,.mp4"></label>
-        <label class="field">Qualité de transcription<select name="quality">
-          <option value="rapide">Rapide · Whisper small</option>
-          <option value="equilibree">Équilibrée · Whisper medium</option>
-          <option value="precision">Haute précision · Whisper large-v3</option>
-        </select></label>
-        <p class="hint">Les modèles plus grands demandent plus de mémoire et de temps. Taille maximale du fichier : 200 Mio.</p>
-        <button class="primary">Transcrire et créer la carte</button>
-      </form>
-    </section>
-    <section class="panel list-panel"><h2>Cartographies accessibles</h2><div id="projects"></div></section>
-  </div>
-</section>
-<section id="settings-pane" hidden>
-  <div class="project-head"><h1>Paramètres</h1><button id="settings-back" class="bordered">Retour aux projets</button></div>
-  <section class="panel settings-account">
-    <h2>Mon compte</h2>
-    <form id="password-change">
-      <label class="field">Mot de passe actuel<input name="current" type="password" autocomplete="current-password" required></label>
-      <label class="field">Nouveau mot de passe (12 caractères minimum)<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
-      <label class="field">Confirmer le nouveau mot de passe<input name="confirmation" type="password" autocomplete="new-password" required></label>
-      <button class="primary">Changer le mot de passe</button>
-    </form>
-  </section>
-  <details id="account-pane" hidden class="panel"><summary>Créer un compte avec un rôle</summary><form id="account">
-    <label class="field">Identifiant<input name="login" required pattern="[A-Za-z0-9_.\-]{2,64}" autocomplete="off"></label>
-    <label class="field">Mot de passe initial<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
-    <label class="field">Rôle<select name="role"><option value="lecteur">Lecteur</option><option value="analyste">Analyste</option><option value="admin">Administrateur</option></select></label>
-    <button class="bordered">Créer le compte</button>
-  </form></details>
-</section>
-</main></body></html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Atelier VSM · Espace de travail</title><link rel="stylesheet" href="/assets/atelier.css"><link rel="stylesheet" href="/assets/portail.css"><script defer src="/assets/portail.js"></script></head>
+<body class="portal"><aside id="sidebar" class="sidebar" hidden>
+<a class="side-brand" href="/"><span class="brand-symbol">↳</span><span>Atelier <b>VSM</b><small>CARTOGRAPHIE DES PROCESSUS</small></span></a>
+<div class="workspace-tag"><span class="workspace-avatar">A</span><span>Espace de travail<small>Cartographie des processus</small></span></div>
+<div class="nav-caption">ESPACE DE TRAVAIL</div><nav aria-label="Navigation principale"><button data-nav="overview"><span>▦</span>Vue d’ensemble</button><button data-nav="projects"><span>▤</span>Cartographies<b id="nav-count">0</b></button><button data-nav="new" id="new-nav"><span>＋</span>Nouvelle analyse</button></nav>
+<div class="nav-caption nav-second">PRÉFÉRENCES</div><nav aria-label="Ressources"><button id="settings-open" data-nav="settings"><span>⚙</span>Paramètres</button><button data-nav="help"><span>?</span>Référence des données</button></nav>
+
+<div class="side-account"><span id="account-avatar" class="account-avatar">A</span><span><strong id="account-name"></strong><small id="account-role"></small></span><button id="logout" aria-label="Déconnexion">↪</button></div></aside>
+<div class="portal-main"><header id="topbar" class="portal-topbar" hidden><div class="breadcrumb">Espace de travail <span>/</span> <strong id="breadcrumb">Vue d’ensemble</strong></div><div class="topbar-right"><span class="local-label"><i></i>Traitement local</span><span id="identity"></span></div></header><main class="portal-content">
+<section id="login-pane" class="login-layout" hidden><div class="login-presentation"><div class="login-wordmark">Atelier <b>VSM</b></div><p>Transcription audio · Extraction de données · Cartographie VSM</p></div><div class="access-card"><h2>Connexion</h2><form id="login"><label class="field">Identifiant<input name="login" autocomplete="username" required></label><label class="field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Se connecter →</button></form><button id="register-open" class="auth-link">Créer un compte</button></div></section>
+<section id="register-pane" hidden class="access-card register-card"><div class="eyebrow">COMPTE</div><h1>Créer un compte</h1><p class="muted">Le rôle Lecteur permet de consulter les cartes validées. Un administrateur peut créer un compte Analyste pour traiter des audios.</p><form id="register"><label class="field">Identifiant<input name="login" autocomplete="username" required></label><label class="field">Mot de passe<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label><label class="field">Confirmer le mot de passe<input name="confirmation" type="password" autocomplete="new-password" required></label><p class="hint">12 caractères minimum.</p><button class="primary">Créer le compte</button></form><button id="login-open" class="auth-link">Retour à la connexion</button></section>
+<div id="message" role="status" class="notice" hidden></div><div id="demo-banner" class="demo-banner" hidden>Espace de démonstration · Projets issus des tests de validation.</div>
+<section id="workspace" hidden><div class="dashboard-heading"><div><div class="eyebrow">ACTIVITÉ</div><h1 id="page-title">Vue d’ensemble<span>.</span></h1><p id="page-description" class="muted">Une vue claire de vos processus, de l’analyse à la validation.</p></div><button data-nav="new" class="primary new-analysis">＋ Nouvelle analyse</button></div>
+<div id="overview-pane"><div class="dashboard-stats" aria-label="Activité des cartographies">
+<div class="dashboard-stat"><div><span>Cartographies</span><span class="stat-icon">▤</span></div><strong id="stat-total">0</strong><small>Projets accessibles</small></div><div class="dashboard-stat"><div><span>À vérifier</span><span class="stat-icon amber">◇</span></div><strong id="stat-review">0</strong><small>Brouillons en attente de vérification</small></div><div class="dashboard-stat"><div><span>Validées</span><span class="stat-icon green">✓</span></div><strong id="stat-approved">0</strong><small>Cartographies validées</small></div><div class="dashboard-stat"><div><span>En cours</span><span class="stat-icon">◷</span></div><strong id="stat-active">0</strong><small>En attente ou en traitement</small></div></div>
+<div class="dashboard-grid operational-summary"><section class="panel"><h2>Nouvelle analyse</h2><p class="muted">Fichier audio en français · 200 Mo maximum</p><div class="format-list">WAV · MP3 · M4A · MP4 · OGG · FLAC · WEBM · AAC</div><button data-nav="new" class="primary new-analysis">Importer un enregistrement</button></section><section class="panel"><div class="section-heading"><h2>Configuration d’analyse</h2><button data-nav="settings" class="text-link">Modifier</button></div><dl class="config-summary"><div><dt>Qualité par défaut</dt><dd id="summary-quality">—</dd></div><div><dt>Nombre de voix</dt><dd id="summary-speakers">—</dd></div><div><dt>Vocabulaire métier</dt><dd id="summary-vocabulary">—</dd></div></dl></section></div></div>
+<section id="projects-pane" class="panel projects-panel"><div class="section-heading"><div><div class="section-caption">PROJETS</div><h2 id="projects-title">Cartographies récentes</h2></div><button data-nav="projects" id="all-projects" class="text-link">Tout voir →</button></div><div class="project-filters"><label class="search-field"><span>⌕</span><input id="project-search" type="search" aria-label="Rechercher une cartographie" placeholder="Rechercher une cartographie…"></label><select id="project-status" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option value="brouillon">À vérifier</option><option value="valide">Validées</option><option value="active">En cours</option><option value="erreur">En erreur</option></select></div><div class="project-table-head"><span>CARTOGRAPHIE</span><span>CRÉÉE LE</span><span>STATUT</span><span></span></div><div id="projects"></div></section>
+<section id="upload-pane" class="panel upload-panel" hidden><div class="section-caption">NOUVELLE CARTOGRAPHIE</div><h2>Enregistrement audio</h2><p class="muted">Transcription et extraction des données VSM.</p><form id="upload"><label class="field">Nom du projet<input name="title" maxlength="160" placeholder="Ex. Fabrication des coffrets C54"></label><label class="drop-zone"><span class="upload-symbol">↥</span><strong>Fichier audio</strong><span>MP3, WAV, M4A, MP4, OGG, FLAC, WEBM ou AAC · 200 Mo maximum</span><input name="file" type="file" required accept=".wav,.mp3,.m4a,.mp4,.ogg,.flac,.webm,.aac"></label><div class="form-columns"><label class="field">Qualité de transcription<select name="quality"><option value="rapide">Rapide</option><option value="equilibree">Équilibrée</option><option value="precision">Haute précision</option></select></label><label class="field">Nombre de voix<select name="speakers"><option value="auto">Détection automatique</option><option value="1">Une voix — monologue</option><option value="2">2 voix</option><option value="3">3 voix</option><option value="4">4 voix</option><option value="5">5 voix</option><option value="6">6 voix</option></select></label></div><p class="hint">Une qualité élevée augmente le temps de traitement.</p><button class="primary">Lancer l’analyse →</button></form><div id="upload-progress" class="upload-progress" hidden><div class="progress-heading"><strong>Avancement estimé</strong><output id="progress-percent">0 %</output></div><progress id="analysis-progress" class="analysis-progress" max="100" value="0" aria-label="Avancement estimé de l’analyse">0 %</progress><p class="hint">Estimation par étapes et blocs traités.</p><strong id="progress-label"></strong><ol><li>Réception</li><li>Transcription</li><li>Extraction</li><li>Brouillon</li></ol><p id="progress-detail" class="muted"></p><a id="progress-open" class="bordered progress-open" hidden>Ouvrir le brouillon</a></div></section></section>
+<section id="settings-pane" hidden><div class="dashboard-heading"><div><div class="eyebrow">CONFIGURATION</div><h1>Paramètres</h1><p class="muted">Préférences enregistrées par compte.</p></div><button id="settings-back" class="bordered">Retour à l’accueil</button></div><div class="settings-layout"><nav class="settings-nav" aria-label="Rubriques des paramètres"><a href="#analysis-settings">Analyse & transcription</a><a href="#vocabulary-settings">Vocabulaire métier</a><a href="#profile-settings">Compte & sécurité</a><a href="#account-pane" id="admin-settings-link" hidden>Équipe & accès</a></nav><div class="settings-sections"><form id="preferences"><section id="analysis-settings" class="panel settings-section"><div class="section-caption">01 / TRAITEMENT</div><h2>Analyse & transcription</h2><p class="muted">Valeurs par défaut des nouvelles analyses.</p><div class="form-columns"><label class="field">Qualité par défaut<select name="quality"><option value="rapide">Rapide</option><option value="equilibree">Équilibrée</option><option value="precision">Haute précision</option></select></label><label class="field">Nombre de voix par défaut<select name="speakers"><option value="auto">Détection automatique</option><option value="1">Une voix — monologue</option><option value="2">2 voix</option><option value="3">3 voix</option><option value="4">4 voix</option><option value="5">5 voix</option><option value="6">6 voix</option></select></label></div><label class="toggle-row"><span><strong>Récupérer les passages oubliés</strong><small>Retranscrire les zones de parole sans texte.</small></span><input type="checkbox" name="repair_gaps" checked></label></section><section id="vocabulary-settings" class="panel settings-section"><div class="section-caption">02 / CONTEXTE MÉTIER</div><h2>Vocabulaire métier</h2><p class="muted">Noms propres et références utilisés comme contexte de transcription.</p><label class="field">Fournisseurs, clients, postes et références<textarea name="vocabulary" rows="4" maxlength="1000" placeholder="Ex. Acier Ouest, Nova Industrie, coffrets C54, ordonnancement…"></textarea></label><p class="hint">1 000 caractères maximum. Application aux nouvelles analyses.</p></section><div class="preferences-actions"><span id="preferences-status" role="status"></span><button class="primary">Enregistrer les préférences</button></div></form><section id="profile-settings" class="panel settings-section"><div class="section-caption">03 / COMPTE</div><h2>Compte & sécurité</h2><div class="profile-info"><span>Identifiant<strong id="profile-login"></strong></span><span>Rôle<strong id="profile-role"></strong></span></div><form id="password-change"><label class="field">Mot de passe actuel<input name="current" type="password" autocomplete="current-password" required></label><div class="form-columns"><label class="field">Nouveau mot de passe<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label><label class="field">Confirmer<input name="confirmation" type="password" autocomplete="new-password" required></label></div><p class="hint">12 caractères minimum. Les autres sessions seront déconnectées.</p><button class="bordered">Changer le mot de passe</button></form></section><section id="account-pane" hidden class="panel settings-section"><div class="section-caption">04 / ADMINISTRATION</div><h2>Équipe & accès</h2><div id="team-list"></div><details><summary>Créer un compte avec un rôle</summary><form id="account"><label class="field">Identifiant<input name="login" required autocomplete="off"></label><label class="field">Mot de passe initial<input name="password" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label><label class="field">Rôle<select name="role"><option value="lecteur">Lecteur</option><option value="analyste">Analyste</option><option value="admin">Administrateur</option></select></label><button class="bordered">Créer le compte</button></form></details></section></div></div></section>
+<section id="help-pane" hidden><div class="dashboard-heading"><div><h1>Référence des données</h1></div></div><div class="help-grid"><article class="panel"><h2>Périmètre</h2><p>Produit ou référence, fournisseur, client, pilotage et ordre des étapes. Les mesures actuelles, historiques, futures et hors périmètre sont traitées séparément.</p></article><article class="panel"><h2>Mesures</h2><p>Cycle et valeur ajoutée : secondes par unité. Stock : nombre de pièces. Attente : minutes. Le stock et l’attente d’une étape correspondent à son entrée.</p></article><article class="panel"><h2>Vérification</h2><p>Les valeurs contradictoires restent en attente de confirmation. Chaque proposition conserve sa citation et son horodatage. Une valeur absente reste non renseignée ; zéro correspond à une mesure.</p></article><article class="panel"><h2>Export</h2><p>JSON : données du projet. SVG : cartographie vectorielle. PDF : impression de la carte. La validation est requise pour l’export de la cartographie.</p></article></div></section><footer id="portal-footer" hidden><span>Atelier VSM</span></footer></main></div></body></html>

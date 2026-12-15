@@ -43,13 +43,24 @@
   let zoom = 1, timer = 0;
   const jobId = location.pathname.match(/^\/carte\/([a-f0-9]{32})$/)?.[1];
   let editable = true, revision = 0;
+  let review = {issues: [], evidence: []}, reviewAudio = null;
+  function showReview() {
+    if (!jobId || !editable) return;
+    $("#review-panel").hidden = false;
+    Verification.render($("#review-items"), review, p, {audio: reviewAudio, notice: annonce,
+      changed: () => { signaler(); rafraichir(); }});
+  }
   async function persist(approved) {
     if (!jobId) return true;
     const panel = $(".page"), bar = $(".appbar");
     panel.inert = bar.inert = true;
     try {
-      const result = await Api.post("/api/jobs/" + jobId, {revision, approved, project:p});
+      Verification.invalidate(review, p);
+      const decisions = (review.issues || []).map(({id, status}) => ({id, status}));
+      const result = await Api.post("/api/jobs/" + jobId, {revision, approved, project:p, decisions});
       revision = result.revision;
+      review = result.verification || review;
+      showReview();
       modifie = false;
       return true;
     } catch (error) {
@@ -68,6 +79,8 @@
   }
   function signaler() {
     modifie = true; valide = false; $("#print-area").replaceChildren();
+    Verification.invalidate(review, p);
+    showReview();
   }
   function titre() { return p.nom.trim() || "Projet sans titre"; }
   function erreurs() {
@@ -187,7 +200,7 @@
     const entree = section(form, "Avant cette étape"); entree.style.marginTop = "21px";
     const box = champs(entree);
     champ(box, e, "attente_avant_min", "Attente (min)", num); champ(box, e, "stock_avant", "Stock (unités)", num); champ(box, e, "transfert", "Mode de transfert", transferts);
-    form.append(el("p", {class: "hint"}, "Une case vide signifie « non renseigné ». Saisis 0 pour une absence observée. L’attente et le stock restent rattachés à l’étape si tu la déplaces."));
+    form.append(el("p", {class: "hint"}, "Case vide : non renseigné. Zéro : absence observée. Stock et attente associés à l’entrée de l’étape."));
   }
   function editerProjet() {
     const general = champs(section(editeur, "Identification du projet"), "two");
@@ -297,6 +310,10 @@
         }
         afficher(); break;
       case "valider": {
+        if (Verification.pending(review, p).length) {
+          showReview(); $("#review-panel").scrollIntoView({block: "start"});
+          annonce("Vérifications requises avant validation."); return;
+        }
         erreursVisibles = true; erreurs();
         if (Modele.problemes(p).length) { $("#issues").scrollIntoView({block: "nearest"}); return; }
         const n = donneesManquantes();
@@ -380,6 +397,8 @@
     try {
       const job = await Api.request("/api/jobs/" + jobId);
       editable = job.editable; revision = job.revision;
+      if (editable) $(".page").classList.add('review-layout');
+      review = job.verification || {issues: [], evidence: []};
       remplacer(Modele.charger(job.project), job.state === "valide" ? "carte" : "donnees");
       valide = job.state === "valide";
       $("#store-draft").hidden = !editable;
@@ -387,6 +406,10 @@
         if (await persist(false)) { valide = false; entete(); annonce("Brouillon enregistré."); }
       };
       $("#transcript").textContent = job.transcript;
+      if (job.audio_url && editable) {
+        reviewAudio = $("#review-audio"); reviewAudio.src = job.audio_url; reviewAudio.hidden = false;
+      }
+      showReview();
       for (const note of job.notes) $("#extraction-notes").append(el("li", {}, note));
       $("#evidence").hidden = !editable;
       $("[data-view=donnees]").hidden = !editable;

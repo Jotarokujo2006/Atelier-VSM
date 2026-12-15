@@ -1,0 +1,17 @@
+[
+  {
+    "name": "natural_french",
+    "segments": ["On commence par la découpe, puis on passe à l'emballage.", "À la découpe, chaque pièce nous prend trois minutes.", "Pour emballer une pièce, il faut deux minutes.", "Entre la découpe et l'emballage, les pièces attendent quinze minutes.", "Il y a huit pièces en stock devant l'emballage."],
+    "expected": {"Découpe": {"cycle_s": 180}, "Emballage": {"cycle_s": 120, "attente_avant_min": 15, "stock_avant": 8}}
+  },
+  {
+    "name": "correction_and_target",
+    "segments": ["Au montage, le cycle est de quatre minutes par pièce.", "Je corrige : au montage, c'est trois minutes par pièce actuellement.", "Notre objectif serait deux minutes par pièce au montage."],
+    "expected": {"Montage": {"cycle_s": 180}}
+  },
+  {
+    "name": "unresolved_conflict",
+    "segments": ["Le montage prend quatre minutes par pièce.", "Je ne suis pas d'accord, le montage prend cinq minutes par pièce.", "On vérifiera demain, personne ne confirme la bonne valeur."],
+    "expected": {"Montage": {"cycle_s": null}}
+  }
+]

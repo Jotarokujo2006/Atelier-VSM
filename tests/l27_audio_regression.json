@@ -1,0 +1,4636 @@
+{
+  "transcript": {
+    "speaker_segments": [
+      {
+        "start": 0.0,
+        "end": 3.04,
+        "text": "Bonjour, je suis Nassim du service ordonnancement.",
+        "words": [
+          {
+            "start": 0.1408695652173913,
+            "end": 0.4427329192546584,
+            "text": " Bonjour,",
+            "asr_start": 0.0,
+            "asr_end": 0.2,
+            "alignment_score": -0.06449551920273475,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 0.9860869565217392,
+            "end": 1.026335403726708,
+            "text": " je",
+            "asr_start": 0.5,
+            "asr_end": 0.9,
+            "alignment_score": -0.00020185937319183722,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.106832298136646,
+            "end": 1.2275776397515528,
+            "text": " suis",
+            "asr_start": 0.9,
+            "asr_end": 1.16,
+            "alignment_score": -0.031240849049936514,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.3080745341614908,
+            "end": 1.6703105590062113,
+            "text": " Nassim",
+            "asr_start": 1.16,
+            "asr_end": 1.56,
+            "alignment_score": -0.21587223287982246,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.9922981366459627,
+            "end": 2.052670807453416,
+            "text": " du",
+            "asr_start": 1.56,
+            "asr_end": 1.86,
+            "alignment_score": -0.4429716616868973,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 2.133167701863354,
+            "end": 2.3947826086956523,
+            "text": " service",
+            "asr_start": 1.86,
+            "asr_end": 2.3,
+            "alignment_score": -1.2656915026849933,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 2.4954037267080746,
+            "end": 3.0991304347826087,
+            "text": " ordonnancement.",
+            "asr_start": 2.3,
+            "asr_end": 3.04,
+            "alignment_score": -0.17845840438219188,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 0.0,
+            "end": 0.2,
+            "text": " Bonjour,"
+          },
+          {
+            "start": 0.5,
+            "end": 0.9,
+            "text": " je"
+          },
+          {
+            "start": 0.9,
+            "end": 1.16,
+            "text": " suis"
+          },
+          {
+            "start": 1.16,
+            "end": 1.56,
+            "text": " Nassim"
+          },
+          {
+            "start": 1.56,
+            "end": 1.86,
+            "text": " du"
+          },
+          {
+            "start": 1.86,
+            "end": 2.3,
+            "text": " service"
+          },
+          {
+            "start": 2.3,
+            "end": 3.04,
+            "text": " ordonnancement."
+          }
+        ],
+        "original_source_ids": [
+          1
+        ]
+      },
+      {
+        "start": 3.32,
+        "end": 6.32,
+        "text": "On décrit aujourd'hui la fabrication des lampes L27.",
+        "words": [
+          {
+            "start": 3.703431952662722,
+            "end": 3.7436686390532543,
+            "text": " On",
+            "asr_start": 3.32,
+            "asr_end": 3.66,
+            "alignment_score": -0.024540024809539318,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 3.844260355029586,
+            "end": 4.065562130177515,
+            "text": " décrit",
+            "asr_start": 3.66,
+            "asr_end": 4.02,
+            "alignment_score": -0.013935592879230777,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.166153846153846,
+            "end": 4.508165680473373,
+            "text": " aujourd'hui",
+            "asr_start": 4.02,
+            "asr_end": 4.48,
+            "alignment_score": -0.014486357744317502,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.689230769230769,
+            "end": 4.729467455621302,
+            "text": " la",
+            "asr_start": 4.48,
+            "asr_end": 4.64,
+            "alignment_score": -0.00039223756175488234,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.7898224852071,
+            "end": 5.33301775147929,
+            "text": " fabrication",
+            "asr_start": 4.64,
+            "asr_end": 5.02,
+            "alignment_score": -0.00813509969421747,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 5.473846153846154,
+            "end": 5.574437869822486,
+            "text": " des",
+            "asr_start": 5.02,
+            "asr_end": 5.48,
+            "alignment_score": -0.060514442467441164,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 5.634792899408284,
+            "end": 5.856094674556213,
+            "text": " lampes",
+            "asr_start": 5.48,
+            "asr_end": 5.8,
+            "alignment_score": -0.11432401137426496,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 6.077396449704143,
+            "end": 6.097514792899409,
+            "text": " L27.",
+            "asr_start": 5.8,
+            "asr_end": 6.32,
+            "alignment_score": -0.5570321679115295,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 3.32,
+            "end": 3.66,
+            "text": " On"
+          },
+          {
+            "start": 3.66,
+            "end": 4.02,
+            "text": " décrit"
+          },
+          {
+            "start": 4.02,
+            "end": 4.18,
+            "text": " aujourd"
+          },
+          {
+            "start": 4.18,
+            "end": 4.48,
+            "text": "'hui"
+          },
+          {
+            "start": 4.48,
+            "end": 4.64,
+            "text": " la"
+          },
+          {
+            "start": 4.64,
+            "end": 5.02,
+            "text": " fabrication"
+          },
+          {
+            "start": 5.02,
+            "end": 5.48,
+            "text": " des"
+          },
+          {
+            "start": 5.48,
+            "end": 5.8,
+            "text": " lampes"
+          },
+          {
+            "start": 5.8,
+            "end": 6.32,
+            "text": " L27."
+          }
+        ],
+        "original_source_ids": [
+          2
+        ]
+      },
+      {
+        "start": 6.74,
+        "end": 11.42,
+        "text": "Le parcours normal est découpe, puis montage, puis essai électrique.",
+        "words": [
+          {
+            "start": 7.262845849802371,
+            "end": 7.323083003952569,
+            "text": " Le",
+            "asr_start": 6.74,
+            "asr_end": 7.2,
+            "alignment_score": -0.0017684435588307679,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 7.363241106719368,
+            "end": 7.644347826086957,
+            "text": " parcours",
+            "asr_start": 7.2,
+            "asr_end": 7.6,
+            "alignment_score": -0.11792500995943556,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 7.744743083003953,
+            "end": 8.08608695652174,
+            "text": " normal",
+            "asr_start": 7.6,
+            "asr_end": 7.9,
+            "alignment_score": -0.008781237799363831,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.30695652173913,
+            "end": 8.407351778656126,
+            "text": " est",
+            "asr_start": 7.9,
+            "asr_end": 8.34,
+            "alignment_score": -0.03854842786677182,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.56798418972332,
+            "end": 8.969565217391304,
+            "text": " découpe,",
+            "asr_start": 8.34,
+            "asr_end": 8.94,
+            "alignment_score": -0.17191811409845417,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 9.250671936758893,
+            "end": 9.411304347826087,
+            "text": " puis",
+            "asr_start": 8.96,
+            "asr_end": 9.32,
+            "alignment_score": -0.2061000969260931,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 9.551857707509882,
+            "end": 9.973517786561265,
+            "text": " montage,",
+            "asr_start": 9.32,
+            "asr_end": 9.72,
+            "alignment_score": -0.016643273727303103,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 10.334940711462451,
+            "end": 10.515652173913043,
+            "text": " puis",
+            "asr_start": 10.02,
+            "asr_end": 10.46,
+            "alignment_score": -0.10419989004731178,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 10.716442687747035,
+            "end": 10.937312252964427,
+            "text": " essai",
+            "asr_start": 10.46,
+            "asr_end": 10.92,
+            "alignment_score": -0.2599099341314286,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 11.09794466403162,
+            "end": 11.519604743083004,
+            "text": " électrique.",
+            "asr_start": 10.92,
+            "asr_end": 11.42,
+            "alignment_score": -0.03025683954365377,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 6.74,
+            "end": 7.2,
+            "text": " Le"
+          },
+          {
+            "start": 7.2,
+            "end": 7.6,
+            "text": " parcours"
+          },
+          {
+            "start": 7.6,
+            "end": 7.9,
+            "text": " normal"
+          },
+          {
+            "start": 7.9,
+            "end": 8.34,
+            "text": " est"
+          },
+          {
+            "start": 8.34,
+            "end": 8.94,
+            "text": " découpe,"
+          },
+          {
+            "start": 8.96,
+            "end": 9.32,
+            "text": " puis"
+          },
+          {
+            "start": 9.32,
+            "end": 9.72,
+            "text": " montage,"
+          },
+          {
+            "start": 10.02,
+            "end": 10.46,
+            "text": " puis"
+          },
+          {
+            "start": 10.46,
+            "end": 10.92,
+            "text": " essai"
+          },
+          {
+            "start": 10.92,
+            "end": 11.42,
+            "text": " électrique."
+          }
+        ],
+        "original_source_ids": [
+          3
+        ]
+      },
+      {
+        "start": 11.7,
+        "end": 15.54,
+        "text": "Notre fournisseur est Electro-Nord et notre client est Lumina.",
+        "words": [
+          {
+            "start": 12.122938388625592,
+            "end": 12.283696682464456,
+            "text": " Notre",
+            "asr_start": 11.7,
+            "asr_end": 12.12,
+            "alignment_score": -0.007110620226012543,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 12.384170616113744,
+            "end": 12.846350710900474,
+            "text": " fournisseur",
+            "asr_start": 12.12,
+            "asr_end": 12.94,
+            "alignment_score": -0.010225488928633487,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 13.107582938388626,
+            "end": 13.208056872037915,
+            "text": " est",
+            "asr_start": 12.94,
+            "asr_end": 13.14,
+            "alignment_score": -0.009743449743837118,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 13.328625592417062,
+            "end": 13.951563981042653,
+            "text": " Electro-Nord",
+            "asr_start": 13.14,
+            "asr_end": 13.84,
+            "alignment_score": -0.9408408489881285,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 14.232890995260664,
+            "end": 14.293175355450238,
+            "text": " et",
+            "asr_start": 13.84,
+            "asr_end": 14.12,
+            "alignment_score": -0.009837377350777388,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 14.373554502369668,
+            "end": 14.534312796208532,
+            "text": " notre",
+            "asr_start": 14.12,
+            "asr_end": 14.36,
+            "alignment_score": -0.010363126918673516,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 14.63478672985782,
+            "end": 14.91611374407583,
+            "text": " client",
+            "asr_start": 14.36,
+            "asr_end": 14.76,
+            "alignment_score": -0.3034424539655447,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 15.09696682464455,
+            "end": 15.197440758293839,
+            "text": " est",
+            "asr_start": 14.76,
+            "asr_end": 15.1,
+            "alignment_score": -0.15456563513725996,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 15.297914691943127,
+            "end": 15.599336492890995,
+            "text": " Lumina.",
+            "asr_start": 15.1,
+            "asr_end": 15.54,
+            "alignment_score": -0.04247135304224988,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 11.7,
+            "end": 12.12,
+            "text": " Notre"
+          },
+          {
+            "start": 12.12,
+            "end": 12.94,
+            "text": " fournisseur"
+          },
+          {
+            "start": 12.94,
+            "end": 13.14,
+            "text": " est"
+          },
+          {
+            "start": 13.14,
+            "end": 13.62,
+            "text": " Electro"
+          },
+          {
+            "start": 13.62,
+            "end": 13.84,
+            "text": "-Nord"
+          },
+          {
+            "start": 13.84,
+            "end": 14.12,
+            "text": " et"
+          },
+          {
+            "start": 14.12,
+            "end": 14.36,
+            "text": " notre"
+          },
+          {
+            "start": 14.36,
+            "end": 14.76,
+            "text": " client"
+          },
+          {
+            "start": 14.76,
+            "end": 15.1,
+            "text": " est"
+          },
+          {
+            "start": 15.1,
+            "end": 15.54,
+            "text": " Lumina."
+          }
+        ],
+        "original_source_ids": [
+          4
+        ]
+      },
+      {
+        "start": 15.66,
+        "end": 18.66,
+        "text": "La demande actuelle est de 180 lampes par jour.",
+        "words": [
+          {
+            "start": 16.244615384615386,
+            "end": 16.304970414201183,
+            "text": " La",
+            "asr_start": 15.66,
+            "asr_end": 16.22,
+            "alignment_score": -0.01802940882043913,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 16.365325443786983,
+            "end": 16.58662721893491,
+            "text": " demande",
+            "asr_start": 16.22,
+            "asr_end": 16.44,
+            "alignment_score": -0.033605015871996456,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 16.64698224852071,
+            "end": 17.049349112426036,
+            "text": " actuelle",
+            "asr_start": 16.44,
+            "asr_end": 16.96,
+            "alignment_score": -0.5490265431435546,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.170059171597636,
+            "end": 17.270650887573964,
+            "text": " est",
+            "asr_start": 16.96,
+            "asr_end": 17.16,
+            "alignment_score": -0.23058469593524933,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.53218934911243,
+            "end": 17.592544378698225,
+            "text": " de",
+            "asr_start": 17.16,
+            "asr_end": 17.32,
+            "alignment_score": -6.399533010087907,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.592544378698225,
+            "end": 17.68,
+            "text": " 180",
+            "asr_start": 17.32,
+            "asr_end": 17.68,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 17.73337278106509,
+            "end": 18.31680473372781,
+            "text": " lampes",
+            "asr_start": 17.68,
+            "asr_end": 18.3,
+            "alignment_score": -6.435656957121561,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 18.417396449704142,
+            "end": 18.517988165680475,
+            "text": " par",
+            "asr_start": 18.3,
+            "asr_end": 18.42,
+            "alignment_score": -0.018179679289460182,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 18.618579881656807,
+            "end": 18.75940828402367,
+            "text": " jour.",
+            "asr_start": 18.42,
+            "asr_end": 18.66,
+            "alignment_score": -0.1878721173852682,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 15.66,
+            "end": 16.22,
+            "text": " La"
+          },
+          {
+            "start": 16.22,
+            "end": 16.44,
+            "text": " demande"
+          },
+          {
+            "start": 16.44,
+            "end": 16.96,
+            "text": " actuelle"
+          },
+          {
+            "start": 16.96,
+            "end": 17.16,
+            "text": " est"
+          },
+          {
+            "start": 17.16,
+            "end": 17.32,
+            "text": " de"
+          },
+          {
+            "start": 17.32,
+            "end": 17.68,
+            "text": " 180"
+          },
+          {
+            "start": 17.68,
+            "end": 18.3,
+            "text": " lampes"
+          },
+          {
+            "start": 18.3,
+            "end": 18.42,
+            "text": " par"
+          },
+          {
+            "start": 18.42,
+            "end": 18.66,
+            "text": " jour."
+          }
+        ],
+        "original_source_ids": [
+          5
+        ]
+      },
+      {
+        "start": 18.94,
+        "end": 23.12,
+        "text": "Nous avons 405 minutes nettes disponibles par jour après les pauses.",
+        "words": [
+          {
+            "start": 19.382807017543858,
+            "end": 19.483245614035088,
+            "text": " Nous",
+            "asr_start": 18.94,
+            "asr_end": 19.38,
+            "alignment_score": -0.0011589493915380444,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.56359649122807,
+            "end": 19.724298245614033,
+            "text": " avons",
+            "asr_start": 19.38,
+            "asr_end": 19.6,
+            "alignment_score": -0.026053382223471998,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.724298245614033,
+            "end": 20.38,
+            "text": " 405",
+            "asr_start": 19.6,
+            "asr_end": 20.38,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 20.38,
+            "end": 20.7,
+            "text": " minutes",
+            "asr_start": 20.38,
+            "asr_end": 20.7,
+            "alignment_score": -6.388921351147084,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 20.7,
+            "end": 21.08,
+            "text": " nettes",
+            "asr_start": 20.7,
+            "asr_end": 21.08,
+            "alignment_score": -2.0904820932191797,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 21.271052631578947,
+            "end": 21.75315789473684,
+            "text": " disponibles",
+            "asr_start": 21.08,
+            "asr_end": 21.64,
+            "alignment_score": -0.023106608010659165,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.853596491228068,
+            "end": 21.954035087719298,
+            "text": " par",
+            "asr_start": 21.64,
+            "asr_end": 21.86,
+            "alignment_score": -0.0040804005693644285,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.054473684210524,
+            "end": 22.195087719298243,
+            "text": " jour",
+            "asr_start": 21.86,
+            "asr_end": 22.12,
+            "alignment_score": -0.0022275502706179395,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.596842105263157,
+            "end": 22.777631578947368,
+            "text": " après",
+            "asr_start": 22.12,
+            "asr_end": 22.62,
+            "alignment_score": -0.004642081796191633,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.837894736842102,
+            "end": 22.938333333333333,
+            "text": " les",
+            "asr_start": 22.62,
+            "asr_end": 22.8,
+            "alignment_score": -0.24480470518271127,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.978508771929825,
+            "end": 23.21956140350877,
+            "text": " pauses.",
+            "asr_start": 22.8,
+            "asr_end": 23.12,
+            "alignment_score": -0.27280302295306075,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 18.94,
+            "end": 19.38,
+            "text": " Nous"
+          },
+          {
+            "start": 19.38,
+            "end": 19.6,
+            "text": " avons"
+          },
+          {
+            "start": 19.6,
+            "end": 20.38,
+            "text": " 405"
+          },
+          {
+            "start": 20.38,
+            "end": 20.7,
+            "text": " minutes"
+          },
+          {
+            "start": 20.7,
+            "end": 21.08,
+            "text": " nettes"
+          },
+          {
+            "start": 21.08,
+            "end": 21.64,
+            "text": " disponibles"
+          },
+          {
+            "start": 21.64,
+            "end": 21.86,
+            "text": " par"
+          },
+          {
+            "start": 21.86,
+            "end": 22.12,
+            "text": " jour"
+          },
+          {
+            "start": 22.12,
+            "end": 22.62,
+            "text": " après"
+          },
+          {
+            "start": 22.62,
+            "end": 22.8,
+            "text": " les"
+          },
+          {
+            "start": 22.8,
+            "end": 23.12,
+            "text": " pauses."
+          }
+        ],
+        "original_source_ids": [
+          6
+        ]
+      },
+      {
+        "start": 23.46,
+        "end": 26.82,
+        "text": "Moi, c'est Maya. Je suis responsable de la découpe.",
+        "words": [
+          {
+            "start": 24.003957219251337,
+            "end": 24.08438502673797,
+            "text": " Moi,",
+            "asr_start": 23.46,
+            "asr_end": 24.12,
+            "alignment_score": -0.09119637807210286,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.44631016042781,
+            "end": 24.546844919786096,
+            "text": " c'est",
+            "asr_start": 24.12,
+            "asr_end": 24.5,
+            "alignment_score": -0.3130956683307886,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.62727272727273,
+            "end": 24.808235294117647,
+            "text": " Maya.",
+            "asr_start": 24.5,
+            "asr_end": 24.68,
+            "alignment_score": -2.465501416765619,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.411443850267382,
+            "end": 25.451657754010697,
+            "text": " Je",
+            "asr_start": 24.86,
+            "asr_end": 25.36,
+            "alignment_score": -0.0007284548046300188,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.53208556149733,
+            "end": 25.652727272727276,
+            "text": " suis",
+            "asr_start": 25.36,
+            "asr_end": 25.54,
+            "alignment_score": -0.0037439639654621715,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.733155080213905,
+            "end": 26.23582887700535,
+            "text": " responsable",
+            "asr_start": 25.54,
+            "asr_end": 26.2,
+            "alignment_score": -0.07523044455923479,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.376577540106954,
+            "end": 26.41679144385027,
+            "text": " de",
+            "asr_start": 26.2,
+            "asr_end": 26.36,
+            "alignment_score": -0.002863746660295874,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.477112299465244,
+            "end": 26.537433155080215,
+            "text": " la",
+            "asr_start": 26.36,
+            "asr_end": 26.44,
+            "alignment_score": -0.007831726223230362,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.59775401069519,
+            "end": 26.959679144385028,
+            "text": " découpe.",
+            "asr_start": 26.44,
+            "asr_end": 26.82,
+            "alignment_score": -1.2899107627038444,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 23.46,
+            "end": 24.12,
+            "text": " Moi,"
+          },
+          {
+            "start": 24.12,
+            "end": 24.4,
+            "text": " c"
+          },
+          {
+            "start": 24.4,
+            "end": 24.5,
+            "text": "'est"
+          },
+          {
+            "start": 24.5,
+            "end": 24.68,
+            "text": " Maya."
+          },
+          {
+            "start": 24.86,
+            "end": 25.36,
+            "text": " Je"
+          },
+          {
+            "start": 25.36,
+            "end": 25.54,
+            "text": " suis"
+          },
+          {
+            "start": 25.54,
+            "end": 26.2,
+            "text": " responsable"
+          },
+          {
+            "start": 26.2,
+            "end": 26.36,
+            "text": " de"
+          },
+          {
+            "start": 26.36,
+            "end": 26.44,
+            "text": " la"
+          },
+          {
+            "start": 26.44,
+            "end": 26.82,
+            "text": " découpe."
+          }
+        ],
+        "original_source_ids": [
+          7
+        ]
+      },
+      {
+        "start": 26.82,
+        "end": 32.66,
+        "text": "Le cycle actuel de découpe est de 35 secondes par lampe, dont 25 secondes de valeur ajoutée.",
+        "words": [
+          {
+            "start": 27.583086816720257,
+            "end": 27.6232154340836,
+            "text": " Le",
+            "asr_start": 26.82,
+            "asr_end": 27.52,
+            "alignment_score": -0.004068828886374831,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 27.703472668810292,
+            "end": 27.944244372990354,
+            "text": " cycle",
+            "asr_start": 27.52,
+            "asr_end": 27.78,
+            "alignment_score": -0.9700701653026045,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.00443729903537,
+            "end": 28.265273311897108,
+            "text": " actuel",
+            "asr_start": 27.78,
+            "asr_end": 28.24,
+            "alignment_score": -0.012632036610739306,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.345530546623795,
+            "end": 28.40572347266881,
+            "text": " de",
+            "asr_start": 28.24,
+            "asr_end": 28.32,
+            "alignment_score": -0.009010259876959026,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.465916398713826,
+            "end": 28.80700964630225,
+            "text": " découpe",
+            "asr_start": 28.32,
+            "asr_end": 28.74,
+            "alignment_score": -0.6342050307596635,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.947459807073955,
+            "end": 29.047781350482317,
+            "text": " est",
+            "asr_start": 28.74,
+            "asr_end": 28.92,
+            "alignment_score": -0.08782560440401237,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.248424437299036,
+            "end": 29.348745980707395,
+            "text": " de",
+            "asr_start": 28.92,
+            "asr_end": 29.06,
+            "alignment_score": -6.943165719509125,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.348745980707395,
+            "end": 29.4,
+            "text": " 35",
+            "asr_start": 29.06,
+            "asr_end": 29.4,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 29.729967845659164,
+            "end": 30.010868167202574,
+            "text": " secondes",
+            "asr_start": 29.4,
+            "asr_end": 29.98,
+            "alignment_score": -0.04861238531884737,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.111189710610933,
+            "end": 30.211511254019292,
+            "text": " par",
+            "asr_start": 29.98,
+            "asr_end": 30.08,
+            "alignment_score": -0.02716690270851056,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.291768488745983,
+            "end": 30.552604501607718,
+            "text": " lampe,",
+            "asr_start": 30.08,
+            "asr_end": 30.52,
+            "alignment_score": -0.21178416050970555,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.95389067524116,
+            "end": 31.3551768488746,
+            "text": " dont",
+            "asr_start": 30.56,
+            "asr_end": 30.98,
+            "alignment_score": -1.2520393781560415,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 31.3551768488746,
+            "end": 31.3551768488746,
+            "text": " 25",
+            "asr_start": 30.98,
+            "asr_end": 31.26,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 31.63607717041801,
+            "end": 31.937041800643087,
+            "text": " secondes",
+            "asr_start": 31.26,
+            "asr_end": 31.92,
+            "alignment_score": -0.022775876761443214,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 32.017299035369774,
+            "end": 32.05742765273312,
+            "text": " de",
+            "asr_start": 31.92,
+            "asr_end": 31.98,
+            "alignment_score": -0.02033308893442154,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 32.13768488745981,
+            "end": 32.3583922829582,
+            "text": " valeur",
+            "asr_start": 31.98,
+            "asr_end": 32.16,
+            "alignment_score": -0.008632921812629016,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 32.43864951768489,
+            "end": 32.7195498392283,
+            "text": " ajoutée.",
+            "asr_start": 32.16,
+            "asr_end": 32.66,
+            "alignment_score": -0.005364714664340552,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 26.82,
+            "end": 27.52,
+            "text": " Le"
+          },
+          {
+            "start": 27.52,
+            "end": 27.78,
+            "text": " cycle"
+          },
+          {
+            "start": 27.78,
+            "end": 28.24,
+            "text": " actuel"
+          },
+          {
+            "start": 28.24,
+            "end": 28.32,
+            "text": " de"
+          },
+          {
+            "start": 28.32,
+            "end": 28.74,
+            "text": " découpe"
+          },
+          {
+            "start": 28.74,
+            "end": 28.92,
+            "text": " est"
+          },
+          {
+            "start": 28.92,
+            "end": 29.06,
+            "text": " de"
+          },
+          {
+            "start": 29.06,
+            "end": 29.4,
+            "text": " 35"
+          },
+          {
+            "start": 29.4,
+            "end": 29.98,
+            "text": " secondes"
+          },
+          {
+            "start": 29.98,
+            "end": 30.08,
+            "text": " par"
+          },
+          {
+            "start": 30.08,
+            "end": 30.52,
+            "text": " lampe,"
+          },
+          {
+            "start": 30.56,
+            "end": 30.98,
+            "text": " dont"
+          },
+          {
+            "start": 30.98,
+            "end": 31.26,
+            "text": " 25"
+          },
+          {
+            "start": 31.26,
+            "end": 31.92,
+            "text": " secondes"
+          },
+          {
+            "start": 31.92,
+            "end": 31.98,
+            "text": " de"
+          },
+          {
+            "start": 31.98,
+            "end": 32.16,
+            "text": " valeur"
+          },
+          {
+            "start": 32.16,
+            "end": 32.66,
+            "text": " ajoutée."
+          }
+        ],
+        "original_source_ids": [
+          8
+        ]
+      },
+      {
+        "start": 32.9,
+        "end": 37.06,
+        "text": "Avant la découpe, nous avons 32 pièces en stock et 20 minutes d'attente.",
+        "words": [
+          {
+            "start": 33.44325991189427,
+            "end": 33.58387665198238,
+            "text": " Avant",
+            "asr_start": 32.9,
+            "asr_end": 33.46,
+            "alignment_score": -0.003764595417305827,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 33.66422907488987,
+            "end": 33.724493392070485,
+            "text": " la",
+            "asr_start": 33.46,
+            "asr_end": 33.62,
+            "alignment_score": -0.021219949470832944,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 33.7847577092511,
+            "end": 34.12625550660793,
+            "text": " découpe,",
+            "asr_start": 33.62,
+            "asr_end": 34.1,
+            "alignment_score": -0.7104919184265392,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 34.427577092511015,
+            "end": 34.52801762114538,
+            "text": " nous",
+            "asr_start": 34.16,
+            "asr_end": 34.38,
+            "alignment_score": -0.00039953033410711214,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 34.58828193832599,
+            "end": 34.769074889867845,
+            "text": " avons",
+            "asr_start": 34.38,
+            "asr_end": 34.64,
+            "alignment_score": -0.019982349360361695,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 34.769074889867845,
+            "end": 35.02,
+            "text": " 32",
+            "asr_start": 34.64,
+            "asr_end": 35.02,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 35.27127753303965,
+            "end": 35.512334801762115,
+            "text": " pièces",
+            "asr_start": 35.02,
+            "asr_end": 35.38,
+            "alignment_score": -0.020992087248790387,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 35.57259911894273,
+            "end": 35.61277533039648,
+            "text": " en",
+            "asr_start": 35.38,
+            "asr_end": 35.54,
+            "alignment_score": -0.003518203739076853,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 35.69312775330397,
+            "end": 35.93418502202643,
+            "text": " stock",
+            "asr_start": 35.54,
+            "asr_end": 35.76,
+            "alignment_score": -0.07035730153438635,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 36.11497797356829,
+            "end": 36.195330396475775,
+            "text": " et",
+            "asr_start": 35.76,
+            "asr_end": 36.06,
+            "alignment_score": -0.06610251939855516,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 36.195330396475775,
+            "end": 36.34,
+            "text": " 20",
+            "asr_start": 36.06,
+            "asr_end": 36.34,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 36.51674008810573,
+            "end": 36.77788546255507,
+            "text": " minutes",
+            "asr_start": 36.34,
+            "asr_end": 36.6,
+            "alignment_score": -0.015906473228824325,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 36.83814977973569,
+            "end": 37.15955947136564,
+            "text": " d'attente.",
+            "asr_start": 36.6,
+            "asr_end": 37.06,
+            "alignment_score": -0.051491252961568534,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 32.9,
+            "end": 33.46,
+            "text": " Avant"
+          },
+          {
+            "start": 33.46,
+            "end": 33.62,
+            "text": " la"
+          },
+          {
+            "start": 33.62,
+            "end": 34.1,
+            "text": " découpe,"
+          },
+          {
+            "start": 34.16,
+            "end": 34.38,
+            "text": " nous"
+          },
+          {
+            "start": 34.38,
+            "end": 34.64,
+            "text": " avons"
+          },
+          {
+            "start": 34.64,
+            "end": 35.02,
+            "text": " 32"
+          },
+          {
+            "start": 35.02,
+            "end": 35.38,
+            "text": " pièces"
+          },
+          {
+            "start": 35.38,
+            "end": 35.54,
+            "text": " en"
+          },
+          {
+            "start": 35.54,
+            "end": 35.76,
+            "text": " stock"
+          },
+          {
+            "start": 35.76,
+            "end": 36.06,
+            "text": " et"
+          },
+          {
+            "start": 36.06,
+            "end": 36.34,
+            "text": " 20"
+          },
+          {
+            "start": 36.34,
+            "end": 36.6,
+            "text": " minutes"
+          },
+          {
+            "start": 36.6,
+            "end": 36.76,
+            "text": " d"
+          },
+          {
+            "start": 36.76,
+            "end": 37.06,
+            "text": "'attente."
+          }
+        ],
+        "original_source_ids": [
+          9
+        ]
+      },
+      {
+        "start": 37.34,
+        "end": 40.32,
+        "text": "Entre découpe et montage, le transfert est poussé.",
+        "words": [
+          {
+            "start": 37.864285714285714,
+            "end": 38.025238095238095,
+            "text": " Entre",
+            "asr_start": 37.34,
+            "asr_end": 37.9,
+            "alignment_score": -0.04365225553628989,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 38.12583333333333,
+            "end": 38.42761904761905,
+            "text": " découpe",
+            "asr_start": 37.9,
+            "asr_end": 38.36,
+            "alignment_score": -1.4205721146094479,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 38.447738095238094,
+            "end": 38.50809523809524,
+            "text": " et",
+            "asr_start": 38.36,
+            "asr_end": 38.4,
+            "alignment_score": -4.838066935539246,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 38.54833333333333,
+            "end": 38.97083333333333,
+            "text": " montage,",
+            "asr_start": 38.4,
+            "asr_end": 38.7,
+            "alignment_score": -0.18481579735609038,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 39.31285714285714,
+            "end": 39.353095238095236,
+            "text": " le",
+            "asr_start": 39.04,
+            "asr_end": 39.24,
+            "alignment_score": -0.00115994643419981,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 39.433571428571426,
+            "end": 39.83595238095238,
+            "text": " transfert",
+            "asr_start": 39.24,
+            "asr_end": 39.78,
+            "alignment_score": -0.04388871091133398,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 39.916428571428575,
+            "end": 39.97678571428572,
+            "text": " est",
+            "asr_start": 39.78,
+            "asr_end": 39.9,
+            "alignment_score": -0.229087322174261,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 40.097500000000004,
+            "end": 40.338928571428575,
+            "text": " poussé.",
+            "asr_start": 39.9,
+            "asr_end": 40.32,
+            "alignment_score": -0.009717876188612232,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 37.34,
+            "end": 37.9,
+            "text": " Entre"
+          },
+          {
+            "start": 37.9,
+            "end": 38.36,
+            "text": " découpe"
+          },
+          {
+            "start": 38.36,
+            "end": 38.4,
+            "text": " et"
+          },
+          {
+            "start": 38.4,
+            "end": 38.7,
+            "text": " montage,"
+          },
+          {
+            "start": 39.04,
+            "end": 39.24,
+            "text": " le"
+          },
+          {
+            "start": 39.24,
+            "end": 39.78,
+            "text": " transfert"
+          },
+          {
+            "start": 39.78,
+            "end": 39.9,
+            "text": " est"
+          },
+          {
+            "start": 39.9,
+            "end": 40.32,
+            "text": " poussé."
+          }
+        ],
+        "original_source_ids": [
+          10
+        ]
+      },
+      {
+        "start": 40.58,
+        "end": 42.94,
+        "text": "Je suis Hugo, responsable du montage.",
+        "words": [
+          {
+            "start": 41.04481751824818,
+            "end": 41.105255474452555,
+            "text": " Je",
+            "asr_start": 40.58,
+            "asr_end": 40.96,
+            "alignment_score": -0.07141867699101567,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.16569343065694,
+            "end": 41.26642335766424,
+            "text": " suis",
+            "asr_start": 40.96,
+            "asr_end": 41.2,
+            "alignment_score": -0.05182847202377161,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.387299270072994,
+            "end": 41.588759124087595,
+            "text": " Hugo,",
+            "asr_start": 41.2,
+            "asr_end": 41.44,
+            "alignment_score": -1.8234344273805618,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.09240875912409,
+            "end": 42.55576642335767,
+            "text": " responsable",
+            "asr_start": 41.64,
+            "asr_end": 42.5,
+            "alignment_score": -0.02041041195413775,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.65649635036497,
+            "end": 42.69678832116789,
+            "text": " du",
+            "asr_start": 42.5,
+            "asr_end": 42.68,
+            "alignment_score": -2.1200992166996,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.837810218978106,
+            "end": 43.119854014598545,
+            "text": " montage.",
+            "asr_start": 42.68,
+            "asr_end": 42.94,
+            "alignment_score": -3.8999325377600536,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 40.58,
+            "end": 40.96,
+            "text": " Je"
+          },
+          {
+            "start": 40.96,
+            "end": 41.2,
+            "text": " suis"
+          },
+          {
+            "start": 41.2,
+            "end": 41.44,
+            "text": " Hugo,"
+          },
+          {
+            "start": 41.64,
+            "end": 42.5,
+            "text": " responsable"
+          },
+          {
+            "start": 42.5,
+            "end": 42.68,
+            "text": " du"
+          },
+          {
+            "start": 42.68,
+            "end": 42.94,
+            "text": " montage."
+          }
+        ],
+        "original_source_ids": [
+          11
+        ]
+      },
+      {
+        "start": 43.68,
+        "end": 46.74,
+        "text": "J'avais annoncé 100 secondes par lampe. Je corrige.",
+        "words": [
+          {
+            "start": 44.00302325581395,
+            "end": 44.20418604651162,
+            "text": " J'avais",
+            "asr_start": 43.68,
+            "asr_end": 44.06,
+            "alignment_score": -0.06044236089413365,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 44.26453488372093,
+            "end": 44.54616279069767,
+            "text": " annoncé",
+            "asr_start": 44.06,
+            "asr_end": 44.52,
+            "alignment_score": -0.02126695343758911,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 44.52,
+            "end": 44.8,
+            "text": " 100",
+            "asr_start": 44.52,
+            "asr_end": 44.8,
+            "alignment_status": "unsupported"
+          },
+          {
+            "start": 45.02895348837209,
+            "end": 45.3306976744186,
+            "text": " secondes",
+            "asr_start": 44.8,
+            "asr_end": 45.26,
+            "alignment_score": -0.5293133731465787,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 45.391046511627906,
+            "end": 45.49162790697674,
+            "text": " par",
+            "asr_start": 45.26,
+            "asr_end": 45.38,
+            "alignment_score": -0.018972832709550858,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 45.55197674418604,
+            "end": 45.79337209302325,
+            "text": " lampe.",
+            "asr_start": 45.38,
+            "asr_end": 45.74,
+            "alignment_score": -0.279267343878746,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 46.396860465116276,
+            "end": 46.45720930232558,
+            "text": " Je",
+            "asr_start": 45.82,
+            "asr_end": 46.34,
+            "alignment_score": -0.3751882016658783,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 46.537674418604645,
+            "end": 46.83941860465116,
+            "text": " corrige.",
+            "asr_start": 46.34,
+            "asr_end": 46.74,
+            "alignment_score": -0.6438928480659213,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 43.68,
+            "end": 43.96,
+            "text": " J"
+          },
+          {
+            "start": 43.96,
+            "end": 44.06,
+            "text": "'avais"
+          },
+          {
+            "start": 44.06,
+            "end": 44.52,
+            "text": " annoncé"
+          },
+          {
+            "start": 44.52,
+            "end": 44.8,
+            "text": " 100"
+          },
+          {
+            "start": 44.8,
+            "end": 45.26,
+            "text": " secondes"
+          },
+          {
+            "start": 45.26,
+            "end": 45.38,
+            "text": " par"
+          },
+          {
+            "start": 45.38,
+            "end": 45.74,
+            "text": " lampe."
+          },
+          {
+            "start": 45.82,
+            "end": 46.34,
+            "text": " Je"
+          },
+          {
+            "start": 46.34,
+            "end": 46.74,
+            "text": " corrige."
+          }
+        ],
+        "original_source_ids": [
+          12
+        ]
+      },
+      {
+        "start": 47.3,
+        "end": 53.34,
+        "text": "Le cycle actuel du montage est de 95 secondes par lampe, dont 70 secondes de valeur ajoutée.",
+        "words": [
+          {
+            "start": 47.641682242990655,
+            "end": 47.68180685358256,
+            "text": " Le",
+            "asr_start": 47.3,
+            "asr_end": 47.58,
+            "alignment_score": -0.050935568287968636,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 47.762056074766356,
+            "end": 48.00280373831776,
+            "text": " cycle",
+            "asr_start": 47.58,
+            "asr_end": 47.86,
+            "alignment_score": -0.7362298499792814,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.062990654205606,
+            "end": 48.34386292834891,
+            "text": " actuel",
+            "asr_start": 47.86,
+            "asr_end": 48.3,
+            "alignment_score": -0.12665606561737755,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.44417445482866,
+            "end": 48.50436137071651,
+            "text": " du",
+            "asr_start": 48.3,
+            "asr_end": 48.46,
+            "alignment_score": -2.451501190662384,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.584610591900315,
+            "end": 48.985856697819315,
+            "text": " montage",
+            "asr_start": 48.46,
+            "asr_end": 48.74,
+            "alignment_score": -0.15690890260572946,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.166417445482864,
+            "end": 49.24666666666667,
+            "text": " est",
+            "asr_start": 48.74,
+            "asr_end": 49.14,
+            "alignment_score": -0.027841271832585335,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.46735202492212,
+            "end": 49.66797507788162,
+            "text": " de",
+            "asr_start": 49.14,
+            "asr_end": 49.28,
+            "alignment_score": -6.109361529350281,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.66797507788162,
+            "end": 49.74,
+            "text": " 95",
+            "asr_start": 49.28,
+            "asr_end": 49.74,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 50.16953271028038,
+            "end": 50.49052959501558,
+            "text": " secondes",
+            "asr_start": 49.74,
+            "asr_end": 50.42,
+            "alignment_score": -0.049822729313746095,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 50.57077881619938,
+            "end": 50.67109034267913,
+            "text": " par",
+            "asr_start": 50.42,
+            "asr_end": 50.54,
+            "alignment_score": -0.0661529681334893,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 50.731277258566976,
+            "end": 50.99208722741433,
+            "text": " lampe,",
+            "asr_start": 50.54,
+            "asr_end": 50.98,
+            "alignment_score": -0.1693648833781481,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.433457943925234,
+            "end": 51.99520249221184,
+            "text": " dont",
+            "asr_start": 51.0,
+            "asr_end": 51.44,
+            "alignment_score": -0.009161860951280687,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.99520249221184,
+            "end": 51.99520249221184,
+            "text": " 70",
+            "asr_start": 51.44,
+            "asr_end": 51.86,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 52.276074766355144,
+            "end": 52.597071651090346,
+            "text": " secondes",
+            "asr_start": 51.86,
+            "asr_end": 52.56,
+            "alignment_score": -0.05373660323675722,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 52.677320872274144,
+            "end": 52.71744548286605,
+            "text": " de",
+            "asr_start": 52.56,
+            "asr_end": 52.62,
+            "alignment_score": -0.018900114577263594,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 52.797694704049846,
+            "end": 52.998317757009346,
+            "text": " valeur",
+            "asr_start": 52.62,
+            "asr_end": 52.82,
+            "alignment_score": -0.007064373921214913,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 53.098629283489096,
+            "end": 53.39956386292835,
+            "text": " ajoutée.",
+            "asr_start": 52.82,
+            "asr_end": 53.34,
+            "alignment_score": -0.3943234396034053,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 47.3,
+            "end": 47.58,
+            "text": " Le"
+          },
+          {
+            "start": 47.58,
+            "end": 47.86,
+            "text": " cycle"
+          },
+          {
+            "start": 47.86,
+            "end": 48.3,
+            "text": " actuel"
+          },
+          {
+            "start": 48.3,
+            "end": 48.46,
+            "text": " du"
+          },
+          {
+            "start": 48.46,
+            "end": 48.74,
+            "text": " montage"
+          },
+          {
+            "start": 48.74,
+            "end": 49.14,
+            "text": " est"
+          },
+          {
+            "start": 49.14,
+            "end": 49.28,
+            "text": " de"
+          },
+          {
+            "start": 49.28,
+            "end": 49.74,
+            "text": " 95"
+          },
+          {
+            "start": 49.74,
+            "end": 50.42,
+            "text": " secondes"
+          },
+          {
+            "start": 50.42,
+            "end": 50.54,
+            "text": " par"
+          },
+          {
+            "start": 50.54,
+            "end": 50.98,
+            "text": " lampe,"
+          },
+          {
+            "start": 51.0,
+            "end": 51.44,
+            "text": " dont"
+          },
+          {
+            "start": 51.44,
+            "end": 51.86,
+            "text": " 70"
+          },
+          {
+            "start": 51.86,
+            "end": 52.56,
+            "text": " secondes"
+          },
+          {
+            "start": 52.56,
+            "end": 52.62,
+            "text": " de"
+          },
+          {
+            "start": 52.62,
+            "end": 52.82,
+            "text": " valeur"
+          },
+          {
+            "start": 52.82,
+            "end": 53.34,
+            "text": " ajoutée."
+          }
+        ],
+        "original_source_ids": [
+          13
+        ]
+      },
+      {
+        "start": 53.66,
+        "end": 58.06,
+        "text": "Avant montage, le stock est de 14 lampes et l'attente est de 9 minutes.",
+        "words": [
+          {
+            "start": 54.18421052631579,
+            "end": 54.34514619883041,
+            "text": " Avant",
+            "asr_start": 53.66,
+            "asr_end": 54.22,
+            "alignment_score": -0.0037122845416888593,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 54.465847953216375,
+            "end": 54.8480701754386,
+            "text": " montage,",
+            "asr_start": 54.22,
+            "asr_end": 54.58,
+            "alignment_score": -0.018154718913137913,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.35099415204679,
+            "end": 55.41134502923977,
+            "text": " le",
+            "asr_start": 54.9,
+            "asr_end": 55.3,
+            "alignment_score": -0.012461655074730515,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.47169590643275,
+            "end": 55.71309941520468,
+            "text": " stock",
+            "asr_start": 55.3,
+            "asr_end": 55.58,
+            "alignment_score": -0.14287018441827967,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.77345029239766,
+            "end": 55.85391812865497,
+            "text": " est",
+            "asr_start": 55.58,
+            "asr_end": 55.74,
+            "alignment_score": -0.20817020849790424,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.894152046783624,
+            "end": 55.93438596491228,
+            "text": " de",
+            "asr_start": 55.74,
+            "asr_end": 55.88,
+            "alignment_score": -0.010968960588797927,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.93438596491228,
+            "end": 56.14,
+            "text": " 14",
+            "asr_start": 55.88,
+            "asr_end": 56.14,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 56.14,
+            "end": 56.7,
+            "text": " lampes",
+            "asr_start": 56.14,
+            "asr_end": 56.7,
+            "alignment_score": -2.5095645947003504,
+            "alignment_status": "conflict"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 53.66,
+            "end": 54.22,
+            "text": " Avant"
+          },
+          {
+            "start": 54.22,
+            "end": 54.58,
+            "text": " montage,"
+          },
+          {
+            "start": 54.9,
+            "end": 55.3,
+            "text": " le"
+          },
+          {
+            "start": 55.3,
+            "end": 55.58,
+            "text": " stock"
+          },
+          {
+            "start": 55.58,
+            "end": 55.74,
+            "text": " est"
+          },
+          {
+            "start": 55.74,
+            "end": 55.88,
+            "text": " de"
+          },
+          {
+            "start": 55.88,
+            "end": 56.14,
+            "text": " 14"
+          },
+          {
+            "start": 56.14,
+            "end": 56.7,
+            "text": " lampes"
+          }
+        ],
+        "original_source_ids": [
+          14,
+          15
+        ]
+      },
+      {
+        "start": 58.42,
+        "end": 61.68,
+        "text": "L'objectif du mois prochain est 80 secondes de cycle.",
+        "words": [
+          {
+            "start": 59.06461538461539,
+            "end": 59.40648351648352,
+            "text": " L'objectif",
+            "asr_start": 58.42,
+            "asr_end": 59.42,
+            "alignment_score": -0.027227012078381248,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.527142857142856,
+            "end": 59.58747252747253,
+            "text": " du",
+            "asr_start": 59.42,
+            "asr_end": 59.52,
+            "alignment_score": -0.02128175087273121,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.667912087912086,
+            "end": 59.78857142857143,
+            "text": " mois",
+            "asr_start": 59.52,
+            "asr_end": 59.66,
+            "alignment_score": -0.09902833763044327,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.86901098901099,
+            "end": 60.15054945054945,
+            "text": " prochain",
+            "asr_start": 59.66,
+            "asr_end": 60.04,
+            "alignment_score": -0.051396147639025,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 60.81417582417582,
+            "end": 61.05549450549451,
+            "text": " est",
+            "asr_start": 60.04,
+            "asr_end": 60.38,
+            "alignment_score": -4.342942958076795,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.05549450549451,
+            "end": 61.05549450549451,
+            "text": " 80",
+            "asr_start": 60.38,
+            "asr_end": 60.78,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 61.135934065934066,
+            "end": 61.39736263736263,
+            "text": " secondes",
+            "asr_start": 60.78,
+            "asr_end": 61.36,
+            "alignment_score": -0.0616325579903787,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.457692307692305,
+            "end": 61.51802197802198,
+            "text": " de",
+            "asr_start": 61.36,
+            "asr_end": 61.42,
+            "alignment_score": -1.1279399394989014,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.598461538461535,
+            "end": 61.81967032967033,
+            "text": " cycle.",
+            "asr_start": 61.42,
+            "asr_end": 61.68,
+            "alignment_score": -0.6370551239699125,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 58.42,
+            "end": 58.94,
+            "text": " L"
+          },
+          {
+            "start": 58.94,
+            "end": 59.42,
+            "text": "'objectif"
+          },
+          {
+            "start": 59.42,
+            "end": 59.52,
+            "text": " du"
+          },
+          {
+            "start": 59.52,
+            "end": 59.66,
+            "text": " mois"
+          },
+          {
+            "start": 59.66,
+            "end": 60.04,
+            "text": " prochain"
+          },
+          {
+            "start": 60.04,
+            "end": 60.38,
+            "text": " est"
+          },
+          {
+            "start": 60.38,
+            "end": 60.78,
+            "text": " 80"
+          },
+          {
+            "start": 60.78,
+            "end": 61.36,
+            "text": " secondes"
+          },
+          {
+            "start": 61.36,
+            "end": 61.42,
+            "text": " de"
+          },
+          {
+            "start": 61.42,
+            "end": 61.68,
+            "text": " cycle."
+          }
+        ],
+        "original_source_ids": [
+          16
+        ]
+      },
+      {
+        "start": 61.88,
+        "end": 64.02,
+        "text": "Ce n'est pas encore la situation actuelle.",
+        "words": [
+          {
+            "start": 62.40571428571428,
+            "end": 62.46619047619048,
+            "text": " Ce",
+            "asr_start": 61.88,
+            "asr_end": 62.4,
+            "alignment_score": -0.012083861511200666,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.526666666666664,
+            "end": 62.62746031746032,
+            "text": " n'est",
+            "asr_start": 62.4,
+            "asr_end": 62.56,
+            "alignment_score": -0.0024727128038648516,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.70809523809524,
+            "end": 62.78873015873016,
+            "text": " pas",
+            "asr_start": 62.56,
+            "asr_end": 62.68,
+            "alignment_score": -0.000381672551156953,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.86936507936508,
+            "end": 63.07095238095238,
+            "text": " encore",
+            "asr_start": 62.68,
+            "asr_end": 62.9,
+            "alignment_score": -0.003496082305597762,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 63.17174603174603,
+            "end": 63.23222222222222,
+            "text": " la",
+            "asr_start": 62.9,
+            "asr_end": 63.12,
+            "alignment_score": -0.010479706077603623,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 63.292698412698414,
+            "end": 63.65555555555556,
+            "text": " situation",
+            "asr_start": 63.12,
+            "asr_end": 63.42,
+            "alignment_score": -0.07320908483234234,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 63.79666666666667,
+            "end": 64.11920634920635,
+            "text": " actuelle.",
+            "asr_start": 63.42,
+            "asr_end": 64.02,
+            "alignment_score": -0.1695923972001765,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 61.88,
+            "end": 62.4,
+            "text": " Ce"
+          },
+          {
+            "start": 62.4,
+            "end": 62.5,
+            "text": " n"
+          },
+          {
+            "start": 62.5,
+            "end": 62.56,
+            "text": "'est"
+          },
+          {
+            "start": 62.56,
+            "end": 62.68,
+            "text": " pas"
+          },
+          {
+            "start": 62.68,
+            "end": 62.9,
+            "text": " encore"
+          },
+          {
+            "start": 62.9,
+            "end": 63.12,
+            "text": " la"
+          },
+          {
+            "start": 63.12,
+            "end": 63.42,
+            "text": " situation"
+          },
+          {
+            "start": 63.42,
+            "end": 64.02,
+            "text": " actuelle."
+          }
+        ],
+        "original_source_ids": [
+          17
+        ]
+      },
+      {
+        "start": 64.44,
+        "end": 68.5,
+        "text": "Entre montage et essai électrique, nous utilisons une file FIFO.",
+        "words": [
+          {
+            "start": 64.92306306306305,
+            "end": 65.0636936936937,
+            "text": " Entre",
+            "asr_start": 64.44,
+            "asr_end": 64.96,
+            "alignment_score": -0.0330720541998744,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 65.18423423423422,
+            "end": 65.56594594594594,
+            "text": " montage",
+            "asr_start": 64.96,
+            "asr_end": 65.38,
+            "alignment_score": -0.04177843380187239,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 65.68648648648649,
+            "end": 65.74675675675675,
+            "text": " et",
+            "asr_start": 65.38,
+            "asr_end": 65.7,
+            "alignment_score": -0.0503319704439491,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 65.8672972972973,
+            "end": 66.0481081081081,
+            "text": " essai",
+            "asr_start": 65.7,
+            "asr_end": 66.02,
+            "alignment_score": -0.46882125539705155,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 66.16864864864864,
+            "end": 66.59054054054053,
+            "text": " électrique,",
+            "asr_start": 66.02,
+            "asr_end": 66.46,
+            "alignment_score": -0.0418581840396655,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 66.99234234234234,
+            "end": 67.09279279279279,
+            "text": " nous",
+            "asr_start": 66.62,
+            "asr_end": 66.96,
+            "alignment_score": -0.0018397395469946787,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 67.17315315315315,
+            "end": 67.59504504504504,
+            "text": " utilisons",
+            "asr_start": 66.96,
+            "asr_end": 67.48,
+            "alignment_score": -0.09752470368726386,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 67.75576576576576,
+            "end": 67.85621621621621,
+            "text": " une",
+            "asr_start": 67.48,
+            "asr_end": 67.76,
+            "alignment_score": -0.044098409824073315,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 67.91648648648648,
+            "end": 68.13747747747747,
+            "text": " file",
+            "asr_start": 67.76,
+            "asr_end": 67.96,
+            "alignment_score": -0.06657188874669373,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.258018018018,
+            "end": 68.4990990990991,
+            "text": " FIFO.",
+            "asr_start": 67.96,
+            "asr_end": 68.5,
+            "alignment_score": -0.39453689754009247,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 64.44,
+            "end": 64.96,
+            "text": " Entre"
+          },
+          {
+            "start": 64.96,
+            "end": 65.38,
+            "text": " montage"
+          },
+          {
+            "start": 65.38,
+            "end": 65.7,
+            "text": " et"
+          },
+          {
+            "start": 65.7,
+            "end": 66.02,
+            "text": " essai"
+          },
+          {
+            "start": 66.02,
+            "end": 66.46,
+            "text": " électrique,"
+          },
+          {
+            "start": 66.62,
+            "end": 66.96,
+            "text": " nous"
+          },
+          {
+            "start": 66.96,
+            "end": 67.48,
+            "text": " utilisons"
+          },
+          {
+            "start": 67.48,
+            "end": 67.76,
+            "text": " une"
+          },
+          {
+            "start": 67.76,
+            "end": 67.96,
+            "text": " file"
+          },
+          {
+            "start": 67.96,
+            "end": 68.5,
+            "text": " FIFO."
+          }
+        ],
+        "original_source_ids": [
+          18
+        ]
+      },
+      {
+        "start": 68.64,
+        "end": 71.72,
+        "text": "Je m'appelle Inès et je suis responsable de l'essai électrique.",
+        "words": [
+          {
+            "start": 69.08369942196532,
+            "end": 69.12393063583815,
+            "text": " Je",
+            "asr_start": 68.64,
+            "asr_end": 69.02,
+            "alignment_score": -0.006278570741415024,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 69.1842774566474,
+            "end": 69.4256647398844,
+            "text": " m'appelle",
+            "asr_start": 69.02,
+            "asr_end": 69.32,
+            "alignment_score": -0.003149129632220138,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 69.50612716763005,
+            "end": 69.78774566473989,
+            "text": " Inès",
+            "asr_start": 69.32,
+            "asr_end": 69.62,
+            "alignment_score": -0.23293922445736825,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 69.98890173410405,
+            "end": 70.04924855491329,
+            "text": " et",
+            "asr_start": 69.62,
+            "asr_end": 69.94,
+            "alignment_score": -0.03696245368337259,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.10959537572253,
+            "end": 70.16994219653179,
+            "text": " je",
+            "asr_start": 69.94,
+            "asr_end": 70.06,
+            "alignment_score": -0.0003803207946475595,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.23028901734104,
+            "end": 70.35098265895954,
+            "text": " suis",
+            "asr_start": 70.06,
+            "asr_end": 70.24,
+            "alignment_score": -0.07643591433952679,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.4314450867052,
+            "end": 70.89410404624277,
+            "text": " responsable",
+            "asr_start": 70.24,
+            "asr_end": 70.82,
+            "alignment_score": -0.018551311798959927,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 71.01479768786128,
+            "end": 71.0550289017341,
+            "text": " de",
+            "asr_start": 70.82,
+            "asr_end": 70.98,
+            "alignment_score": -0.0029851759900338948,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 71.11537572254335,
+            "end": 71.31653179190751,
+            "text": " l'essai",
+            "asr_start": 70.98,
+            "asr_end": 71.28,
+            "alignment_score": -2.9854263469266393,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 71.4171098265896,
+            "end": 71.83953757225433,
+            "text": " électrique.",
+            "asr_start": 71.28,
+            "asr_end": 71.72,
+            "alignment_score": -0.061709018618421395,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 68.64,
+            "end": 69.02,
+            "text": " Je"
+          },
+          {
+            "start": 69.02,
+            "end": 69.16,
+            "text": " m"
+          },
+          {
+            "start": 69.16,
+            "end": 69.32,
+            "text": "'appelle"
+          },
+          {
+            "start": 69.32,
+            "end": 69.62,
+            "text": " Inès"
+          },
+          {
+            "start": 69.62,
+            "end": 69.94,
+            "text": " et"
+          },
+          {
+            "start": 69.94,
+            "end": 70.06,
+            "text": " je"
+          },
+          {
+            "start": 70.06,
+            "end": 70.24,
+            "text": " suis"
+          },
+          {
+            "start": 70.24,
+            "end": 70.82,
+            "text": " responsable"
+          },
+          {
+            "start": 70.82,
+            "end": 70.98,
+            "text": " de"
+          },
+          {
+            "start": 70.98,
+            "end": 71.06,
+            "text": " l"
+          },
+          {
+            "start": 71.06,
+            "end": 71.28,
+            "text": "'essai"
+          },
+          {
+            "start": 71.28,
+            "end": 71.72,
+            "text": " électrique."
+          }
+        ],
+        "original_source_ids": [
+          19
+        ]
+      },
+      {
+        "start": 71.86,
+        "end": 74.32,
+        "text": "Le cycle est de 25 secondes par lampe.",
+        "words": [
+          {
+            "start": 72.44549295774648,
+            "end": 72.48577464788733,
+            "text": " Le",
+            "asr_start": 71.86,
+            "asr_end": 72.38,
+            "alignment_score": -0.006456905044615269,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.58647887323943,
+            "end": 72.82816901408451,
+            "text": " cycle",
+            "asr_start": 72.38,
+            "asr_end": 72.68,
+            "alignment_score": -0.05221102987998165,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.92887323943661,
+            "end": 73.0094366197183,
+            "text": " est",
+            "asr_start": 72.68,
+            "asr_end": 72.9,
+            "alignment_score": -0.0065120224220057326,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.06985915492957,
+            "end": 73.11014084507042,
+            "text": " de",
+            "asr_start": 72.9,
+            "asr_end": 73.04,
+            "alignment_score": -0.005399979883804917,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.11014084507042,
+            "end": 73.36,
+            "text": " 25",
+            "asr_start": 73.04,
+            "asr_end": 73.36,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 73.67408450704225,
+            "end": 73.93591549295775,
+            "text": " secondes",
+            "asr_start": 73.36,
+            "asr_end": 73.86,
+            "alignment_score": -0.07748218735287082,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.01647887323944,
+            "end": 74.09704225352112,
+            "text": " par",
+            "asr_start": 73.86,
+            "asr_end": 73.98,
+            "alignment_score": -0.0021905690664425492,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.1574647887324,
+            "end": 74.37901408450703,
+            "text": " lampe.",
+            "asr_start": 73.98,
+            "asr_end": 74.32,
+            "alignment_score": -0.027763564279302953,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 71.86,
+            "end": 72.38,
+            "text": " Le"
+          },
+          {
+            "start": 72.38,
+            "end": 72.68,
+            "text": " cycle"
+          },
+          {
+            "start": 72.68,
+            "end": 72.9,
+            "text": " est"
+          },
+          {
+            "start": 72.9,
+            "end": 73.04,
+            "text": " de"
+          },
+          {
+            "start": 73.04,
+            "end": 73.36,
+            "text": " 25"
+          },
+          {
+            "start": 73.36,
+            "end": 73.86,
+            "text": " secondes"
+          },
+          {
+            "start": 73.86,
+            "end": 73.98,
+            "text": " par"
+          },
+          {
+            "start": 73.98,
+            "end": 74.32,
+            "text": " lampe."
+          }
+        ],
+        "original_source_ids": [
+          20
+        ]
+      },
+      {
+        "start": 74.38,
+        "end": 77.42,
+        "text": "Le temps à valeur ajoutée de cet essai n'a pas été mesuré.",
+        "words": [
+          {
+            "start": 74.96456140350878,
+            "end": 75.00479532163743,
+            "text": " Le",
+            "asr_start": 74.38,
+            "asr_end": 74.9,
+            "alignment_score": -0.00213854102184996,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.06514619883042,
+            "end": 75.2059649122807,
+            "text": " temps",
+            "asr_start": 74.9,
+            "asr_end": 75.14,
+            "alignment_score": -0.004175135481636972,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.28643274853802,
+            "end": 75.30654970760234,
+            "text": " à",
+            "asr_start": 75.14,
+            "asr_end": 75.24,
+            "alignment_score": -3.8777050971984863,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.36690058479533,
+            "end": 75.5680701754386,
+            "text": " valeur",
+            "asr_start": 75.24,
+            "asr_end": 75.42,
+            "alignment_score": -0.019674583959082764,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.64853801169592,
+            "end": 75.91005847953217,
+            "text": " ajoutée",
+            "asr_start": 75.42,
+            "asr_end": 75.84,
+            "alignment_score": -0.04388662777741307,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.99052631578948,
+            "end": 76.03076023391813,
+            "text": " de",
+            "asr_start": 75.84,
+            "asr_end": 75.96,
+            "alignment_score": -0.001341571391094476,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.09111111111112,
+            "end": 76.21181286549708,
+            "text": " cet",
+            "asr_start": 75.96,
+            "asr_end": 76.12,
+            "alignment_score": -0.0054402217113723355,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.2922807017544,
+            "end": 76.47333333333334,
+            "text": " essai",
+            "asr_start": 76.12,
+            "asr_end": 76.44,
+            "alignment_score": -2.2259012699127196,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.6543859649123,
+            "end": 76.71473684210527,
+            "text": " n'a",
+            "asr_start": 76.44,
+            "asr_end": 76.64,
+            "alignment_score": -0.00521850842051208,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.79520467836258,
+            "end": 76.89578947368422,
+            "text": " pas",
+            "asr_start": 76.64,
+            "asr_end": 76.8,
+            "alignment_score": -0.0015614641403468947,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.97625730994153,
+            "end": 77.09695906432749,
+            "text": " été",
+            "asr_start": 76.8,
+            "asr_end": 76.98,
+            "alignment_score": -0.0012246315212299426,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 77.21766081871345,
+            "end": 77.4590643274854,
+            "text": " mesuré.",
+            "asr_start": 76.98,
+            "asr_end": 77.42,
+            "alignment_score": -0.05907059961464256,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 74.38,
+            "end": 74.9,
+            "text": " Le"
+          },
+          {
+            "start": 74.9,
+            "end": 75.14,
+            "text": " temps"
+          },
+          {
+            "start": 75.14,
+            "end": 75.24,
+            "text": " à"
+          },
+          {
+            "start": 75.24,
+            "end": 75.42,
+            "text": " valeur"
+          },
+          {
+            "start": 75.42,
+            "end": 75.84,
+            "text": " ajoutée"
+          },
+          {
+            "start": 75.84,
+            "end": 75.96,
+            "text": " de"
+          },
+          {
+            "start": 75.96,
+            "end": 76.12,
+            "text": " cet"
+          },
+          {
+            "start": 76.12,
+            "end": 76.44,
+            "text": " essai"
+          },
+          {
+            "start": 76.44,
+            "end": 76.58,
+            "text": " n"
+          },
+          {
+            "start": 76.58,
+            "end": 76.64,
+            "text": "'a"
+          },
+          {
+            "start": 76.64,
+            "end": 76.8,
+            "text": " pas"
+          },
+          {
+            "start": 76.8,
+            "end": 76.98,
+            "text": " été"
+          },
+          {
+            "start": 76.98,
+            "end": 77.42,
+            "text": " mesuré."
+          }
+        ],
+        "original_source_ids": [
+          21
+        ]
+      },
+      {
+        "start": 77.62,
+        "end": 81.42,
+        "text": "Avant essai électrique, le stock est 0 et l'attente 0 minute.",
+        "words": [
+          {
+            "start": 78.10325358851675,
+            "end": 78.26401913875598,
+            "text": " Avant",
+            "asr_start": 77.62,
+            "asr_end": 78.14,
+            "alignment_score": -0.0036222435883246362,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 78.3444019138756,
+            "end": 78.52526315789474,
+            "text": " essai",
+            "asr_start": 78.14,
+            "asr_end": 78.48,
+            "alignment_score": -1.2810808717273177,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 78.64583732057416,
+            "end": 79.08794258373206,
+            "text": " électrique,",
+            "asr_start": 78.48,
+            "asr_end": 78.98,
+            "alignment_score": -0.008646245944146359,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.36928229665072,
+            "end": 79.40947368421052,
+            "text": " le",
+            "asr_start": 79.12,
+            "asr_end": 79.3,
+            "alignment_score": -0.00071647998993285,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.48985645933014,
+            "end": 79.67071770334928,
+            "text": " stock",
+            "asr_start": 79.3,
+            "asr_end": 79.54,
+            "alignment_score": -0.11159844985231757,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.7511004784689,
+            "end": 79.83148325358852,
+            "text": " est",
+            "asr_start": 79.54,
+            "asr_end": 79.72,
+            "alignment_score": -0.08121598709840328,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.83148325358852,
+            "end": 80.0,
+            "text": " 0",
+            "asr_start": 79.72,
+            "asr_end": 80.0,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 80.41425837320574,
+            "end": 80.51473684210526,
+            "text": " et",
+            "asr_start": 80.0,
+            "asr_end": 80.3,
+            "alignment_score": -0.028081072261556983,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.57502392344497,
+            "end": 80.87645933014355,
+            "text": " l'attente",
+            "asr_start": 80.3,
+            "asr_end": 80.78,
+            "alignment_score": -0.17204475412290776,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.87645933014355,
+            "end": 81.1,
+            "text": " 0",
+            "asr_start": 80.78,
+            "asr_end": 81.1,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 81.33866028708134,
+            "end": 81.62,
+            "text": " minute.",
+            "asr_start": 81.1,
+            "asr_end": 81.42,
+            "alignment_score": -2.327665905157725,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 77.62,
+            "end": 78.14,
+            "text": " Avant"
+          },
+          {
+            "start": 78.14,
+            "end": 78.48,
+            "text": " essai"
+          },
+          {
+            "start": 78.48,
+            "end": 78.98,
+            "text": " électrique,"
+          },
+          {
+            "start": 79.12,
+            "end": 79.3,
+            "text": " le"
+          },
+          {
+            "start": 79.3,
+            "end": 79.54,
+            "text": " stock"
+          },
+          {
+            "start": 79.54,
+            "end": 79.72,
+            "text": " est"
+          },
+          {
+            "start": 79.72,
+            "end": 80.0,
+            "text": " 0"
+          },
+          {
+            "start": 80.0,
+            "end": 80.3,
+            "text": " et"
+          },
+          {
+            "start": 80.3,
+            "end": 80.52,
+            "text": " l"
+          },
+          {
+            "start": 80.52,
+            "end": 80.78,
+            "text": "'attente"
+          },
+          {
+            "start": 80.78,
+            "end": 81.1,
+            "text": " 0"
+          },
+          {
+            "start": 81.1,
+            "end": 81.42,
+            "text": " minute."
+          }
+        ],
+        "original_source_ids": [
+          22
+        ]
+      },
+      {
+        "start": 81.66,
+        "end": 83.1,
+        "text": "Ces deux zéros sont observés.",
+        "words": [
+          {
+            "start": 81.98571428571428,
+            "end": 82.08681318681317,
+            "text": " Ces",
+            "asr_start": 81.66,
+            "asr_end": 81.94,
+            "alignment_score": -0.027280632716914017,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 82.14747252747252,
+            "end": 82.2687912087912,
+            "text": " deux",
+            "asr_start": 81.94,
+            "asr_end": 82.14,
+            "alignment_score": -0.04290674496041902,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 82.30923076923077,
+            "end": 82.51142857142857,
+            "text": " zéros",
+            "asr_start": 82.14,
+            "asr_end": 82.38,
+            "alignment_score": -0.16086421329528094,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 82.59230769230768,
+            "end": 82.73384615384614,
+            "text": " sont",
+            "asr_start": 82.38,
+            "asr_end": 82.56,
+            "alignment_score": -0.05749718247716373,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 82.81472527472526,
+            "end": 83.15846153846154,
+            "text": " observés.",
+            "asr_start": 82.56,
+            "asr_end": 83.1,
+            "alignment_score": -0.0036940024419891415,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 81.66,
+            "end": 81.94,
+            "text": " Ces"
+          },
+          {
+            "start": 81.94,
+            "end": 82.14,
+            "text": " deux"
+          },
+          {
+            "start": 82.14,
+            "end": 82.38,
+            "text": " zéros"
+          },
+          {
+            "start": 82.38,
+            "end": 82.56,
+            "text": " sont"
+          },
+          {
+            "start": 82.56,
+            "end": 83.1,
+            "text": " observés."
+          }
+        ],
+        "original_source_ids": [
+          23
+        ]
+      },
+      {
+        "start": 83.32,
+        "end": 87.6,
+        "text": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+        "words": [
+          {
+            "start": 83.78358695652175,
+            "end": 83.98467391304348,
+            "text": " Après",
+            "asr_start": 83.32,
+            "asr_end": 83.84,
+            "alignment_score": -0.04276934042572975,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 84.06510869565219,
+            "end": 84.7488043478261,
+            "text": " l'essai,",
+            "asr_start": 83.84,
+            "asr_end": 84.28,
+            "alignment_score": -0.15369372011628002,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 84.7488043478261,
+            "end": 84.76,
+            "text": " 18",
+            "asr_start": 84.36,
+            "asr_end": 84.76,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 84.97,
+            "end": 85.23141304347827,
+            "text": " lampes",
+            "asr_start": 84.76,
+            "asr_end": 85.14,
+            "alignment_score": -3.1702061285614036,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 85.27163043478261,
+            "end": 85.63358695652174,
+            "text": " terminées",
+            "asr_start": 85.14,
+            "asr_end": 85.62,
+            "alignment_score": -0.45886600682408446,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 85.85478260869566,
+            "end": 86.15641304347827,
+            "text": " attendent",
+            "asr_start": 85.62,
+            "asr_end": 86.08,
+            "alignment_score": -0.10095776558025843,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 86.19663043478262,
+            "end": 86.63902173913044,
+            "text": " l'expédition,",
+            "asr_start": 86.08,
+            "asr_end": 86.62,
+            "alignment_score": -0.0576734779169783,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 83.32,
+            "end": 83.84,
+            "text": " Après"
+          },
+          {
+            "start": 83.84,
+            "end": 84.02,
+            "text": " l"
+          },
+          {
+            "start": 84.02,
+            "end": 84.28,
+            "text": "'essai,"
+          },
+          {
+            "start": 84.36,
+            "end": 84.76,
+            "text": " 18"
+          },
+          {
+            "start": 84.76,
+            "end": 85.14,
+            "text": " lampes"
+          },
+          {
+            "start": 85.14,
+            "end": 85.62,
+            "text": " terminées"
+          },
+          {
+            "start": 85.62,
+            "end": 86.08,
+            "text": " attendent"
+          },
+          {
+            "start": 86.08,
+            "end": 86.08,
+            "text": " l"
+          },
+          {
+            "start": 86.08,
+            "end": 86.62,
+            "text": "'expédition,"
+          }
+        ],
+        "original_source_ids": [
+          24,
+          25
+        ]
+      },
+      {
+        "start": 88.37,
+        "end": 93.38,
+        "text": "Lumina envoie une commande quotidienne à l'ordonnancement, qui transmet un programme quotidien au poste découpe.",
+        "words": [
+          {
+            "start": 88.41085714285714,
+            "end": 88.69185714285715,
+            "text": " Lumina",
+            "asr_start": 88.37,
+            "asr_end": 88.64,
+            "alignment_score": -0.23637497898501655,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 88.91264285714286,
+            "end": 89.11335714285714,
+            "text": " envoie",
+            "asr_start": 88.64,
+            "asr_end": 89.06,
+            "alignment_score": -0.14254237244798182,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 89.17357142857144,
+            "end": 89.25385714285714,
+            "text": " une",
+            "asr_start": 89.06,
+            "asr_end": 89.16,
+            "alignment_score": -0.013167010445613414,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 89.294,
+            "end": 89.575,
+            "text": " commande",
+            "asr_start": 89.16,
+            "asr_end": 89.54,
+            "alignment_score": -0.01646336240810342,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 89.65528571428571,
+            "end": 90.09685714285715,
+            "text": " quotidienne",
+            "asr_start": 89.54,
+            "asr_end": 90.06,
+            "alignment_score": -0.034293020817627126,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.15707142857143,
+            "end": 90.17714285714285,
+            "text": " à",
+            "asr_start": 90.06,
+            "asr_end": 90.14,
+            "alignment_score": -0.018191635608673096,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.21728571428572,
+            "end": 90.81942857142857,
+            "text": " l'ordonnancement,",
+            "asr_start": 90.14,
+            "asr_end": 90.78,
+            "alignment_score": -0.35017651832919605,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 88.37,
+            "end": 88.64,
+            "text": " Lumina"
+          },
+          {
+            "start": 88.64,
+            "end": 89.06,
+            "text": " envoie"
+          },
+          {
+            "start": 89.06,
+            "end": 89.16,
+            "text": " une"
+          },
+          {
+            "start": 89.16,
+            "end": 89.54,
+            "text": " commande"
+          },
+          {
+            "start": 89.54,
+            "end": 90.06,
+            "text": " quotidienne"
+          },
+          {
+            "start": 90.06,
+            "end": 90.14,
+            "text": " à"
+          },
+          {
+            "start": 90.14,
+            "end": 90.16,
+            "text": " l"
+          },
+          {
+            "start": 90.16,
+            "end": 90.78,
+            "text": "'ordonnancement,"
+          }
+        ],
+        "original_source_ids": [
+          26,
+          27
+        ]
+      },
+      {
+        "start": 93.7,
+        "end": 97.8,
+        "text": "Attention, pour les lampes L28, le montage dure 140 secondes.",
+        "words": [
+          {
+            "start": 94.10267857142857,
+            "end": 94.42410714285714,
+            "text": " Attention,",
+            "asr_start": 93.7,
+            "asr_end": 94.24,
+            "alignment_score": -0.0167852726040615,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.74553571428571,
+            "end": 94.86607142857143,
+            "text": " pour",
+            "asr_start": 94.46,
+            "asr_end": 94.76,
+            "alignment_score": -0.021463105804286897,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.90625,
+            "end": 94.98660714285714,
+            "text": " les",
+            "asr_start": 94.76,
+            "asr_end": 94.9,
+            "alignment_score": -0.009273079223930836,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.02678571428571,
+            "end": 95.20758928571429,
+            "text": " lampes",
+            "asr_start": 94.9,
+            "asr_end": 95.18,
+            "alignment_score": -0.13126398293146244,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.40848214285714,
+            "end": 95.42857142857143,
+            "text": " L28,",
+            "asr_start": 95.18,
+            "asr_end": 95.6,
+            "alignment_score": -0.016087019816040993,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.15178571428571,
+            "end": 96.19196428571429,
+            "text": " le",
+            "asr_start": 95.9,
+            "asr_end": 96.08,
+            "alignment_score": -0.0010373271943535656,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.25223214285714,
+            "end": 96.55357142857143,
+            "text": " montage",
+            "asr_start": 96.08,
+            "asr_end": 96.38,
+            "alignment_score": -0.02453929549249421,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 97.15625,
+            "end": 97.4375,
+            "text": " dure",
+            "asr_start": 96.38,
+            "asr_end": 96.78,
+            "alignment_score": -3.5633568891234972,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 97.4375,
+            "end": 97.4375,
+            "text": " 140",
+            "asr_start": 96.78,
+            "asr_end": 97.04,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 97.51785714285714,
+            "end": 97.81919642857143,
+            "text": " secondes.",
+            "asr_start": 97.04,
+            "asr_end": 97.8,
+            "alignment_score": -0.004335916132731654,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 93.7,
+            "end": 94.24,
+            "text": " Attention,"
+          },
+          {
+            "start": 94.46,
+            "end": 94.76,
+            "text": " pour"
+          },
+          {
+            "start": 94.76,
+            "end": 94.9,
+            "text": " les"
+          },
+          {
+            "start": 94.9,
+            "end": 95.18,
+            "text": " lampes"
+          },
+          {
+            "start": 95.18,
+            "end": 95.6,
+            "text": " L28,"
+          },
+          {
+            "start": 95.9,
+            "end": 96.08,
+            "text": " le"
+          },
+          {
+            "start": 96.08,
+            "end": 96.38,
+            "text": " montage"
+          },
+          {
+            "start": 96.38,
+            "end": 96.78,
+            "text": " dure"
+          },
+          {
+            "start": 96.78,
+            "end": 97.04,
+            "text": " 140"
+          },
+          {
+            "start": 97.04,
+            "end": 97.8,
+            "text": " secondes."
+          }
+        ],
+        "original_source_ids": [
+          28
+        ]
+      },
+      {
+        "start": 97.82,
+        "end": 99.88,
+        "text": "Cette autre référence est hors périmètre.",
+        "words": [
+          {
+            "start": 98.14426229508197,
+            "end": 98.3055737704918,
+            "text": " Cette",
+            "asr_start": 97.82,
+            "asr_end": 98.16,
+            "alignment_score": -0.0765842996945139,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 98.34590163934426,
+            "end": 98.52737704918033,
+            "text": " autre",
+            "asr_start": 98.16,
+            "asr_end": 98.38,
+            "alignment_score": -0.019213376962579787,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 98.62819672131148,
+            "end": 99.01131147540984,
+            "text": " référence",
+            "asr_start": 98.38,
+            "asr_end": 98.92,
+            "alignment_score": -0.041816651736654525,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 99.11213114754099,
+            "end": 99.19278688524591,
+            "text": " est",
+            "asr_start": 98.92,
+            "asr_end": 99.12,
+            "alignment_score": -0.07486199141324808,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 99.31377049180328,
+            "end": 99.43475409836066,
+            "text": " hors",
+            "asr_start": 99.12,
+            "asr_end": 99.34,
+            "alignment_score": -0.2987920968553226,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 99.51540983606557,
+            "end": 99.9388524590164,
+            "text": " périmètre.",
+            "asr_start": 99.34,
+            "asr_end": 99.88,
+            "alignment_score": -0.040065099211965896,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 97.82,
+            "end": 98.16,
+            "text": " Cette"
+          },
+          {
+            "start": 98.16,
+            "end": 98.38,
+            "text": " autre"
+          },
+          {
+            "start": 98.38,
+            "end": 98.92,
+            "text": " référence"
+          },
+          {
+            "start": 98.92,
+            "end": 99.12,
+            "text": " est"
+          },
+          {
+            "start": 99.12,
+            "end": 99.34,
+            "text": " hors"
+          },
+          {
+            "start": 99.34,
+            "end": 99.88,
+            "text": " périmètre."
+          }
+        ],
+        "original_source_ids": [
+          29
+        ]
+      },
+      {
+        "start": 100.0,
+        "end": 102.06,
+        "text": "Voilà, c'est tout pour les lampes L27.",
+        "words": [
+          {
+            "start": 100.50573770491803,
+            "end": 100.66704918032787,
+            "text": " Voilà,",
+            "asr_start": 100.0,
+            "asr_end": 100.54,
+            "alignment_score": -0.11841263137757778,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.03,
+            "end": 101.15098360655738,
+            "text": " c'est",
+            "asr_start": 100.68,
+            "asr_end": 101.12,
+            "alignment_score": -0.09149542672093958,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.19131147540983,
+            "end": 101.29213114754099,
+            "text": " tout",
+            "asr_start": 101.12,
+            "asr_end": 101.2,
+            "alignment_score": -0.01639372279169038,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.35262295081966,
+            "end": 101.45344262295082,
+            "text": " pour",
+            "asr_start": 101.2,
+            "asr_end": 101.34,
+            "alignment_score": -0.0012695519399130717,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.49377049180328,
+            "end": 101.55426229508197,
+            "text": " les",
+            "asr_start": 101.34,
+            "asr_end": 101.46,
+            "alignment_score": -0.08585308274875085,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.59459016393443,
+            "end": 101.7760655737705,
+            "text": " lampes",
+            "asr_start": 101.46,
+            "asr_end": 101.72,
+            "alignment_score": -0.20057126429552832,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.89704918032787,
+            "end": 101.91721311475409,
+            "text": " L27.",
+            "asr_start": 101.72,
+            "asr_end": 102.06,
+            "alignment_score": -0.08808828145265579,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 100.0,
+            "end": 100.54,
+            "text": " Voilà,"
+          },
+          {
+            "start": 100.68,
+            "end": 101.02,
+            "text": " c"
+          },
+          {
+            "start": 101.02,
+            "end": 101.12,
+            "text": "'est"
+          },
+          {
+            "start": 101.12,
+            "end": 101.2,
+            "text": " tout"
+          },
+          {
+            "start": 101.2,
+            "end": 101.34,
+            "text": " pour"
+          },
+          {
+            "start": 101.34,
+            "end": 101.46,
+            "text": " les"
+          },
+          {
+            "start": 101.46,
+            "end": 101.72,
+            "text": " lampes"
+          },
+          {
+            "start": 101.72,
+            "end": 102.06,
+            "text": " L27."
+          }
+        ],
+        "original_source_ids": [
+          30
+        ]
+      }
+    ]
+  },
+  "facts": [
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "Le cycle actuel de découpe est de 35 secondes par lampe",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 35
+    },
+    {
+      "champ": "va_s",
+      "etape": "découpe",
+      "preuve": "Le cycle actuel de découpe est de 35 secondes par lampe, dont 25 secondes de valeur ajoutée.",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 25
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "découpe",
+      "preuve": "Avant la découpe, nous avons 20 minutes d'attente.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 20
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "découpe",
+      "preuve": "Avant la découpe, nous avons 32 pièces en stock",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 32
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "découpe",
+      "preuve": "La demande actuelle est de 180 lampes par jour.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "lampes",
+      "valeur": 180
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "découpe",
+      "preuve": "Nous avons 405 minutes nettes disponibles par jour après les pauses.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 405
+    },
+    {
+      "champ": "acteur",
+      "etape": "découpe",
+      "preuve": "Moi, c'est Maya. Je suis responsable de la découpe.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maya"
+    },
+    {
+      "champ": "acteur",
+      "etape": "montage",
+      "preuve": "Je suis Hugo, responsable du montage.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Hugo"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "découpe",
+      "preuve": "Notre fournisseur est Electro-Nord",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Electro-Nord"
+    },
+    {
+      "champ": "client",
+      "etape": "découpe",
+      "preuve": "Notre client est Lumina.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Lumina"
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Le parcours normal est découpe, puis montage, puis essai électrique.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "découpe -> montage -> essai électrique"
+    },
+    {
+      "champ": "transfert",
+      "etape": "découpe",
+      "preuve": "Entre découpe et montage, le transfert est poussé.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "information",
+      "etape": "découpe",
+      "preuve": "Moi, c'est Maya. Je suis responsable de la découpe.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maya"
+    },
+    {
+      "champ": "information",
+      "etape": "montage",
+      "preuve": "Je suis Hugo, responsable du montage.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Hugo"
+    },
+    {
+      "champ": "retouche",
+      "etape": "découpe",
+      "preuve": "Aucune information sur une boucle de retouche.",
+      "sources": [
+        10
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "Le cycle actuel du montage est de 95 secondes par lampe",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 95
+    },
+    {
+      "champ": "va_s",
+      "etape": "montage",
+      "preuve": "Le cycle actuel du montage est de 95 secondes par lampe, dont 70 secondes de valeur ajoutée.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "montage",
+      "preuve": "Avant montage, l'attente est de 9 minutes.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 9
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "montage",
+      "preuve": "Avant montage, le stock est de 14 lampes",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "lampes",
+      "valeur": 14
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "J'avais annoncé 100 secondes par lampe. Je corrige.",
+      "sources": [
+        12
+      ],
+      "statut": "historique",
+      "unite": "secondes",
+      "valeur": 100
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "L'objectif du mois prochain est 80 secondes de cycle.",
+      "sources": [
+        15
+      ],
+      "statut": "cible",
+      "unite": "secondes",
+      "valeur": 80
+    },
+    {
+      "champ": "transfert",
+      "etape": "montage",
+      "preuve": "Entre montage et essai électrique, nous utilisons 1 file FIFO.",
+      "sources": [
+        17
+      ],
+      "statut": "actuel",
+      "unite": "FIFO",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "essai électrique",
+      "preuve": "Le cycle est de 25 secondes par lampe.",
+      "sources": [
+        19
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 25
+    },
+    {
+      "champ": "va_s",
+      "etape": "essai électrique",
+      "preuve": "Le temps à valeur ajoutée de cet essai n'a pas été mesuré.",
+      "sources": [
+        20
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "essai électrique",
+      "preuve": "Avant essai électrique, le stock est 0 et l'attente 0 minute.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "essai électrique",
+      "preuve": "Avant essai électrique, le stock est 0 et l'attente 0 minute.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "lampes",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "expédition",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+      "sources": [
+        23
+      ],
+      "statut": "actuel",
+      "unite": "lampes",
+      "valeur": 18
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "expédition",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+      "sources": [
+        23
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 50
+    },
+    {
+      "champ": "acteur",
+      "etape": "essai électrique",
+      "preuve": "Je m'appelle Inès et je suis responsable de l'essai électrique.",
+      "sources": [
+        18
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Inès"
+    },
+    {
+      "champ": "ordre",
+      "etape": "essai électrique",
+      "preuve": "Le cycle est de 25 secondes par lampe.",
+      "sources": [
+        19
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "essai électrique"
+    },
+    {
+      "champ": "retouche",
+      "etape": "essai électrique",
+      "preuve": "Le temps à valeur ajoutée de cet essai n'a pas été mesuré.",
+      "sources": [
+        20
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": "non mesuré"
+    },
+    {
+      "champ": "information",
+      "etape": "essai électrique",
+      "preuve": "Avant essai électrique, le stock est 0 et l'attente 0 minute.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "stock 0, attente 0 minute"
+    },
+    {
+      "champ": "transfert",
+      "etape": "essai électrique",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+      "sources": [
+        23
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "sortie",
+      "preuve": "Ces 2 zéros sont observés.",
+      "sources": [
+        22
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 0
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "essai",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+      "sources": [
+        23
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "va_s",
+      "etape": "expédition",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant ",
+      "sources": [
+        23
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "expédition",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+      "sources": [
+        23
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 50
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "expédition",
+      "preuve": "Après l'essai, 18 lampes terminées attendent l'expédition, pendant 50 minutes.",
+      "sources": [
+        23
+      ],
+      "statut": "actuel",
+      "unite": "lampes",
+      "valeur": 18
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "ordonnancement",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": 1
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "poste découpe",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement, qui transmet 1 programme quotidien au poste découpe.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "ordonnancement",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Lumina"
+    },
+    {
+      "champ": "acteur",
+      "etape": "poste découpe",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement, qui transmet 1 programme quotidien au poste découpe.",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "ordonnancement"
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement, qui transmet 1 programme quotidien au poste découpe.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "découpe",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement, qui transmet 1 programme quotidien au poste découpe.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "Lumina",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "envoie 1 commande quotidienne"
+    },
+    {
+      "champ": "information",
+      "etape": "ordonnancement",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement, qui transmet 1 programme quotidien au poste découpe.",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "transmet 1 programme quotidien au poste découpe"
+    },
+    {
+      "champ": "retouche",
+      "etape": "découpe",
+      "preuve": "Lumina envoie 1 commande quotidienne à l'ordonnancement, qui transmet 1 programme quotidien au poste découpe.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "Attention, pour les lampes L28, le montage dure 140 secondes.",
+      "sources": [
+        25
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 140
+    },
+    {
+      "champ": "ordre",
+      "etape": "montage",
+      "preuve": "Attention, pour les lampes L28, le montage dure 14",
+      "sources": [
+        25
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": 140
+    },
+    {
+      "champ": "information",
+      "etape": "service ordonnancement",
+      "preuve": "Bonjour, je suis Nassim du service ordonnancement.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "Nassim"
+    },
+    {
+      "champ": "retouche",
+      "etape": "montage",
+      "preuve": "Attention, pour les lampes L28, le montage dure 140 secondes.",
+      "sources": [
+        25
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": "140"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "unité",
+      "valeur": null
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "nom",
+      "valeur": null
+    },
+    {
+      "champ": "client",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "nom",
+      "valeur": null
+    },
+    {
+      "champ": "pilotage",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "nom",
+      "valeur": null
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "unité",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "minute",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Voilà, c'est tout pour les lampes L27.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "minute",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "service ordonnancement",
+      "preuve": "Bonjour, je suis Nassim du service ordonnancement.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "Nassim"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "Attention, pour les lampes L28, le montage dure 140 secondes.",
+      "sources": [
+        25
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 140
+    },
+    {
+      "champ": "ordre",
+      "etape": "montage",
+      "preuve": "Attention, pour les lampes L28, le montage dure 140 secondes.",
+      "sources": [
+        25
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": 140
+    },
+    {
+      "champ": "information",
+      "etape": "service ordonnancement",
+      "preuve": "Bonjour, je suis Nassim du service ordonnancement.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "Nassim"
+    },
+    {
+      "champ": "retouche",
+      "etape": "montage",
+      "preuve": "Attention, pour les lampes L28, le montage dure 140 secondes.",
+      "sources": [
+        25
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": "140"
+    }
+  ],
+  "case": {
+    "name": "l27_elevenlabs",
+    "expected": {
+      "Découpe": {
+        "cycle_s": 35,
+        "va_s": 25,
+        "stock_avant": 32,
+        "attente_avant_min": 20
+      },
+      "Montage": {
+        "cycle_s": 95,
+        "va_s": 70,
+        "stock_avant": 14,
+        "attente_avant_min": 9
+      },
+      "Essai électrique": {
+        "cycle_s": 25,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Découpe": "Maya",
+      "Montage": "Hugo",
+      "Essai électrique": "Inès"
+    },
+    "project": {
+      "fournisseur": "Électro Nord",
+      "client": "Lumina",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 180,
+      "minutes_disponibles_par_jour": 405
+    },
+    "output": {
+      "stock": 18,
+      "attente_min": 50
+    },
+    "transfers": {
+      "Montage": "Poussé",
+      "Essai électrique": "FIFO"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "découpe",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "strict": true,
+    "transfer_convention": "incoming"
+  }
+}

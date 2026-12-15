@@ -1,0 +1,106 @@
+[
+  {
+    "name": "validation_menuiserie",
+    "segments": [
+      "Nous cartographions des étagères. Les étapes normales sont sciage puis ponçage puis contrôle dimensionnel.",
+      "Anaïs est responsable du sciage. Le cycle est trente-cinq secondes par étagère. Avant sciage, stock quarante étagères et attente dix minutes.",
+      "Hugo est responsable du ponçage. Le cycle est soixante-cinq secondes par étagère. Avant ponçage, stock dix-huit étagères et attente vingt minutes.",
+      "Le contrôle dimensionnel prend vingt-cinq secondes par étagère. Avant ce contrôle, le stock est zéro et l'attente zéro minute. Le temps de valeur ajoutée du contrôle dimensionnel n'a pas été mesuré."
+    ],
+    "expected": {
+      "Sciage": {
+        "cycle_s": 35,
+        "stock_avant": 40,
+        "attente_avant_min": 10
+      },
+      "Ponçage": {
+        "cycle_s": 65,
+        "stock_avant": 18,
+        "attente_avant_min": 20
+      },
+      "Contrôle dimensionnel": {
+        "cycle_s": 25,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Sciage": "Anaïs",
+      "Ponçage": "Hugo"
+    },
+    "strict": true
+  },
+  {
+    "name": "validation_dossiers",
+    "segments": [
+      "Le processus de dossiers clients est réception puis instruction. Le fournisseur est Accueil, le client est Agence Centrale et le service coordination pilote le processus.",
+      "La demande client est de trente-six dossiers par jour et le temps net disponible est de quatre cent quatre-vingts minutes par jour.",
+      "La réception prend une minute et demie par dossier. Avant réception, le stock est quatorze dossiers et l'attente vingt minutes.",
+      "L'instruction prend quatre minutes par dossier. Avant instruction, le stock est sept dossiers et l'attente quarante minutes.",
+      "Après instruction, trois dossiers attendent leur remise au client pendant trente minutes."
+    ],
+    "expected": {
+      "Réception": {
+        "cycle_s": 90,
+        "stock_avant": 14,
+        "attente_avant_min": 20
+      },
+      "Instruction": {
+        "cycle_s": 240,
+        "stock_avant": 7,
+        "attente_avant_min": 40
+      }
+    },
+    "actors": {},
+    "project": {
+      "fournisseur": "Accueil",
+      "client": "Agence Centrale",
+      "pilotage": "coordination",
+      "demande_par_jour": 36,
+      "minutes_disponibles_par_jour": 480
+    },
+    "output": {
+      "stock": 3,
+      "attente_min": 30
+    },
+    "strict": true
+  },
+  {
+    "name": "validation_condition_et_objectif",
+    "segments": [
+      "Nous étudions les étapes dosage puis étiquetage. Au dosage, le cycle est vingt secondes par flacon.",
+      "À l'étiquetage, un relevé manuel donne cinquante secondes par flacon, tandis qu'un autre relevé automatique donne trente secondes par flacon. Nous n'avons pas choisi le mode de fonctionnement de référence. Laisser le cycle unitaire de l'étiquetage inconnu.",
+      "Avant étiquetage, le stock mesuré est vingt-deux flacons et l'attente huit minutes. Chloé est responsable de l'étiquetage.",
+      "L'objectif futur est dix secondes de cycle à l'étiquetage et aucun stock. Ce n'est pas encore observé."
+    ],
+    "expected": {
+      "Dosage": {
+        "cycle_s": 20
+      },
+      "Étiquetage": {
+        "cycle_s": null,
+        "stock_avant": 22,
+        "attente_avant_min": 8
+      }
+    },
+    "actors": {
+      "Étiquetage": "Chloé"
+    },
+    "strict": true
+  },
+  {
+    "name": "validation_hors_sujet",
+    "segments": [
+      "Bonjour, nous avons réservé une table pour huit personnes à treize heures. Le trajet vers le restaurant prend vingt minutes.",
+      "Demain, nous visiterons deux musées. La facture du déjeuner est de cent quatre-vingts euros. Aucune réunion de production ni description de processus de travail aujourd'hui."
+    ],
+    "expected": {},
+    "actors": {},
+    "project": {
+      "demande_par_jour": null,
+      "minutes_disponibles_par_jour": null
+    },
+    "strict": true
+  }
+]

@@ -3,5 +3,6 @@ instance/
 __pycache__/
 *.pyc
 .env
+.gpu-packages/
 .audio_cache/
 outputs_labeled/

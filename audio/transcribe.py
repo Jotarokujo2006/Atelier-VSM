@@ -156,6 +156,7 @@ def main(argv=None):
     parser.add_argument("--model-dir", type=Path, default=None, help="Optional Whisper download/cache directory (e.g. external SSD)")
     parser.add_argument("--whisper-device", choices=["auto", "cpu", "cuda"], default="auto")
     parser.add_argument("--language", default="fr")
+    parser.add_argument('--initial-prompt', default='')
     parser.add_argument("--num-speakers", type=int)
     parser.add_argument("--diarization-profile", nargs=3, type=float, metavar=("THRESHOLD", "FA", "FB"), help="Optional VBx clustering parameters")
     parser.add_argument("--min-active-ratio", type=float, help="Optional minimum clean speech ratio for clustering")
@@ -238,6 +239,8 @@ def main(argv=None):
                 return args.cache_dir / (key + ".json")
             # Separate the upgraded cache from older outputs without confidence scores.
             asr_options = [args.model, args.language, args.beam_size, "word_probability_v1"]
+            if args.initial_prompt:
+                asr_options.extend(['vocabulary', args.initial_prompt])
             if args.whisper_device != "cpu":
                 asr_options.extend([args.whisper_device, "int8_float16"])
             if args.no_vad:

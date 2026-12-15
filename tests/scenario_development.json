@@ -1,0 +1,232 @@
+[
+  {
+    "name": "emballage_zero",
+    "segments": [
+      "Nous étudions la préparation des commandes. Les étapes sont prélèvement puis emballage.",
+      "Le prélèvement prend quarante secondes par commande. Avant le prélèvement nous avons trente commandes en stock et quinze minutes d'attente.",
+      "L'emballage prend vingt secondes par commande. Avant l'emballage le stock est zéro commande et l'attente zéro minute. Ce ne sont pas des informations manquantes."
+    ],
+    "expected": {
+      "Prélèvement": {
+        "cycle_s": 40,
+        "stock_avant": 30,
+        "attente_avant_min": 15
+      },
+      "Emballage": {
+        "cycle_s": 20,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {},
+    "strict": true
+  },
+  {
+    "name": "centaines_et_net",
+    "segments": [
+      "Nous cartographions les étapes moulage puis finition.",
+      "Notre fournisseur est Polymat, notre client est Batipro. Le service planning pilote la fabrication.",
+      "Le client demande deux cent quarante pièces par jour. Nous sommes présents quatre cent quatre-vingts minutes, mais le temps net disponible est quatre cent vingt minutes par jour.",
+      "Le moulage prend cinquante secondes par pièce. Avant moulage le stock est cent quatre-vingts pièces, avec trente minutes d'attente.",
+      "La finition prend soixante secondes par pièce. Avant finition : stock quatre-vingt-dix pièces et attente quarante-cinq minutes."
+    ],
+    "expected": {
+      "Moulage": {
+        "cycle_s": 50,
+        "stock_avant": 180,
+        "attente_avant_min": 30
+      },
+      "Finition": {
+        "cycle_s": 60,
+        "stock_avant": 90,
+        "attente_avant_min": 45
+      }
+    },
+    "actors": {},
+    "project": {
+      "fournisseur": "Polymat",
+      "client": "Batipro",
+      "pilotage": "planning",
+      "demande_par_jour": 240,
+      "minutes_disponibles_par_jour": 420
+    },
+    "strict": true
+  },
+  {
+    "name": "correction_repetition",
+    "segments": [
+      "Le processus normal comprend découpe puis montage.",
+      "La découpe prend trente secondes par pièce.",
+      "Au montage, j'avais relevé quatre-vingt-dix secondes par pièce.",
+      "Je corrige : le cycle actuel du montage est de soixante-dix secondes par pièce. Avant montage, nous avons vingt pièces en stock et dix minutes d'attente.",
+      "Je confirme, montage : soixante-dix secondes par pièce. Ce chiffre est répété, pas une deuxième opération.",
+      "L'objectif du mois prochain pour le montage est cinquante secondes par pièce et cinq pièces en stock. Ce n'est pas la situation actuelle."
+    ],
+    "expected": {
+      "Découpe": {
+        "cycle_s": 30
+      },
+      "Montage": {
+        "cycle_s": 70,
+        "stock_avant": 20,
+        "attente_avant_min": 10
+      }
+    },
+    "actors": {},
+    "strict": true
+  },
+  {
+    "name": "conflit_local",
+    "segments": [
+      "Les étapes sont lavage puis inspection. Au lavage, le cycle est de vingt secondes par pièce.",
+      "L'inspection est sous la responsabilité de Rania. Avant inspection : dix pièces en stock, cinq minutes d'attente. Un relevé donne quarante secondes de cycle par pièce.",
+      "Un autre relevé donne cinquante secondes par pièce pour l'inspection, dans les mêmes conditions. Nous n'avons pas résolu ce désaccord. Seul le cycle est à vérifier, le stock et l'attente sont confirmés."
+    ],
+    "expected": {
+      "Lavage": {
+        "cycle_s": 20
+      },
+      "Inspection": {
+        "cycle_s": null,
+        "stock_avant": 10,
+        "attente_avant_min": 5
+      }
+    },
+    "actors": {
+      "Inspection": "Rania"
+    },
+    "strict": true
+  },
+  {
+    "name": "durees_equivalentes",
+    "segments": [
+      "Les étapes sont assemblage puis emballage. L'assemblage prend une minute et trente secondes par pièce.",
+      "Oui, l'assemblage est bien à quatre-vingt-dix secondes par pièce. Avant assemblage, trente pièces attendent un quart d'heure.",
+      "L'emballage prend une demi-minute par pièce, soit trente secondes. Après emballage, vingt pièces attendent la livraison pendant une heure et demie."
+    ],
+    "expected": {
+      "Assemblage": {
+        "cycle_s": 90,
+        "stock_avant": 30,
+        "attente_avant_min": 15
+      },
+      "Emballage": {
+        "cycle_s": 30
+      }
+    },
+    "actors": {},
+    "output": {
+      "stock": 20,
+      "attente_min": 90
+    },
+    "strict": true
+  },
+  {
+    "name": "lot_et_acteurs",
+    "segments": [
+      "Les étapes sont tri puis conditionnement. Lina est responsable du tri, Karim du conditionnement.",
+      "Au tri le cycle est de quinze secondes par pièce. Avant tri le stock est de vingt pièces et l'attente est de cinq minutes.",
+      "Le conditionnement d'un lot de douze pièces prend six minutes. Aucun temps unitaire n'a été mesuré. Avant conditionnement il y a quatre pièces en stock et deux minutes d'attente."
+    ],
+    "expected": {
+      "Tri": {
+        "cycle_s": 15,
+        "stock_avant": 20,
+        "attente_avant_min": 5
+      },
+      "Conditionnement": {
+        "cycle_s": null,
+        "stock_avant": 4,
+        "attente_avant_min": 2
+      }
+    },
+    "actors": {
+      "Tri": "Lina",
+      "Conditionnement": "Karim"
+    },
+    "strict": true
+  },
+  {
+    "name": "flux_et_valeur_ajoutee",
+    "segments": [
+      "Les étapes sont usinage puis contrôle. Le client est Orbis, le service ordonnancement pilote la production.",
+      "L'usinage est réalisé par Sami. Son cycle est quarante secondes par pièce, dont trente secondes de valeur ajoutée. Avant usinage, stock dix pièces et attente cinq minutes.",
+      "Nora est responsable du contrôle. Le cycle du contrôle est vingt secondes par pièce. Avant contrôle, stock trois pièces et attente deux minutes. La valeur ajoutée du contrôle n'est pas mesurée.",
+      "De l'usinage au contrôle les pièces avancent dans une file FIFO.",
+      "Orbis envoie une commande quotidienne à l'ordonnancement. L'ordonnancement transmet un programme quotidien au poste usinage. Nora, au contrôle, envoie une alerte défaut à Sami, à l'usinage."
+    ],
+    "expected": {
+      "Usinage": {
+        "cycle_s": 40,
+        "va_s": 30,
+        "stock_avant": 10,
+        "attente_avant_min": 5
+      },
+      "Contrôle": {
+        "cycle_s": 20,
+        "va_s": null,
+        "stock_avant": 3,
+        "attente_avant_min": 2
+      }
+    },
+    "actors": {
+      "Usinage": "Sami",
+      "Contrôle": "Nora"
+    },
+    "project": {
+      "client": "Orbis",
+      "pilotage": "ordonnancement"
+    },
+    "transfers": {
+      "Contrôle": "FIFO"
+    },
+    "strict": true,
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "usinage",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      },
+      {
+        "de": "contrôle",
+        "vers": "usinage",
+        "keywords": [
+          "alerte"
+        ]
+      }
+    ],
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "deux_references",
+    "segments": [
+      "Nous cartographions uniquement la référence C17. Les étapes C17 sont découpe puis collage.",
+      "Pour C17, la découpe prend vingt-cinq secondes par pièce et le collage quarante secondes par pièce. Avant collage, le stock est trente pièces et l'attente quinze minutes.",
+      "Pour les C18, la découpe prend soixante secondes par pièce et le collage quatre-vingts secondes par pièce. Le stock avant collage C18 est de cent pièces. Cette autre référence est hors périmètre.",
+      "Pour C17, nous confirmons le collage à quarante secondes par pièce, sans changement."
+    ],
+    "expected": {
+      "Découpe": {
+        "cycle_s": 25
+      },
+      "Collage": {
+        "cycle_s": 40,
+        "stock_avant": 30,
+        "attente_avant_min": 15
+      }
+    },
+    "actors": {},
+    "strict": true
+  }
+]

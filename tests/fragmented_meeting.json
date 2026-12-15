@@ -1,0 +1,512 @@
+{
+  "transcript": {
+    "source_file": "fragmented_meeting.mp3",
+    "speaker_segments": [
+      {
+        "text": "Bonjour ! Aujourd'hui, on fait le point sur la fabrication des supports métalliques. Notre fournisseur est métal nord et notre client est atlas équipement. Le service ordonnancement pilote la production.",
+        "start": 0.16072727272727272,
+        "end": 10.879663865546217,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "Le processus commence par la découpe, ensuite les pièces passent à l'assemblage, puis au contrôle qualité, et enfin à l'emballage. Il n'y a pas de branche parallèle. Quelle est la demande du client ? Le client demande",
+        "start": 11.821422222222223,
+        "end": 24.748031496062993,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "400",
+        "start": 24.76,
+        "end": 25.1,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces par jour. Nous disposons de",
+        "start": 25.41322834645669,
+        "end": 27.4244094488189,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "420 minutes nettes",
+        "start": 27.42,
+        "end": 28.7,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "de production par jour, pose déjà d'éduite. Commençons par la découpe. La découpe est réalisée par un opérateur. Son temps de cycle actuel est de",
+        "start": 28.749606299212598,
+        "end": 38.07235294117647,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "45",
+        "start": 38.07235294117647,
+        "end": 38.12,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes par pièce. Avant la découpe, nous avons",
+        "start": 38.354,
+        "end": 41.2698224852071,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "200",
+        "start": 41.2698224852071,
+        "end": 41.52,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces de matière en stock, avec une attente moyenne de",
+        "start": 41.79289940828402,
+        "end": 44.35232142857143,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "60",
+        "start": 44.34,
+        "end": 44.7,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "minutes. Et pour l'assemblage ? Il y a deux opérateurs à l'assemblage. Le temps de cycle est de",
+        "start": 44.89714285714286,
+        "end": 50.7084,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "90",
+        "start": 50.7,
+        "end": 51.1,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes par pièce. Je corrige ce chiffre. Le temps de cycle actuel de l'assemblage est de",
+        "start": 51.45333333333333,
+        "end": 57.055576036866356,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "75",
+        "start": 57.055576036866356,
+        "end": 57.055576036866356,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes par pièce. Les",
+        "start": 57.135944700460826,
+        "end": 58.48279069767442,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "90",
+        "start": 58.46,
+        "end": 58.78,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes correspondent à l'ancienne mesure. D'accord. On retient donc",
+        "start": 59.04713178294573,
+        "end": 62.71118421052631,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "75 secondes.",
+        "start": 62.71118421052631,
+        "end": 63.86,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "Avant l'assemblage, il y a",
+        "start": 64.48140845070424,
+        "end": 65.80760563380282,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "120",
+        "start": 65.84,
+        "end": 66.1,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces en stock et",
+        "start": 66.3099530516432,
+        "end": 67.61605633802817,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "30",
+        "start": 67.61605633802817,
+        "end": 67.62,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "minutes d'attente. Passons au contrôle qualité.",
+        "start": 67.71652582159625,
+        "end": 70.11848101265822,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "Un contrôleur réalise cette opération. Le cycle actuel est de",
+        "start": 70.96272727272726,
+        "end": 74.8925179856115,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "60",
+        "start": 74.8925179856115,
+        "end": 74.8925179856115,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes par pièce.",
+        "start": 74.97309352517986,
+        "end": 75.71841726618705,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "40",
+        "start": 76.24,
+        "end": 76.56,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces attendent avant le contrôle, pendant",
+        "start": 76.68344086021506,
+        "end": 78.55344086021506,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "20",
+        "start": 78.55344086021506,
+        "end": 78.8,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "minutes en moyenne. Et l'emballage ? Un opérateur s'en charge. Le cycle est de",
+        "start": 78.87516129032258,
+        "end": 84.33149606299213,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "30",
+        "start": 84.33149606299213,
+        "end": 84.33149606299213,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes par pièce. Avant l'emballage, le stock est de",
+        "start": 84.43228346456692,
+        "end": 87.52837606837608,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "20",
+        "start": 87.52,
+        "end": 87.74,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces et l'attente moyenne est de",
+        "start": 87.8497435897436,
+        "end": 89.61726495726496,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "10",
+        "start": 89.62,
+        "end": 89.86,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "minutes. Après l'emballage,",
+        "start": 89.91854700854701,
+        "end": 91.60481481481482,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "50",
+        "start": 92.02,
+        "end": 92.26,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces attendent leur livraison pendant",
+        "start": 92.4487037037037,
+        "end": 93.99583333333334,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "120",
+        "start": 93.99583333333334,
+        "end": 94.3,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "minutes. Comment circulent les informations ? Atlas Equipement envoie une commande quotidienne au service ordonnancement. L'ordonnancement transmet chaque matin un programme de production à l'atelier. Les pièces avancent en flux poussés entre les opérations. Pour le mois prochain, nous visons un cycle d'assemblage de",
+        "start": 94.51824074074074,
+        "end": 111.33466101694916,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "50",
+        "start": 111.32,
+        "end": 111.6,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "secondes et un stock de",
+        "start": 111.69618644067796,
+        "end": 113.04641221374047,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      },
+      {
+        "text": "60",
+        "start": 113.02,
+        "end": 113.34,
+        "speaker": "SPEAKER_00",
+        "uncertain": true,
+        "overlap": false
+      },
+      {
+        "text": "pièces avant l'assemblage. Ce sont des objectifs. Ils ne sont pas encore atteints. Exactement. Et nous n'avons pas encore mesuré séparément les temps de valeur ajoutée. Il faut donc les laisser non renseigner.",
+        "start": 113.50992366412214,
+        "end": 124.83823529411764,
+        "speaker": "SPEAKER_00",
+        "uncertain": false,
+        "overlap": false
+      }
+    ]
+  },
+  "facts": [
+    {
+      "evidence": "Notre fournisseur est métal nord et notre client est atlas équipement.",
+      "phrase": "Fournisseur : métal nord, Client : atlas équipement",
+      "sources": [
+        1
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Le processus commence par la découpe, ensuite les pièces passent à l'assemblage, puis au contrôle qualité, et enfin à l'emballage. Il n'y a pas de branche parallèle.",
+      "phrase": "Étapes : découpe puis assemblage puis contrôle qualité puis emballage",
+      "sources": [
+        2
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Le client demande 400 pièces par jour.",
+      "phrase": "Demande client : 400 pièces par jour",
+      "sources": [
+        3,
+        4
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Nous disposons de 420 minutes nettes de production par jour, pose déjà d'éduite.",
+      "phrase": "Temps net disponible : 420 minutes par jour",
+      "sources": [
+        5,
+        6
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "La découpe est réalisée par un opérateur. Son temps de cycle actuel est de 45 secondes par pièce.",
+      "phrase": "Découpe : cycle 45 secondes par pièce",
+      "sources": [
+        7,
+        8,
+        9
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Avant la découpe, nous avons 200 pièces de matière en stock, avec une attente moyenne de 60 minutes.",
+      "phrase": "Attente avant découpe : 60 minutes, Stock avant découpe : 200 pièces",
+      "sources": [
+        10,
+        11
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Il y a deux opérateurs à l'assemblage. Le temps de cycle est de 90 secondes par pièce. Je corrige ce chiffre. Le temps de cycle actuel de l'assemblage est de 75 secondes par pièce. Les 90 secondes correspondent à l'ancienne mesure. D'accord. On retient donc 75 secondes.",
+      "phrase": "Assemblage : cycle 75 secondes par pièce",
+      "sources": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Avant l'assemblage, il y a 120 pièces en stock et 30 minutes d'attente.",
+      "phrase": "Attente avant assemblage : 30 minutes, Stock avant assemblage : 120 pièces",
+      "sources": [
+        21,
+        22,
+        23
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Un contrôleur réalise cette opération. Le cycle actuel est de 60 secondes par pièce.",
+      "phrase": "Contrôle qualité : cycle 60 secondes par pièce",
+      "sources": [
+        25,
+        26
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "40 pièces attendent avant le contrôle, pendant 20 minutes en moyenne.",
+      "phrase": "Attente avant contrôle qualité : 20 minutes, Stock avant contrôle qualité : 40 pièces",
+      "sources": [
+        28,
+        29,
+        30
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Un opérateur s'en charge. Le cycle est de 30 secondes par pièce. Avant l'emballage, le stock est de 20 pièces et l'attente moyenne est de 10 minutes.",
+      "phrase": "Emballage : cycle 30 secondes par pièce, Attente avant emballage : 10 minutes, Stock avant emballage : 20 pièces",
+      "sources": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "50 pièces attendent leur livraison pendant 120 minutes.",
+      "phrase": "Attente avant livraison : 120 minutes, Stock avant livraison : 50 pièces",
+      "sources": [
+        38,
+        40
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Atlas Equipement envoie une commande quotidienne au service ordonnancement. L'ordonnancement transmet chaque matin un programme de production à l'atelier. Les pièces avancent en flux poussés entre les opérations.",
+      "phrase": "Flux : client -> pilotage : Commande hebdomadaire",
+      "sources": [
+        41
+      ],
+      "statut": "actuel"
+    },
+    {
+      "evidence": "Pour le mois prochain, nous visons un cycle d'assemblage de 50 secondes et un stock de 60 pièces avant l'assemblage. Ce sont des objectifs. Ils ne sont pas encore atteints.",
+      "phrase": "Objectif : cycle d'assemblage 50 secondes, stock avant assemblage 60 pièces",
+      "sources": [
+        42,
+        43,
+        44
+      ],
+      "statut": "cible"
+    },
+    {
+      "evidence": "Nous n'avons pas encore mesuré séparément les temps de valeur ajoutée. Il faut donc les laisser non renseignés.",
+      "phrase": "Valeur ajoutée : non renseignée",
+      "sources": [
+        45
+      ],
+      "statut": "incertain"
+    }
+  ]
+}

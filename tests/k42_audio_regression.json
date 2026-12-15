@@ -1,0 +1,6906 @@
+{
+  "case": {
+    "name": "k42_audio_inedit",
+    "expected": {
+      "Préparation": {
+        "cycle_s": 120,
+        "va_s": 80,
+        "stock_avant": 48,
+        "attente_avant_min": 35
+      },
+      "Vérification": {
+        "cycle_s": 70,
+        "va_s": null,
+        "stock_avant": 16,
+        "attente_avant_min": 12
+      },
+      "Fermeture": {
+        "cycle_s": 45,
+        "va_s": 30,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {},
+    "project": {
+      "fournisseur": "composant Atlas",
+      "client": "Maintenance Sud",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 120,
+      "minutes_disponibles_par_jour": 410
+    },
+    "output": {
+      "stock": 24,
+      "attente_min": 75
+    },
+    "transfers": {
+      "Vérification": "Poussé",
+      "Fermeture": "FIFO"
+    },
+    "strict": true,
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "préparation",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      },
+      {
+        "de": "vérification",
+        "vers": "préparation",
+        "keywords": [
+          "alerte"
+        ]
+      }
+    ],
+    "review_expected": [
+      "retouche"
+    ],
+    "transfer_convention": "incoming"
+  },
+  "transcript": {
+    "speaker_segments": [
+      {
+        "start": 0.20069686411149826,
+        "end": 0.6622996515679442,
+        "speaker": "SPEAKER_00",
+        "text": "On commence.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          1
+        ]
+      },
+      {
+        "start": 1.605574912891986,
+        "end": 5.398745644599303,
+        "speaker": "SPEAKER_00",
+        "text": "Aujourd'hui, nous cartographions la préparation des kits de maintenance K42.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          2
+        ]
+      },
+      {
+        "start": 6.603515151515151,
+        "end": 9.158909090909091,
+        "speaker": "SPEAKER_00",
+        "text": "Les kits K43 sont exclus de cette étude.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          3,
+          4
+        ]
+      },
+      {
+        "start": 9.961943573667712,
+        "end": 15.619623824451411,
+        "speaker": "SPEAKER_00",
+        "text": "Le parcours normal comprend trois étapes. Préparation, vérification, puis fermeture.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          5
+        ]
+      },
+      {
+        "start": 16.623076923076923,
+        "end": 23.40881118881119,
+        "speaker": "SPEAKER_00",
+        "text": "Notre fournisseur est composant Atlas. Notre client est Maintenance Sud. Le service ordonnancement pilote le travail.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          6
+        ]
+      },
+      {
+        "start": 24.21160839160839,
+        "end": 38.33988636363636,
+        "speaker": "SPEAKER_00",
+        "text": "La demande actuelle est de 120 kits par jour. Nous sommes présents huit heures par jour, mais avec les pauses et la réunion quotidienne, le temps net disponible est de 410 minutes par jour. Pour les calculs, retenez bien 410 minutes.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "start": 39.20272727272727,
+        "end": 40.788712121212114,
+        "speaker": "SPEAKER_00",
+        "text": "Je suis responsable de la préparation.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          14
+        ]
+      },
+      {
+        "start": 41.61181818181818,
+        "end": 46.57909090909091,
+        "speaker": "SPEAKER_00",
+        "text": "Le cycle actuel est de deux minutes par kit, dont une minute et vingt secondes de valeur ajoutée.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          15
+        ]
+      },
+      {
+        "start": 47.48235294117647,
+        "end": 65.44,
+        "speaker": "SPEAKER_00",
+        "text": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente. Pour la vérification, j'avais annoncé 80 secondes par kit. C'était l'ancienne mesure. Je corrige. Le cycle actuel de la vérification est de 70 secondes par kit. Oui, je confirme les 70 secondes.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25
+        ]
+      },
+      {
+        "start": 66.0739393939394,
+        "end": 67.48,
+        "speaker": "SPEAKER_00",
+        "text": "Je suis responsable de la vérification.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          26
+        ]
+      },
+      {
+        "start": 68.44356020942409,
+        "end": 124.89934426229507,
+        "speaker": "SPEAKER_00",
+        "text": "Avant cette étape, 16 kits attendent pendant 12 minutes. Nous n'avons pas mesuré le temps à valeur ajoutée de la vérification. Je suis responsable de la fermeture. Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée. Avant la fermeture, le stock est nul et l'attente est de zéro minute. Ces deux zéros ont été observés. Et le changement de série de la fermeture ? Il prend neuf minutes. C'est un réglage entre deux séries, pas le temps de cycle d'un kit. Entre préparation et vérification, les kits avancent en flux poussé. Entre vérification et fermeture, nous utilisons une file FIFO. Après la fermeture, 24 kits terminés attendent l'expédition pendant une heure et quinze minutes. Maintenance Sud transmet une commande chaque matin à l'ordonnancement. L'ordonnancement envoie ensuite un programme quotidien à Yasmine, au poste de préparation. Lorsqu'un kit est incomplet, la vérification envoie une alerte au poste de préparation.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      {
+        "start": 125.70401869158879,
+        "end": 129.14000000000001,
+        "speaker": "SPEAKER_00",
+        "text": "Le kit retourne alors en préparation avant de repasser en vérification.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          38
+        ]
+      },
+      {
+        "start": 130.043738317757,
+        "end": 152.33838862559242,
+        "speaker": "SPEAKER_00",
+        "text": "Nous n'avons mesuré ni le stock ni l'attente de cette boucle de retouche. Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes. C'est un objectif futur. Aujourd'hui, il reste à deux minutes. Pour les K43, la fermeture prend 60 secondes, et le stock avant fermeture est de 10 kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      },
+      {
+        "start": 153.22245353159852,
+        "end": 159.95879310344827,
+        "speaker": "SPEAKER_00",
+        "text": "Très bien. Et les six personnes qui vont déjeuner à 13 heures, on confirme après la réunion. Ça ne concerne pas la cartographie.",
+        "overlap": false,
+        "uncertain": false,
+        "original_source_ids": [
+          47,
+          48,
+          49
+        ]
+      }
+    ]
+  },
+  "facts": [
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Le cycle actuel est de 2 minutes par kit",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 2
+    },
+    {
+      "champ": "va_s",
+      "etape": "préparation",
+      "preuve": "dont 1 minute et 20 secondes de valeur ajoutée",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 1.33
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "avant la préparation, nous avons 35 minutes d'attente",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 35
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "préparation",
+      "preuve": "avant la préparation, nous avons 48 kits en stock",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 48
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "La demande actuelle est de 120 kits par jour",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "le temps net disponible est de 410 minutes par jour",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 410
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "Je suis responsable de la préparation",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "Le cycle actuel de la vérification est de 70 secondes par kit",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "va_s",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige. Le cycle actuel de la vérification est de 70 secondes par kit",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 0
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Pour la vérification, j'avais annoncé 80 secondes par kit. C'était l'ancienne mesure. Je corrige.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 0
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le parcours normal comprend 3 étapes. Préparation, vérification, puis fermeture.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "préparation",
+      "preuve": "Notre fournisseur est composant Atlas",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "composant Atlas"
+    },
+    {
+      "champ": "client",
+      "etape": "préparation",
+      "preuve": "Notre client est Maintenance Sud",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "préparation",
+      "preuve": "Le service ordonnancement pilote le travail",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service ordonnancement"
+    },
+    {
+      "champ": "retouche",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige. Le cycle actuel de la vérification est de 70 secondes par kit",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "correction de la mesure de cycle de la vérification de 80 à 70 secondes"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "Je suis responsable de la préparation",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable de la préparation"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable de la vérification"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "Je corrige. Le cycle actuel de la vérification est de 70 secondes par kit. Oui, je confirme les 70 second",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "va_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul et l'attente est de 0 minute. Ces 2 zéros ont été observés.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": 1
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 1
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "je"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fermeture",
+      "preuve": "Je suis responsable de la fermeture.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "je"
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "Entre préparation et vérification, les kits avancent en flux poussé.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "flux",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "fermeture",
+      "preuve": "Entre vérification et fermeture, nous utilisons 1 file FIFO.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "file",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "alerte",
+      "valeur": "1 alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "cycle",
+      "valeur": "retour en préparation puis vérification"
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "vérification",
+      "preuve": "Avant la vérification, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 48
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 35
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "séquence",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul et l'attente est de 0 minute.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "transfert",
+      "etape": "fermeture",
+      "preuve": "Entre vérification et fermeture, nous utilisons 1 file FIFO.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "file",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "commande",
+      "valeur": "1 commande"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "fermeture",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": 1
+    },
+    {
+      "champ": "ordre",
+      "etape": "fermeture",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "cycle",
+      "valeur": "retour en préparation puis vérification"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "va_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 3",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul et l'attente est de 0 minute. Ces 2 zéros ont été observés.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "preparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": 1
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "preparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 1
+    },
+    {
+      "champ": "acteur",
+      "etape": "fermeture",
+      "preuve": "Je suis responsable de la fermeture.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable"
+    },
+    {
+      "champ": "transfert",
+      "etape": "preparation",
+      "preuve": "Entre préparation et vérification, les kits avancent en flux poussé.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "verif",
+      "preuve": "Entre vérification et fermeture, nous utilisons 1 file FIFO.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "information",
+      "etape": "verif",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "1 alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "preparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "retour en préparation"
+    },
+    {
+      "champ": "ordre",
+      "etape": "preparation",
+      "preuve": "Entre préparation et vérification, les kits avancent en flux poussé.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "preparation",
+      "preuve": "Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes. C'est 1 objectif futur. Aujourd'hui, il reste à 2 minutes.",
+      "sources": [
+        13
+      ],
+      "statut": "historique",
+      "unite": "secondes",
+      "valeur": 120
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Pour les K43, la fermeture prend 60 secondes, et le stock avant fermeture est de 10 kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        13
+      ],
+      "statut": "hors_perimetre",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Pour les K43, la fermeture prend 60 secondes, et le stock avant fermeture est de 10 kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        13
+      ],
+      "statut": "hors_perimetre",
+      "unite": "kits",
+      "valeur": 10
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Aujourd'hui, il reste à 2 minutes.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 2
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes.",
+      "sources": [
+        13
+      ],
+      "statut": "cible",
+      "unite": "secondes",
+      "valeur": 90
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "le stock avant fermeture est de 10 kits.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 10
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "fermeture",
+      "preuve": "Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        13
+      ],
+      "statut": "hors_perimetre",
+      "unite": "kits",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Nous n'avons mesuré ni le stock ni l'attente de cette boucle de retouche.",
+      "sources": [
+        13
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "poste",
+      "valeur": "préparation → vérification"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "boucle",
+      "valeur": "préparation → vérification"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "Nous n'avons mesuré ni le stock ni l'attente de cette boucle de retouche.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "message",
+      "valeur": "aucune mesure"
+    }
+  ],
+  "fp32_transcript": {
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.56,
+        "text": "On commence. Aujourd'hui, nous cartographions la préparation des kits de maintenance K42.",
+        "words": [
+          {
+            "start": 0.20069686411149826,
+            "end": 0.2408362369337979,
+            "text": " On",
+            "asr_start": 0.0,
+            "asr_end": 0.1,
+            "alignment_score": -0.4386606216430664,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 0.3211149825783972,
+            "end": 0.6622996515679442,
+            "text": " commence.",
+            "asr_start": 0.1,
+            "asr_end": 0.44,
+            "alignment_score": -0.01587711731554009,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.605574912891986,
+            "end": 1.946759581881533,
+            "text": " Aujourd'hui,",
+            "asr_start": 0.9,
+            "asr_end": 1.98,
+            "alignment_score": -0.039397422963520515,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 2.32808362369338,
+            "end": 2.448501742160279,
+            "text": " nous",
+            "asr_start": 1.98,
+            "asr_end": 2.3,
+            "alignment_score": -0.004211462248349562,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 2.528780487804878,
+            "end": 3.191080139372822,
+            "text": " cartographions",
+            "asr_start": 2.3,
+            "asr_end": 3.12,
+            "alignment_score": -0.013852933362483912,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 3.331567944250871,
+            "end": 3.3717073170731706,
+            "text": " la",
+            "asr_start": 3.12,
+            "asr_end": 3.26,
+            "alignment_score": -0.0010149595327675343,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 3.4319163763066203,
+            "end": 3.913588850174216,
+            "text": " préparation",
+            "asr_start": 3.26,
+            "asr_end": 3.9,
+            "alignment_score": -0.030711602416638263,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.034006968641115,
+            "end": 4.134355400696864,
+            "text": " des",
+            "asr_start": 3.9,
+            "asr_end": 4.04,
+            "alignment_score": -0.04672972683329135,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.194564459930314,
+            "end": 4.415331010452961,
+            "text": " kits",
+            "asr_start": 4.04,
+            "asr_end": 4.24,
+            "alignment_score": -0.6262979940511286,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.475540069686411,
+            "end": 4.535749128919861,
+            "text": " de",
+            "asr_start": 4.24,
+            "asr_end": 4.4,
+            "alignment_score": -0.16987181641161442,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.59595818815331,
+            "end": 5.037491289198607,
+            "text": " maintenance",
+            "asr_start": 4.4,
+            "asr_end": 4.76,
+            "alignment_score": -0.1500908262625506,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 5.378675958188153,
+            "end": 5.398745644599303,
+            "text": " K42.",
+            "asr_start": 4.76,
+            "asr_end": 5.56,
+            "alignment_score": -1.8926825523376465,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 0.0,
+            "end": 0.1,
+            "text": " On"
+          },
+          {
+            "start": 0.1,
+            "end": 0.44,
+            "text": " commence."
+          },
+          {
+            "start": 0.9,
+            "end": 1.62,
+            "text": " Aujourd"
+          },
+          {
+            "start": 1.62,
+            "end": 1.98,
+            "text": "'hui,"
+          },
+          {
+            "start": 1.98,
+            "end": 2.3,
+            "text": " nous"
+          },
+          {
+            "start": 2.3,
+            "end": 3.12,
+            "text": " cartographions"
+          },
+          {
+            "start": 3.12,
+            "end": 3.26,
+            "text": " la"
+          },
+          {
+            "start": 3.26,
+            "end": 3.9,
+            "text": " préparation"
+          },
+          {
+            "start": 3.9,
+            "end": 4.04,
+            "text": " des"
+          },
+          {
+            "start": 4.04,
+            "end": 4.24,
+            "text": " kits"
+          },
+          {
+            "start": 4.24,
+            "end": 4.4,
+            "text": " de"
+          },
+          {
+            "start": 4.4,
+            "end": 4.76,
+            "text": " maintenance"
+          },
+          {
+            "start": 4.76,
+            "end": 5.56,
+            "text": " K42."
+          }
+        ],
+        "original_source_ids": [
+          1
+        ]
+      },
+      {
+        "start": 6.22,
+        "end": 9.14,
+        "text": "Les kits K43 sont exclus de cette étude.",
+        "words": [
+          {
+            "start": 6.603515151515151,
+            "end": 6.683999999999999,
+            "text": " Les",
+            "asr_start": 6.22,
+            "asr_end": 6.58,
+            "alignment_score": -0.32055407389998436,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 6.724242424242424,
+            "end": 6.965696969696969,
+            "text": " kits",
+            "asr_start": 6.58,
+            "asr_end": 6.78,
+            "alignment_score": -0.9840955603867769,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 7.0260606060606055,
+            "end": 7.046181818181818,
+            "text": " K43",
+            "asr_start": 6.78,
+            "asr_end": 7.36,
+            "alignment_score": -5.323351860046387,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 7.911393939393939,
+            "end": 8.032121212121211,
+            "text": " sont",
+            "asr_start": 7.36,
+            "asr_end": 7.88,
+            "alignment_score": -0.02066833822755143,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.172969696969696,
+            "end": 8.555272727272726,
+            "text": " exclus",
+            "asr_start": 7.88,
+            "asr_end": 8.36,
+            "alignment_score": -0.009122619905004589,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.595515151515151,
+            "end": 8.655878787878788,
+            "text": " de",
+            "asr_start": 8.36,
+            "asr_end": 8.58,
+            "alignment_score": -0.11534073203802109,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.696121212121211,
+            "end": 8.857090909090909,
+            "text": " cette",
+            "asr_start": 8.58,
+            "asr_end": 8.72,
+            "alignment_score": -0.1069074239116162,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.897333333333332,
+            "end": 9.158909090909091,
+            "text": " étude.",
+            "asr_start": 8.72,
+            "asr_end": 9.14,
+            "alignment_score": -0.0393263204023242,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 6.22,
+            "end": 6.58,
+            "text": " Les"
+          },
+          {
+            "start": 6.58,
+            "end": 6.78,
+            "text": " kits"
+          },
+          {
+            "start": 6.78,
+            "end": 7.36,
+            "text": " K43"
+          },
+          {
+            "start": 7.36,
+            "end": 7.88,
+            "text": " sont"
+          },
+          {
+            "start": 7.88,
+            "end": 8.36,
+            "text": " exclus"
+          },
+          {
+            "start": 8.36,
+            "end": 8.58,
+            "text": " de"
+          },
+          {
+            "start": 8.58,
+            "end": 8.72,
+            "text": " cette"
+          },
+          {
+            "start": 8.72,
+            "end": 9.14,
+            "text": " étude."
+          }
+        ],
+        "original_source_ids": [
+          2
+        ]
+      },
+      {
+        "start": 9.54,
+        "end": 15.54,
+        "text": "Le parcours normal comprend trois étapes. Préparation, vérification, puis fermeture.",
+        "words": [
+          {
+            "start": 9.961943573667712,
+            "end": 10.00206896551724,
+            "text": " Le",
+            "asr_start": 9.54,
+            "asr_end": 9.9,
+            "alignment_score": -0.14665529504418373,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 10.062257053291535,
+            "end": 10.32307210031348,
+            "text": " parcours",
+            "asr_start": 9.9,
+            "asr_end": 10.28,
+            "alignment_score": -0.15659272531047463,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 10.44344827586207,
+            "end": 10.724326018808778,
+            "text": " normal",
+            "asr_start": 10.28,
+            "asr_end": 10.58,
+            "alignment_score": -0.024341238817820948,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 10.884827586206896,
+            "end": 11.205830721003135,
+            "text": " comprend",
+            "asr_start": 10.58,
+            "asr_end": 10.94,
+            "alignment_score": -0.17721870471723378,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 11.386394984326019,
+            "end": 11.546896551724139,
+            "text": " trois",
+            "asr_start": 10.94,
+            "asr_end": 11.38,
+            "alignment_score": -0.08842617082409561,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 11.667272727272728,
+            "end": 11.968213166144201,
+            "text": " étapes.",
+            "asr_start": 11.38,
+            "asr_end": 12.0,
+            "alignment_score": -0.005426319898106158,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 12.570094043887147,
+            "end": 13.051598746081504,
+            "text": " Préparation,",
+            "asr_start": 12.42,
+            "asr_end": 13.14,
+            "alignment_score": -0.002074282817457887,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 13.693605015673981,
+            "end": 14.275423197492163,
+            "text": " vérification,",
+            "asr_start": 13.16,
+            "asr_end": 13.98,
+            "alignment_score": -0.0014145727473078296,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 14.736865203761756,
+            "end": 14.897366771159874,
+            "text": " puis",
+            "asr_start": 14.36,
+            "asr_end": 14.8,
+            "alignment_score": -0.08283148996997625,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 15.158181818181818,
+            "end": 15.619623824451411,
+            "text": " fermeture.",
+            "asr_start": 14.8,
+            "asr_end": 15.54,
+            "alignment_score": -0.029259104359274108,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 9.54,
+            "end": 9.9,
+            "text": " Le"
+          },
+          {
+            "start": 9.9,
+            "end": 10.28,
+            "text": " parcours"
+          },
+          {
+            "start": 10.28,
+            "end": 10.58,
+            "text": " normal"
+          },
+          {
+            "start": 10.58,
+            "end": 10.94,
+            "text": " comprend"
+          },
+          {
+            "start": 10.94,
+            "end": 11.38,
+            "text": " trois"
+          },
+          {
+            "start": 11.38,
+            "end": 12.0,
+            "text": " étapes."
+          },
+          {
+            "start": 12.42,
+            "end": 13.14,
+            "text": " Préparation,"
+          },
+          {
+            "start": 13.16,
+            "end": 13.98,
+            "text": " vérification,"
+          },
+          {
+            "start": 14.36,
+            "end": 14.8,
+            "text": " puis"
+          },
+          {
+            "start": 14.8,
+            "end": 15.54,
+            "text": " fermeture."
+          }
+        ],
+        "original_source_ids": [
+          3
+        ]
+      },
+      {
+        "start": 16.06,
+        "end": 20.62,
+        "text": "Notre fournisseur est composant Atlas. Notre client est Maintenance Sud.",
+        "words": [
+          {
+            "start": 16.623076923076923,
+            "end": 16.783724696356273,
+            "text": " Notre",
+            "asr_start": 16.06,
+            "asr_end": 16.64,
+            "alignment_score": -0.12729126662015916,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 16.864048582995952,
+            "end": 17.345991902834008,
+            "text": " fournisseur",
+            "asr_start": 16.64,
+            "asr_end": 17.42,
+            "alignment_score": -0.7574584379538216,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.50663967611336,
+            "end": 17.607044534412957,
+            "text": " est",
+            "asr_start": 17.42,
+            "asr_end": 17.52,
+            "alignment_score": -0.023729210253804922,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.667287449392713,
+            "end": 18.068906882591094,
+            "text": " composant",
+            "asr_start": 17.52,
+            "asr_end": 17.98,
+            "alignment_score": -0.010306810413668346,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 18.169311740890688,
+            "end": 18.510688259109312,
+            "text": " Atlas.",
+            "asr_start": 17.98,
+            "asr_end": 18.2,
+            "alignment_score": -1.308084326516837,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.19344129554656,
+            "end": 19.35408906882591,
+            "text": " Notre",
+            "asr_start": 18.62,
+            "asr_end": 19.2,
+            "alignment_score": -0.04388602543622255,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.414331983805667,
+            "end": 19.735627530364372,
+            "text": " client",
+            "asr_start": 19.2,
+            "asr_end": 19.56,
+            "alignment_score": -0.8612932312147071,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.91635627530364,
+            "end": 19.99668016194332,
+            "text": " est",
+            "asr_start": 19.56,
+            "asr_end": 19.92,
+            "alignment_score": -0.24090372771024704,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 20.097085020242915,
+            "end": 20.538866396761133,
+            "text": " Maintenance",
+            "asr_start": 19.92,
+            "asr_end": 20.38,
+            "alignment_score": -1.4548005545723506,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 20.57902834008097,
+            "end": 20.759757085020244,
+            "text": " Sud.",
+            "asr_start": 20.38,
+            "asr_end": 20.62,
+            "alignment_score": -0.01016049413010478,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 16.06,
+            "end": 16.64,
+            "text": " Notre"
+          },
+          {
+            "start": 16.64,
+            "end": 17.42,
+            "text": " fournisseur"
+          },
+          {
+            "start": 17.42,
+            "end": 17.52,
+            "text": " est"
+          },
+          {
+            "start": 17.52,
+            "end": 17.98,
+            "text": " composant"
+          },
+          {
+            "start": 17.98,
+            "end": 18.2,
+            "text": " Atlas."
+          },
+          {
+            "start": 18.62,
+            "end": 19.2,
+            "text": " Notre"
+          },
+          {
+            "start": 19.2,
+            "end": 19.56,
+            "text": " client"
+          },
+          {
+            "start": 19.56,
+            "end": 19.92,
+            "text": " est"
+          },
+          {
+            "start": 19.92,
+            "end": 20.38,
+            "text": " Maintenance"
+          },
+          {
+            "start": 20.38,
+            "end": 20.62,
+            "text": " Sud."
+          }
+        ],
+        "original_source_ids": [
+          4
+        ]
+      },
+      {
+        "start": 21.08,
+        "end": 26.42,
+        "text": "Le service ordonnancement pilote le travail. La demande actuelle est de 120 kits par jour.",
+        "words": [
+          {
+            "start": 21.50216783216783,
+            "end": 21.54230769230769,
+            "text": " Le",
+            "asr_start": 21.08,
+            "asr_end": 21.44,
+            "alignment_score": -0.013906112872064114,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.62258741258741,
+            "end": 21.843356643356643,
+            "text": " service",
+            "asr_start": 21.44,
+            "asr_end": 21.76,
+            "alignment_score": -0.05085902787478907,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.98384615384615,
+            "end": 22.545804195804195,
+            "text": " ordonnancement",
+            "asr_start": 21.76,
+            "asr_end": 22.52,
+            "alignment_score": -0.17160828949584225,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.706363636363637,
+            "end": 22.98734265734266,
+            "text": " pilote",
+            "asr_start": 22.52,
+            "asr_end": 22.94,
+            "alignment_score": -0.005220693021935101,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 23.047552447552448,
+            "end": 23.087692307692308,
+            "text": " le",
+            "asr_start": 22.94,
+            "asr_end": 23.02,
+            "alignment_score": -0.0215671060141176,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 23.167972027972027,
+            "end": 23.40881118881119,
+            "text": " travail.",
+            "asr_start": 23.02,
+            "asr_end": 23.28,
+            "alignment_score": -0.086374391335994,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.21160839160839,
+            "end": 24.27181818181818,
+            "text": " La",
+            "asr_start": 23.62,
+            "asr_end": 24.16,
+            "alignment_score": -0.0009457161359023303,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.332027972027973,
+            "end": 24.5527972027972,
+            "text": " demande",
+            "asr_start": 24.16,
+            "asr_end": 24.4,
+            "alignment_score": -0.0011081286146301344,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.61300699300699,
+            "end": 25.014405594405595,
+            "text": " actuelle",
+            "asr_start": 24.4,
+            "asr_end": 24.94,
+            "alignment_score": -0.07760212838911684,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.174965034965034,
+            "end": 25.255244755244753,
+            "text": " est",
+            "asr_start": 24.94,
+            "asr_end": 25.14,
+            "alignment_score": -0.024613432004116476,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.315454545454543,
+            "end": 25.596433566433568,
+            "text": " de",
+            "asr_start": 25.14,
+            "asr_end": 25.28,
+            "alignment_score": -0.004959767480613664,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.596433566433568,
+            "end": 25.64,
+            "text": " 120",
+            "asr_start": 25.28,
+            "asr_end": 25.64,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 25.917552447552445,
+            "end": 26.118251748251748,
+            "text": " kits",
+            "asr_start": 25.64,
+            "asr_end": 25.98,
+            "alignment_score": -2.1399754569865763,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.218601398601397,
+            "end": 26.29888111888112,
+            "text": " par",
+            "asr_start": 25.98,
+            "asr_end": 26.2,
+            "alignment_score": -0.06127274533112844,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.37916083916084,
+            "end": 26.519650349650348,
+            "text": " jour.",
+            "asr_start": 26.2,
+            "asr_end": 26.42,
+            "alignment_score": -1.5161170065402985,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 21.08,
+            "end": 21.44,
+            "text": " Le"
+          },
+          {
+            "start": 21.44,
+            "end": 21.76,
+            "text": " service"
+          },
+          {
+            "start": 21.76,
+            "end": 22.52,
+            "text": " ordonnancement"
+          },
+          {
+            "start": 22.52,
+            "end": 22.94,
+            "text": " pilote"
+          },
+          {
+            "start": 22.94,
+            "end": 23.02,
+            "text": " le"
+          },
+          {
+            "start": 23.02,
+            "end": 23.28,
+            "text": " travail."
+          },
+          {
+            "start": 23.62,
+            "end": 24.16,
+            "text": " La"
+          },
+          {
+            "start": 24.16,
+            "end": 24.4,
+            "text": " demande"
+          },
+          {
+            "start": 24.4,
+            "end": 24.94,
+            "text": " actuelle"
+          },
+          {
+            "start": 24.94,
+            "end": 25.14,
+            "text": " est"
+          },
+          {
+            "start": 25.14,
+            "end": 25.28,
+            "text": " de"
+          },
+          {
+            "start": 25.28,
+            "end": 25.64,
+            "text": " 120"
+          },
+          {
+            "start": 25.64,
+            "end": 25.98,
+            "text": " kits"
+          },
+          {
+            "start": 25.98,
+            "end": 26.2,
+            "text": " par"
+          },
+          {
+            "start": 26.2,
+            "end": 26.42,
+            "text": " jour."
+          }
+        ],
+        "original_source_ids": [
+          5
+        ]
+      },
+      {
+        "start": 26.42,
+        "end": 38.18,
+        "text": "Nous sommes présents huit heures par jour, mais avec les pauses et la réunion quotidienne, le temps net disponible est de 410 minutes par jour. Pour les calculs, retenez bien 410 minutes.",
+        "words": [
+          {
+            "start": 27.283984962406013,
+            "end": 27.384360902255636,
+            "text": " Nous",
+            "asr_start": 26.42,
+            "asr_end": 27.28,
+            "alignment_score": -0.021417877811472863,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 27.44458646616541,
+            "end": 27.625263157894736,
+            "text": " sommes",
+            "asr_start": 27.28,
+            "asr_end": 27.48,
+            "alignment_score": -0.010522420537502816,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 27.68548872180451,
+            "end": 27.96654135338346,
+            "text": " présents",
+            "asr_start": 27.48,
+            "asr_end": 27.9,
+            "alignment_score": -0.013863220519851893,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.10706766917293,
+            "end": 28.247593984962403,
+            "text": " huit",
+            "asr_start": 27.9,
+            "asr_end": 28.2,
+            "alignment_score": -0.004962319973856211,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.327894736842104,
+            "end": 28.468421052631577,
+            "text": " heures",
+            "asr_start": 28.2,
+            "asr_end": 28.34,
+            "alignment_score": -0.5410244998056442,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.52864661654135,
+            "end": 28.629022556390975,
+            "text": " par",
+            "asr_start": 28.34,
+            "asr_end": 28.52,
+            "alignment_score": -0.05244919417115549,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.7293984962406,
+            "end": 28.869924812030074,
+            "text": " jour,",
+            "asr_start": 28.52,
+            "asr_end": 28.76,
+            "alignment_score": -0.006179748219437897,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.371804511278196,
+            "end": 29.492255639097742,
+            "text": " mais",
+            "asr_start": 28.98,
+            "asr_end": 29.44,
+            "alignment_score": -0.014938676031306386,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.65285714285714,
+            "end": 29.77330827067669,
+            "text": " avec",
+            "asr_start": 29.44,
+            "asr_end": 29.66,
+            "alignment_score": -0.03766992688179016,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.89375939849624,
+            "end": 29.974060150375937,
+            "text": " les",
+            "asr_start": 29.66,
+            "asr_end": 29.88,
+            "alignment_score": -0.028579230420291424,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.034285714285712,
+            "end": 30.31533834586466,
+            "text": " pauses",
+            "asr_start": 29.88,
+            "asr_end": 30.22,
+            "alignment_score": -0.22684161714278162,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.375563909774435,
+            "end": 30.43578947368421,
+            "text": " et",
+            "asr_start": 30.22,
+            "asr_end": 30.4,
+            "alignment_score": -0.05329589080065489,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.536165413533833,
+            "end": 30.576315789473682,
+            "text": " la",
+            "asr_start": 30.4,
+            "asr_end": 30.44,
+            "alignment_score": -0.004717245697975159,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.636541353383457,
+            "end": 30.89751879699248,
+            "text": " réunion",
+            "asr_start": 30.44,
+            "asr_end": 30.82,
+            "alignment_score": -0.005076664179796353,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 31.01796992481203,
+            "end": 31.43954887218045,
+            "text": " quotidienne,",
+            "asr_start": 30.82,
+            "asr_end": 31.36,
+            "alignment_score": -0.00830994581205728,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 26.42,
+            "end": 27.28,
+            "text": " Nous"
+          },
+          {
+            "start": 27.28,
+            "end": 27.48,
+            "text": " sommes"
+          },
+          {
+            "start": 27.48,
+            "end": 27.9,
+            "text": " présents"
+          },
+          {
+            "start": 27.9,
+            "end": 28.2,
+            "text": " huit"
+          },
+          {
+            "start": 28.2,
+            "end": 28.34,
+            "text": " heures"
+          },
+          {
+            "start": 28.34,
+            "end": 28.52,
+            "text": " par"
+          },
+          {
+            "start": 28.52,
+            "end": 28.76,
+            "text": " jour,"
+          },
+          {
+            "start": 28.98,
+            "end": 29.44,
+            "text": " mais"
+          },
+          {
+            "start": 29.44,
+            "end": 29.66,
+            "text": " avec"
+          },
+          {
+            "start": 29.66,
+            "end": 29.88,
+            "text": " les"
+          },
+          {
+            "start": 29.88,
+            "end": 30.22,
+            "text": " pauses"
+          },
+          {
+            "start": 30.22,
+            "end": 30.4,
+            "text": " et"
+          },
+          {
+            "start": 30.4,
+            "end": 30.44,
+            "text": " la"
+          },
+          {
+            "start": 30.44,
+            "end": 30.82,
+            "text": " réunion"
+          },
+          {
+            "start": 30.82,
+            "end": 31.36,
+            "text": " quotidienne,"
+          }
+        ],
+        "original_source_ids": [
+          6,
+          7
+        ]
+      },
+      {
+        "start": 38.68,
+        "end": 46.52,
+        "text": "Je suis responsable de la préparation. Le cycle actuel est de deux minutes par kit, dont une minute et vingt secondes de valeur ajoutée.",
+        "words": [
+          {
+            "start": 39.20272727272727,
+            "end": 39.24287878787879,
+            "text": " Je",
+            "asr_start": 38.68,
+            "asr_end": 39.16,
+            "alignment_score": -0.012910089455544949,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 39.303106060606055,
+            "end": 39.423560606060605,
+            "text": " suis",
+            "asr_start": 39.16,
+            "asr_end": 39.32,
+            "alignment_score": -0.08711748857604107,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 39.48378787878788,
+            "end": 39.965606060606056,
+            "text": " responsable",
+            "asr_start": 39.32,
+            "asr_end": 39.94,
+            "alignment_score": -0.04595384000938132,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 40.086060606060606,
+            "end": 40.12621212121212,
+            "text": " de",
+            "asr_start": 39.94,
+            "asr_end": 40.04,
+            "alignment_score": -0.0019123005331493914,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 40.20651515151515,
+            "end": 40.24666666666666,
+            "text": " la",
+            "asr_start": 40.04,
+            "asr_end": 40.12,
+            "alignment_score": -0.0011925527942366898,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 40.32696969696969,
+            "end": 40.788712121212114,
+            "text": " préparation.",
+            "asr_start": 40.12,
+            "asr_end": 40.78,
+            "alignment_score": -0.0002608188793105497,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.61181818181818,
+            "end": 41.651969696969694,
+            "text": " Le",
+            "asr_start": 41.08,
+            "asr_end": 41.56,
+            "alignment_score": -0.00840265885926783,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.73227272727272,
+            "end": 41.95310606060606,
+            "text": " cycle",
+            "asr_start": 41.56,
+            "asr_end": 41.8,
+            "alignment_score": -0.9809792583808303,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.993257575757575,
+            "end": 42.35462121212121,
+            "text": " actuel",
+            "asr_start": 41.8,
+            "asr_end": 42.32,
+            "alignment_score": -0.07497407300009702,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.55537878787879,
+            "end": 42.635681818181816,
+            "text": " est",
+            "asr_start": 42.32,
+            "asr_end": 42.52,
+            "alignment_score": -0.2057116259044657,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.69590909090909,
+            "end": 42.736060606060605,
+            "text": " de",
+            "asr_start": 42.52,
+            "asr_end": 42.68,
+            "alignment_score": -0.01282182615250349,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.87659090909091,
+            "end": 42.99704545454545,
+            "text": " deux",
+            "asr_start": 42.68,
+            "asr_end": 42.9,
+            "alignment_score": -0.050434468139428645,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.057272727272725,
+            "end": 43.278106060606056,
+            "text": " minutes",
+            "asr_start": 42.9,
+            "asr_end": 43.12,
+            "alignment_score": -0.015103643577146744,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.378484848484845,
+            "end": 43.458787878787874,
+            "text": " par",
+            "asr_start": 43.12,
+            "asr_end": 43.36,
+            "alignment_score": -0.15698176374038061,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.51901515151515,
+            "end": 43.67962121212121,
+            "text": " kit,",
+            "asr_start": 43.36,
+            "asr_end": 43.58,
+            "alignment_score": -1.7712265650431316,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 38.68,
+            "end": 39.16,
+            "text": " Je"
+          },
+          {
+            "start": 39.16,
+            "end": 39.32,
+            "text": " suis"
+          },
+          {
+            "start": 39.32,
+            "end": 39.94,
+            "text": " responsable"
+          },
+          {
+            "start": 39.94,
+            "end": 40.04,
+            "text": " de"
+          },
+          {
+            "start": 40.04,
+            "end": 40.12,
+            "text": " la"
+          },
+          {
+            "start": 40.12,
+            "end": 40.78,
+            "text": " préparation."
+          },
+          {
+            "start": 41.08,
+            "end": 41.56,
+            "text": " Le"
+          },
+          {
+            "start": 41.56,
+            "end": 41.8,
+            "text": " cycle"
+          },
+          {
+            "start": 41.8,
+            "end": 42.32,
+            "text": " actuel"
+          },
+          {
+            "start": 42.32,
+            "end": 42.52,
+            "text": " est"
+          },
+          {
+            "start": 42.52,
+            "end": 42.68,
+            "text": " de"
+          },
+          {
+            "start": 42.68,
+            "end": 42.9,
+            "text": " deux"
+          },
+          {
+            "start": 42.9,
+            "end": 43.12,
+            "text": " minutes"
+          },
+          {
+            "start": 43.12,
+            "end": 43.36,
+            "text": " par"
+          },
+          {
+            "start": 43.36,
+            "end": 43.58,
+            "text": " kit,"
+          }
+        ],
+        "original_source_ids": [
+          8,
+          9
+        ]
+      },
+      {
+        "start": 47.04,
+        "end": 52.1,
+        "text": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+        "words": [
+          {
+            "start": 47.48235294117647,
+            "end": 47.622867647058825,
+            "text": " Avant",
+            "asr_start": 47.04,
+            "asr_end": 47.52,
+            "alignment_score": -0.1420404002070427,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 47.70316176470588,
+            "end": 47.74330882352942,
+            "text": " la",
+            "asr_start": 47.52,
+            "asr_end": 47.66,
+            "alignment_score": -0.007908505853265524,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 47.80352941176471,
+            "end": 48.28529411764706,
+            "text": " préparation,",
+            "asr_start": 47.66,
+            "asr_end": 48.28,
+            "alignment_score": -0.02901655772108246,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.82727941176471,
+            "end": 48.92764705882353,
+            "text": " nous",
+            "asr_start": 48.38,
+            "asr_end": 48.82,
+            "alignment_score": -0.0032014046155381948,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.98786764705883,
+            "end": 49.14845588235295,
+            "text": " avons",
+            "asr_start": 48.82,
+            "asr_end": 49.02,
+            "alignment_score": -0.03520878264680505,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.14845588235295,
+            "end": 49.5,
+            "text": " 48",
+            "asr_start": 49.02,
+            "asr_end": 49.5,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 49.5,
+            "end": 49.78,
+            "text": " kits",
+            "asr_start": 49.5,
+            "asr_end": 49.78,
+            "alignment_score": -3.7176046677632257,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 50.07183823529412,
+            "end": 50.13205882352941,
+            "text": " en",
+            "asr_start": 49.78,
+            "asr_end": 50.02,
+            "alignment_score": -0.04556953441351652,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 50.19227941176471,
+            "end": 50.433161764705886,
+            "text": " stock,",
+            "asr_start": 50.02,
+            "asr_end": 50.28,
+            "alignment_score": -0.17607538048177956,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 50.81455882352942,
+            "end": 51.39669117647059,
+            "text": " avec",
+            "asr_start": 50.46,
+            "asr_end": 50.86,
+            "alignment_score": -0.009482475285039982,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.39669117647059,
+            "end": 51.39669117647059,
+            "text": " 35",
+            "asr_start": 50.86,
+            "asr_end": 51.28,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 51.57735294117647,
+            "end": 51.79816176470589,
+            "text": " minutes",
+            "asr_start": 51.28,
+            "asr_end": 51.62,
+            "alignment_score": -0.006996511822632913,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.878455882352945,
+            "end": 52.19963235294118,
+            "text": " d'attente.",
+            "asr_start": 51.62,
+            "asr_end": 52.1,
+            "alignment_score": -0.09438133105868474,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 47.04,
+            "end": 47.52,
+            "text": " Avant"
+          },
+          {
+            "start": 47.52,
+            "end": 47.66,
+            "text": " la"
+          },
+          {
+            "start": 47.66,
+            "end": 48.28,
+            "text": " préparation,"
+          },
+          {
+            "start": 48.38,
+            "end": 48.82,
+            "text": " nous"
+          },
+          {
+            "start": 48.82,
+            "end": 49.02,
+            "text": " avons"
+          },
+          {
+            "start": 49.02,
+            "end": 49.5,
+            "text": " 48"
+          },
+          {
+            "start": 49.5,
+            "end": 49.78,
+            "text": " kits"
+          },
+          {
+            "start": 49.78,
+            "end": 50.02,
+            "text": " en"
+          },
+          {
+            "start": 50.02,
+            "end": 50.28,
+            "text": " stock,"
+          },
+          {
+            "start": 50.46,
+            "end": 50.86,
+            "text": " avec"
+          },
+          {
+            "start": 50.86,
+            "end": 51.28,
+            "text": " 35"
+          },
+          {
+            "start": 51.28,
+            "end": 51.62,
+            "text": " minutes"
+          },
+          {
+            "start": 51.62,
+            "end": 51.8,
+            "text": " d"
+          },
+          {
+            "start": 51.8,
+            "end": 52.1,
+            "text": "'attente."
+          }
+        ],
+        "original_source_ids": [
+          10
+        ]
+      },
+      {
+        "start": 52.38,
+        "end": 55.88,
+        "text": "Pour la vérification, j'avais annoncé 80 secondes par kit.",
+        "words": [
+          {
+            "start": 52.903711340206186,
+            "end": 52.9841237113402,
+            "text": " Pour",
+            "asr_start": 52.38,
+            "asr_end": 52.86,
+            "alignment_score": -0.034363791812211275,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 53.04443298969072,
+            "end": 53.084639175257735,
+            "text": " la",
+            "asr_start": 52.86,
+            "asr_end": 53.0,
+            "alignment_score": -0.04817110486328602,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 53.144948453608244,
+            "end": 53.70783505154639,
+            "text": " vérification,",
+            "asr_start": 53.0,
+            "asr_end": 53.36,
+            "alignment_score": -0.04416209663031623,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 54.1501030927835,
+            "end": 54.37123711340206,
+            "text": " j'avais",
+            "asr_start": 53.8,
+            "asr_end": 54.22,
+            "alignment_score": -0.017547882797468144,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 54.41144329896907,
+            "end": 54.65268041237113,
+            "text": " annoncé",
+            "asr_start": 54.22,
+            "asr_end": 54.64,
+            "alignment_score": -0.0019366404885658994,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 54.64,
+            "end": 54.94,
+            "text": " 80",
+            "asr_start": 54.64,
+            "asr_end": 54.94,
+            "alignment_status": "unsupported"
+          },
+          {
+            "start": 55.33618556701031,
+            "end": 55.617628865979384,
+            "text": " secondes",
+            "asr_start": 54.94,
+            "asr_end": 55.52,
+            "alignment_score": -0.483361731399782,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.67793814432989,
+            "end": 55.75835051546392,
+            "text": " par",
+            "asr_start": 55.52,
+            "asr_end": 55.64,
+            "alignment_score": -0.8749399979909261,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.81865979381443,
+            "end": 55.99958762886598,
+            "text": " kit.",
+            "asr_start": 55.64,
+            "asr_end": 55.88,
+            "alignment_score": -2.1935760577519736,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 52.38,
+            "end": 52.86,
+            "text": " Pour"
+          },
+          {
+            "start": 52.86,
+            "end": 53.0,
+            "text": " la"
+          },
+          {
+            "start": 53.0,
+            "end": 53.36,
+            "text": " vérification,"
+          },
+          {
+            "start": 53.8,
+            "end": 54.12,
+            "text": " j"
+          },
+          {
+            "start": 54.12,
+            "end": 54.22,
+            "text": "'avais"
+          },
+          {
+            "start": 54.22,
+            "end": 54.64,
+            "text": " annoncé"
+          },
+          {
+            "start": 54.64,
+            "end": 54.94,
+            "text": " 80"
+          },
+          {
+            "start": 54.94,
+            "end": 55.52,
+            "text": " secondes"
+          },
+          {
+            "start": 55.52,
+            "end": 55.64,
+            "text": " par"
+          },
+          {
+            "start": 55.64,
+            "end": 55.88,
+            "text": " kit."
+          }
+        ],
+        "original_source_ids": [
+          11
+        ]
+      },
+      {
+        "start": 56.42,
+        "end": 62.72,
+        "text": "C'était l'ancienne mesure. Je corrige. Le cycle actuel de la vérification est de 70 secondes par kit.",
+        "words": [
+          {
+            "start": 56.74155688622754,
+            "end": 56.98227544910179,
+            "text": " C'était",
+            "asr_start": 56.42,
+            "asr_end": 56.84,
+            "alignment_score": -0.18974125819901624,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 57.022395209580836,
+            "end": 57.34335329341317,
+            "text": " l'ancienne",
+            "asr_start": 56.84,
+            "asr_end": 57.24,
+            "alignment_score": -0.016752256378014054,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 57.40353293413173,
+            "end": 57.66431137724551,
+            "text": " mesure.",
+            "asr_start": 57.24,
+            "asr_end": 57.5,
+            "alignment_score": -0.026729202033796657,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 58.24604790419161,
+            "end": 58.30622754491018,
+            "text": " Je",
+            "asr_start": 57.78,
+            "asr_end": 58.24,
+            "alignment_score": -0.014449159149080515,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 58.366407185628745,
+            "end": 58.72748502994012,
+            "text": " corrige.",
+            "asr_start": 58.24,
+            "asr_end": 58.68,
+            "alignment_score": -0.050466546788811684,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.349341317365266,
+            "end": 59.38946107784431,
+            "text": " Le",
+            "asr_start": 58.8,
+            "asr_end": 59.32,
+            "alignment_score": -0.003751946031115949,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.46970059880239,
+            "end": 59.690359281437125,
+            "text": " cycle",
+            "asr_start": 59.32,
+            "asr_end": 59.56,
+            "alignment_score": -0.06903947883838554,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.750538922155684,
+            "end": 60.0514371257485,
+            "text": " actuel",
+            "asr_start": 59.56,
+            "asr_end": 60.02,
+            "alignment_score": -0.08758539273064041,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 60.171796407185624,
+            "end": 60.23197604790419,
+            "text": " de",
+            "asr_start": 60.02,
+            "asr_end": 60.16,
+            "alignment_score": -0.001185460714623332,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 60.292155688622756,
+            "end": 60.33227544910179,
+            "text": " la",
+            "asr_start": 60.16,
+            "asr_end": 60.24,
+            "alignment_score": -0.000540859968168661,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 60.39245508982036,
+            "end": 60.97419161676647,
+            "text": " vérification",
+            "asr_start": 60.24,
+            "asr_end": 60.76,
+            "alignment_score": -0.007109599793693633,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.25502994011976,
+            "end": 61.33526946107784,
+            "text": " est",
+            "asr_start": 60.76,
+            "asr_end": 61.22,
+            "alignment_score": -0.07157860723479341,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.39544910179641,
+            "end": 61.45562874251497,
+            "text": " de",
+            "asr_start": 61.22,
+            "asr_end": 61.36,
+            "alignment_score": -0.002214540261775255,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.45562874251497,
+            "end": 61.74,
+            "text": " 70",
+            "asr_start": 61.36,
+            "asr_end": 61.74,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 61.74,
+            "end": 62.4,
+            "text": " secondes",
+            "asr_start": 61.74,
+            "asr_end": 62.4,
+            "alignment_score": -0.05850942843244411,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 62.518802395209576,
+            "end": 62.619101796407186,
+            "text": " par",
+            "asr_start": 62.4,
+            "asr_end": 62.52,
+            "alignment_score": -0.16018559535344443,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.679281437125745,
+            "end": 62.81970059880239,
+            "text": " kit.",
+            "asr_start": 62.52,
+            "asr_end": 62.72,
+            "alignment_score": -1.8739367326100667,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 56.42,
+            "end": 56.68,
+            "text": " C"
+          },
+          {
+            "start": 56.68,
+            "end": 56.84,
+            "text": "'était"
+          },
+          {
+            "start": 56.84,
+            "end": 56.98,
+            "text": " l"
+          },
+          {
+            "start": 56.98,
+            "end": 57.24,
+            "text": "'ancienne"
+          },
+          {
+            "start": 57.24,
+            "end": 57.5,
+            "text": " mesure."
+          },
+          {
+            "start": 57.78,
+            "end": 58.24,
+            "text": " Je"
+          },
+          {
+            "start": 58.24,
+            "end": 58.68,
+            "text": " corrige."
+          },
+          {
+            "start": 58.8,
+            "end": 59.32,
+            "text": " Le"
+          },
+          {
+            "start": 59.32,
+            "end": 59.56,
+            "text": " cycle"
+          },
+          {
+            "start": 59.56,
+            "end": 60.02,
+            "text": " actuel"
+          },
+          {
+            "start": 60.02,
+            "end": 60.16,
+            "text": " de"
+          },
+          {
+            "start": 60.16,
+            "end": 60.24,
+            "text": " la"
+          },
+          {
+            "start": 60.24,
+            "end": 60.76,
+            "text": " vérification"
+          },
+          {
+            "start": 60.76,
+            "end": 61.22,
+            "text": " est"
+          },
+          {
+            "start": 61.22,
+            "end": 61.36,
+            "text": " de"
+          },
+          {
+            "start": 61.36,
+            "end": 61.74,
+            "text": " 70"
+          },
+          {
+            "start": 61.74,
+            "end": 62.4,
+            "text": " secondes"
+          },
+          {
+            "start": 62.4,
+            "end": 62.52,
+            "text": " par"
+          },
+          {
+            "start": 62.52,
+            "end": 62.72,
+            "text": " kit."
+          }
+        ],
+        "original_source_ids": [
+          12
+        ]
+      },
+      {
+        "start": 63.04,
+        "end": 67.28,
+        "text": "Oui, je confirme les 70 secondes. Je suis responsable de la vérification.",
+        "words": [
+          {
+            "start": 63.52294372294373,
+            "end": 63.603290043290045,
+            "text": " Oui,",
+            "asr_start": 63.04,
+            "asr_end": 63.56,
+            "alignment_score": -0.47722503542900085,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 64.08536796536796,
+            "end": 64.1456277056277,
+            "text": " je",
+            "asr_start": 63.62,
+            "asr_end": 64.02,
+            "alignment_score": -0.005212759715504944,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 64.24606060606061,
+            "end": 64.52727272727273,
+            "text": " confirme",
+            "asr_start": 64.02,
+            "asr_end": 64.48,
+            "alignment_score": -0.011772644080338068,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 64.58753246753247,
+            "end": 64.64779220779221,
+            "text": " les",
+            "asr_start": 64.48,
+            "asr_end": 64.56,
+            "alignment_score": -0.017681598508109648,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 64.64779220779221,
+            "end": 64.82,
+            "text": " 70",
+            "asr_start": 64.56,
+            "asr_end": 64.82,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 64.82,
+            "end": 65.44,
+            "text": " secondes.",
+            "asr_start": 64.82,
+            "asr_end": 65.44,
+            "alignment_score": -0.036869162518996745,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 66.0739393939394,
+            "end": 66.13419913419914,
+            "text": " Je",
+            "asr_start": 65.52,
+            "asr_end": 66.04,
+            "alignment_score": -0.044222128577530384,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 66.19445887445887,
+            "end": 66.29489177489178,
+            "text": " suis",
+            "asr_start": 66.04,
+            "asr_end": 66.14,
+            "alignment_score": -0.007078635069774464,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 66.3752380952381,
+            "end": 66.79705627705629,
+            "text": " responsable",
+            "asr_start": 66.14,
+            "asr_end": 66.76,
+            "alignment_score": -0.019323471319777043,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 66.83722943722944,
+            "end": 66.89748917748918,
+            "text": " de",
+            "asr_start": 66.76,
+            "asr_end": 66.84,
+            "alignment_score": -0.11290891468524933,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 66.95774891774892,
+            "end": 67.01800865800867,
+            "text": " la",
+            "asr_start": 66.84,
+            "asr_end": 66.88,
+            "alignment_score": -0.2564593069255352,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 67.05818181818182,
+            "end": 67.48,
+            "text": " vérification.",
+            "asr_start": 66.88,
+            "asr_end": 67.28,
+            "alignment_score": -1.6975168511271477,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 63.04,
+            "end": 63.56,
+            "text": " Oui,"
+          },
+          {
+            "start": 63.62,
+            "end": 64.02,
+            "text": " je"
+          },
+          {
+            "start": 64.02,
+            "end": 64.48,
+            "text": " confirme"
+          },
+          {
+            "start": 64.48,
+            "end": 64.56,
+            "text": " les"
+          },
+          {
+            "start": 64.56,
+            "end": 64.82,
+            "text": " 70"
+          },
+          {
+            "start": 64.82,
+            "end": 65.44,
+            "text": " secondes."
+          },
+          {
+            "start": 65.52,
+            "end": 66.04,
+            "text": " Je"
+          },
+          {
+            "start": 66.04,
+            "end": 66.14,
+            "text": " suis"
+          },
+          {
+            "start": 66.14,
+            "end": 66.76,
+            "text": " responsable"
+          },
+          {
+            "start": 66.76,
+            "end": 66.84,
+            "text": " de"
+          },
+          {
+            "start": 66.84,
+            "end": 66.88,
+            "text": " la"
+          },
+          {
+            "start": 66.88,
+            "end": 67.28,
+            "text": " vérification."
+          }
+        ],
+        "original_source_ids": [
+          13
+        ]
+      },
+      {
+        "start": 67.96,
+        "end": 71.4,
+        "text": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+        "words": [
+          {
+            "start": 68.44356020942409,
+            "end": 68.58429319371729,
+            "text": " Avant",
+            "asr_start": 67.96,
+            "asr_end": 68.48,
+            "alignment_score": -0.03492996040731668,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.66471204188483,
+            "end": 68.80544502617802,
+            "text": " cette",
+            "asr_start": 68.48,
+            "asr_end": 68.66,
+            "alignment_score": -0.020581942331045867,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.84565445026179,
+            "end": 69.12712041884818,
+            "text": " étape,",
+            "asr_start": 68.66,
+            "asr_end": 69.14,
+            "alignment_score": -0.08042846380267292,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 69.18,
+            "end": 69.7,
+            "text": " 16",
+            "asr_start": 69.18,
+            "asr_end": 69.7,
+            "alignment_status": "unsupported"
+          },
+          {
+            "start": 69.91120418848168,
+            "end": 70.09214659685864,
+            "text": " kits",
+            "asr_start": 69.7,
+            "asr_end": 69.94,
+            "alignment_score": -4.1704232363263145,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.2730890052356,
+            "end": 70.61486910994765,
+            "text": " attendent",
+            "asr_start": 69.94,
+            "asr_end": 70.56,
+            "alignment_score": -0.9924117505433969,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.6751832460733,
+            "end": 70.89633507853404,
+            "text": " pendant",
+            "asr_start": 70.56,
+            "asr_end": 70.72,
+            "alignment_score": -0.005737261503652137,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.89633507853404,
+            "end": 71.06,
+            "text": " 12",
+            "asr_start": 70.72,
+            "asr_end": 71.06,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 71.29842931937173,
+            "end": 71.55979057591624,
+            "text": " minutes.",
+            "asr_start": 71.06,
+            "asr_end": 71.4,
+            "alignment_score": -0.20851732404636486,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 67.96,
+            "end": 68.48,
+            "text": " Avant"
+          },
+          {
+            "start": 68.48,
+            "end": 68.66,
+            "text": " cette"
+          },
+          {
+            "start": 68.66,
+            "end": 69.14,
+            "text": " étape,"
+          },
+          {
+            "start": 69.18,
+            "end": 69.7,
+            "text": " 16"
+          },
+          {
+            "start": 69.7,
+            "end": 69.94,
+            "text": " kits"
+          },
+          {
+            "start": 69.94,
+            "end": 70.56,
+            "text": " attendent"
+          },
+          {
+            "start": 70.56,
+            "end": 70.72,
+            "text": " pendant"
+          },
+          {
+            "start": 70.72,
+            "end": 71.06,
+            "text": " 12"
+          },
+          {
+            "start": 71.06,
+            "end": 71.4,
+            "text": " minutes."
+          }
+        ],
+        "original_source_ids": [
+          14
+        ]
+      },
+      {
+        "start": 71.74,
+        "end": 74.62,
+        "text": "Nous n'avons pas mesuré le temps à valeur ajoutée de la vérification.",
+        "words": [
+          {
+            "start": 72.2442944785276,
+            "end": 72.34490797546013,
+            "text": " Nous",
+            "asr_start": 71.74,
+            "asr_end": 72.26,
+            "alignment_score": -0.0016239484684774652,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.38515337423314,
+            "end": 72.56625766871166,
+            "text": " n'avons",
+            "asr_start": 72.26,
+            "asr_end": 72.44,
+            "alignment_score": -0.007209082822858666,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.62662576687117,
+            "end": 72.70711656441719,
+            "text": " pas",
+            "asr_start": 72.44,
+            "asr_end": 72.62,
+            "alignment_score": -0.0005315149610396475,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.7876073619632,
+            "end": 73.02907975460123,
+            "text": " mesuré",
+            "asr_start": 72.62,
+            "asr_end": 73.0,
+            "alignment_score": -0.02412729021549846,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.14981595092026,
+            "end": 73.19006134969325,
+            "text": " le",
+            "asr_start": 73.0,
+            "asr_end": 73.08,
+            "alignment_score": -0.0016144193359650671,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.25042944785277,
+            "end": 73.39128834355829,
+            "text": " temps",
+            "asr_start": 73.08,
+            "asr_end": 73.3,
+            "alignment_score": -0.03789101894944906,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.4516564417178,
+            "end": 73.4717791411043,
+            "text": " à",
+            "asr_start": 73.3,
+            "asr_end": 73.4,
+            "alignment_score": -0.12687134742736816,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.55226993865031,
+            "end": 73.75349693251535,
+            "text": " valeur",
+            "asr_start": 73.4,
+            "asr_end": 73.6,
+            "alignment_score": -0.10112676350399852,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.81386503067485,
+            "end": 74.0955828220859,
+            "text": " ajoutée",
+            "asr_start": 73.6,
+            "asr_end": 74.06,
+            "alignment_score": -0.03077951810389225,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.17607361963191,
+            "end": 74.23644171779142,
+            "text": " de",
+            "asr_start": 74.06,
+            "asr_end": 74.16,
+            "alignment_score": -0.06117436941713095,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.27668711656442,
+            "end": 74.31693251533743,
+            "text": " la",
+            "asr_start": 74.16,
+            "asr_end": 74.22,
+            "alignment_score": -0.030262080021202564,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.37730061349694,
+            "end": 74.82000000000001,
+            "text": " vérification.",
+            "asr_start": 74.22,
+            "asr_end": 74.62,
+            "alignment_score": -0.6016439193238815,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 71.74,
+            "end": 72.26,
+            "text": " Nous"
+          },
+          {
+            "start": 72.26,
+            "end": 72.32,
+            "text": " n"
+          },
+          {
+            "start": 72.32,
+            "end": 72.44,
+            "text": "'avons"
+          },
+          {
+            "start": 72.44,
+            "end": 72.62,
+            "text": " pas"
+          },
+          {
+            "start": 72.62,
+            "end": 73.0,
+            "text": " mesuré"
+          },
+          {
+            "start": 73.0,
+            "end": 73.08,
+            "text": " le"
+          },
+          {
+            "start": 73.08,
+            "end": 73.3,
+            "text": " temps"
+          },
+          {
+            "start": 73.3,
+            "end": 73.4,
+            "text": " à"
+          },
+          {
+            "start": 73.4,
+            "end": 73.6,
+            "text": " valeur"
+          },
+          {
+            "start": 73.6,
+            "end": 74.06,
+            "text": " ajoutée"
+          },
+          {
+            "start": 74.06,
+            "end": 74.16,
+            "text": " de"
+          },
+          {
+            "start": 74.16,
+            "end": 74.22,
+            "text": " la"
+          },
+          {
+            "start": 74.22,
+            "end": 74.62,
+            "text": " vérification."
+          }
+        ],
+        "original_source_ids": [
+          15
+        ]
+      },
+      {
+        "start": 75.06,
+        "end": 89.3,
+        "text": "Je suis responsable de la fermeture. Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée. Avant la fermeture, le stock est nul et l'attente est de zéro minute. Ces deux zéros ont été observés.",
+        "words": [
+          {
+            "start": 75.6026148409894,
+            "end": 75.64275618374558,
+            "text": " Je",
+            "asr_start": 75.06,
+            "asr_end": 75.54,
+            "alignment_score": -0.0004612310876837,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.70296819787985,
+            "end": 75.82339222614841,
+            "text": " suis",
+            "asr_start": 75.54,
+            "asr_end": 75.72,
+            "alignment_score": -0.009868769458989846,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.90367491166077,
+            "end": 76.36530035335689,
+            "text": " responsable",
+            "asr_start": 75.72,
+            "asr_end": 76.32,
+            "alignment_score": -0.028524608823235296,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.48572438162545,
+            "end": 76.52586572438163,
+            "text": " de",
+            "asr_start": 76.32,
+            "asr_end": 76.44,
+            "alignment_score": -0.0009707165881991386,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.5860777385159,
+            "end": 76.62621908127208,
+            "text": " la",
+            "asr_start": 76.44,
+            "asr_end": 76.54,
+            "alignment_score": -0.0009410915954504162,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.70650176678446,
+            "end": 77.16812720848057,
+            "text": " fermeture.",
+            "asr_start": 76.54,
+            "asr_end": 77.1,
+            "alignment_score": -0.049047553666039474,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 77.89067137809187,
+            "end": 77.93081272084805,
+            "text": " Le",
+            "asr_start": 77.3,
+            "asr_end": 77.82,
+            "alignment_score": -0.0051436880603432655,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 78.01109540636043,
+            "end": 78.21180212014134,
+            "text": " cycle",
+            "asr_start": 77.82,
+            "asr_end": 78.08,
+            "alignment_score": -2.166138703376055,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 78.25194346289753,
+            "end": 78.67342756183746,
+            "text": " unitaire",
+            "asr_start": 78.08,
+            "asr_end": 78.54,
+            "alignment_score": -0.015089260647073388,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 78.83399293286219,
+            "end": 78.91427561837456,
+            "text": " est",
+            "asr_start": 78.54,
+            "asr_end": 78.84,
+            "alignment_score": -0.052001338452100754,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 78.97448763250884,
+            "end": 79.01462897526501,
+            "text": " de",
+            "asr_start": 78.84,
+            "asr_end": 78.94,
+            "alignment_score": -0.00341249187476933,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.01462897526501,
+            "end": 79.4,
+            "text": " 45",
+            "asr_start": 78.94,
+            "asr_end": 79.4,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 79.73717314487632,
+            "end": 80.01816254416961,
+            "text": " secondes",
+            "asr_start": 79.4,
+            "asr_end": 79.94,
+            "alignment_score": -0.15626891102874652,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.09844522968197,
+            "end": 80.17872791519434,
+            "text": " par",
+            "asr_start": 79.94,
+            "asr_end": 80.06,
+            "alignment_score": -0.08442097529768944,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.23893992932862,
+            "end": 80.45971731448763,
+            "text": " kit,",
+            "asr_start": 80.06,
+            "asr_end": 80.34,
+            "alignment_score": -1.064513663450877,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 75.06,
+            "end": 75.54,
+            "text": " Je"
+          },
+          {
+            "start": 75.54,
+            "end": 75.72,
+            "text": " suis"
+          },
+          {
+            "start": 75.72,
+            "end": 76.32,
+            "text": " responsable"
+          },
+          {
+            "start": 76.32,
+            "end": 76.44,
+            "text": " de"
+          },
+          {
+            "start": 76.44,
+            "end": 76.54,
+            "text": " la"
+          },
+          {
+            "start": 76.54,
+            "end": 77.1,
+            "text": " fermeture."
+          },
+          {
+            "start": 77.3,
+            "end": 77.82,
+            "text": " Le"
+          },
+          {
+            "start": 77.82,
+            "end": 78.08,
+            "text": " cycle"
+          },
+          {
+            "start": 78.08,
+            "end": 78.54,
+            "text": " unitaire"
+          },
+          {
+            "start": 78.54,
+            "end": 78.84,
+            "text": " est"
+          },
+          {
+            "start": 78.84,
+            "end": 78.94,
+            "text": " de"
+          },
+          {
+            "start": 78.94,
+            "end": 79.4,
+            "text": " 45"
+          },
+          {
+            "start": 79.4,
+            "end": 79.94,
+            "text": " secondes"
+          },
+          {
+            "start": 79.94,
+            "end": 80.06,
+            "text": " par"
+          },
+          {
+            "start": 80.06,
+            "end": 80.34,
+            "text": " kit,"
+          }
+        ],
+        "original_source_ids": [
+          16,
+          17,
+          18
+        ]
+      },
+      {
+        "start": 89.46,
+        "end": 91.8,
+        "text": "Et le changement de série de la fermeture ?",
+        "words": [
+          {
+            "start": 89.90470588235294,
+            "end": 90.0054411764706,
+            "text": " Et",
+            "asr_start": 89.46,
+            "asr_end": 89.88,
+            "alignment_score": -0.2800906300544739,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.06588235294119,
+            "end": 90.12632352941176,
+            "text": " le",
+            "asr_start": 89.88,
+            "asr_end": 90.0,
+            "alignment_score": -0.015465513803064823,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.2069117647059,
+            "end": 90.50911764705883,
+            "text": " changement",
+            "asr_start": 90.0,
+            "asr_end": 90.48,
+            "alignment_score": -0.007012143370229751,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.58970588235294,
+            "end": 90.63000000000001,
+            "text": " de",
+            "asr_start": 90.48,
+            "asr_end": 90.54,
+            "alignment_score": -0.008260565809905529,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.73073529411765,
+            "end": 90.97250000000001,
+            "text": " série",
+            "asr_start": 90.54,
+            "asr_end": 90.8,
+            "alignment_score": -0.0999595621600747,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 91.03294117647059,
+            "end": 91.07323529411765,
+            "text": " de",
+            "asr_start": 90.8,
+            "asr_end": 90.98,
+            "alignment_score": -0.006998664233833551,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 91.13367647058824,
+            "end": 91.1739705882353,
+            "text": " la",
+            "asr_start": 90.98,
+            "asr_end": 91.08,
+            "alignment_score": -0.003008544212207198,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 91.23441176470588,
+            "end": 91.6575,
+            "text": " fermeture ?",
+            "asr_start": 91.08,
+            "asr_end": 91.8,
+            "alignment_score": -0.03723655970275609,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 89.46,
+            "end": 89.88,
+            "text": " Et"
+          },
+          {
+            "start": 89.88,
+            "end": 90.0,
+            "text": " le"
+          },
+          {
+            "start": 90.0,
+            "end": 90.48,
+            "text": " changement"
+          },
+          {
+            "start": 90.48,
+            "end": 90.54,
+            "text": " de"
+          },
+          {
+            "start": 90.54,
+            "end": 90.8,
+            "text": " série"
+          },
+          {
+            "start": 90.8,
+            "end": 90.98,
+            "text": " de"
+          },
+          {
+            "start": 90.98,
+            "end": 91.08,
+            "text": " la"
+          },
+          {
+            "start": 91.08,
+            "end": 91.58,
+            "text": " fermeture"
+          },
+          {
+            "start": 91.58,
+            "end": 91.8,
+            "text": " ?"
+          }
+        ],
+        "original_source_ids": [
+          19
+        ]
+      },
+      {
+        "start": 91.8,
+        "end": 96.68,
+        "text": "Il prend neuf minutes. C'est un réglage entre deux séries, pas le temps de cycle d'un kit.",
+        "words": [
+          {
+            "start": 92.22235741444867,
+            "end": 92.2825855513308,
+            "text": " Il",
+            "asr_start": 91.8,
+            "asr_end": 92.18,
+            "alignment_score": -0.016573680564761162,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 92.3628897338403,
+            "end": 92.50342205323193,
+            "text": " prend",
+            "asr_start": 92.18,
+            "asr_end": 92.4,
+            "alignment_score": -0.027770727092865856,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 92.66403041825095,
+            "end": 92.76441064638783,
+            "text": " neuf",
+            "asr_start": 92.4,
+            "asr_end": 92.7,
+            "alignment_score": -0.0010444193903822452,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 92.90494296577947,
+            "end": 93.18600760456273,
+            "text": " minutes.",
+            "asr_start": 92.7,
+            "asr_end": 92.98,
+            "alignment_score": -0.24869907025796628,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 93.76821292775665,
+            "end": 93.88866920152091,
+            "text": " C'est",
+            "asr_start": 93.3,
+            "asr_end": 93.84,
+            "alignment_score": -0.004430705681443214,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 93.9689733840304,
+            "end": 94.00912547528516,
+            "text": " un",
+            "asr_start": 93.84,
+            "asr_end": 93.92,
+            "alignment_score": -0.0012920230510644615,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.04927756653991,
+            "end": 94.39057034220532,
+            "text": " réglage",
+            "asr_start": 93.92,
+            "asr_end": 94.34,
+            "alignment_score": -0.18024188867171428,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.47087452471483,
+            "end": 94.61140684410645,
+            "text": " entre",
+            "asr_start": 94.34,
+            "asr_end": 94.48,
+            "alignment_score": -0.05768881758558564,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.77201520912547,
+            "end": 94.87239543726236,
+            "text": " deux",
+            "asr_start": 94.48,
+            "asr_end": 94.76,
+            "alignment_score": -0.008428278857536498,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.95269961977186,
+            "end": 95.27391634980988,
+            "text": " séries,",
+            "asr_start": 94.76,
+            "asr_end": 95.14,
+            "alignment_score": -0.3252461650020753,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.65536121673003,
+            "end": 95.73566539923954,
+            "text": " pas",
+            "asr_start": 95.22,
+            "asr_end": 95.64,
+            "alignment_score": -0.001882351857299606,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.79589353612167,
+            "end": 95.83604562737642,
+            "text": " le",
+            "asr_start": 95.64,
+            "asr_end": 95.74,
+            "alignment_score": -0.0012054512044414878,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.87619771863118,
+            "end": 96.01673003802281,
+            "text": " temps",
+            "asr_start": 95.74,
+            "asr_end": 95.92,
+            "alignment_score": -0.060592042881762606,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.05688212927757,
+            "end": 96.11711026615968,
+            "text": " de",
+            "asr_start": 95.92,
+            "asr_end": 96.0,
+            "alignment_score": -0.0054723144276067615,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.19741444866919,
+            "end": 96.41825095057034,
+            "text": " cycle",
+            "asr_start": 96.0,
+            "asr_end": 96.28,
+            "alignment_score": -0.43001282651675865,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.49855513307985,
+            "end": 96.59893536121672,
+            "text": " d'un",
+            "asr_start": 96.28,
+            "asr_end": 96.5,
+            "alignment_score": -0.593171626329422,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.63908745247147,
+            "end": 96.81977186311786,
+            "text": " kit.",
+            "asr_start": 96.5,
+            "asr_end": 96.68,
+            "alignment_score": -3.9235379695892334,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 91.8,
+            "end": 92.18,
+            "text": " Il"
+          },
+          {
+            "start": 92.18,
+            "end": 92.4,
+            "text": " prend"
+          },
+          {
+            "start": 92.4,
+            "end": 92.7,
+            "text": " neuf"
+          },
+          {
+            "start": 92.7,
+            "end": 92.98,
+            "text": " minutes."
+          },
+          {
+            "start": 93.3,
+            "end": 93.76,
+            "text": " C"
+          },
+          {
+            "start": 93.76,
+            "end": 93.84,
+            "text": "'est"
+          },
+          {
+            "start": 93.84,
+            "end": 93.92,
+            "text": " un"
+          },
+          {
+            "start": 93.92,
+            "end": 94.34,
+            "text": " réglage"
+          },
+          {
+            "start": 94.34,
+            "end": 94.48,
+            "text": " entre"
+          },
+          {
+            "start": 94.48,
+            "end": 94.76,
+            "text": " deux"
+          },
+          {
+            "start": 94.76,
+            "end": 95.14,
+            "text": " séries,"
+          },
+          {
+            "start": 95.22,
+            "end": 95.64,
+            "text": " pas"
+          },
+          {
+            "start": 95.64,
+            "end": 95.74,
+            "text": " le"
+          },
+          {
+            "start": 95.74,
+            "end": 95.92,
+            "text": " temps"
+          },
+          {
+            "start": 95.92,
+            "end": 96.0,
+            "text": " de"
+          },
+          {
+            "start": 96.0,
+            "end": 96.28,
+            "text": " cycle"
+          },
+          {
+            "start": 96.28,
+            "end": 96.46,
+            "text": " d"
+          },
+          {
+            "start": 96.46,
+            "end": 96.5,
+            "text": "'un"
+          },
+          {
+            "start": 96.5,
+            "end": 96.68,
+            "text": " kit."
+          }
+        ],
+        "original_source_ids": [
+          20
+        ]
+      },
+      {
+        "start": 96.98,
+        "end": 101.0,
+        "text": "Entre préparation et vérification, les kits avancent en flux poussé.",
+        "words": [
+          {
+            "start": 97.52336363636364,
+            "end": 97.68409090909091,
+            "text": " Entre",
+            "asr_start": 96.98,
+            "asr_end": 97.54,
+            "alignment_score": -0.043077124311821535,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 97.78454545454545,
+            "end": 98.28681818181818,
+            "text": " préparation",
+            "asr_start": 97.54,
+            "asr_end": 98.3,
+            "alignment_score": -0.0002121448620032011,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 98.44754545454546,
+            "end": 98.50781818181818,
+            "text": " et",
+            "asr_start": 98.3,
+            "asr_end": 98.42,
+            "alignment_score": -0.016338193730916828,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 98.60827272727273,
+            "end": 99.17081818181818,
+            "text": " vérification,",
+            "asr_start": 98.42,
+            "asr_end": 98.9,
+            "alignment_score": -0.0027878107498509053,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 99.75345454545455,
+            "end": 99.83381818181819,
+            "text": " les",
+            "asr_start": 99.26,
+            "asr_end": 99.7,
+            "alignment_score": -3.6897183418429145,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 99.874,
+            "end": 100.07490909090909,
+            "text": " kits",
+            "asr_start": 99.7,
+            "asr_end": 99.9,
+            "alignment_score": -3.00698769337032,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 100.13518181818182,
+            "end": 100.41645454545454,
+            "text": " avancent",
+            "asr_start": 99.9,
+            "asr_end": 100.28,
+            "alignment_score": -0.7194172882554994,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 100.47672727272727,
+            "end": 100.537,
+            "text": " en",
+            "asr_start": 100.28,
+            "asr_end": 100.48,
+            "alignment_score": -0.0740478509105742,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 100.61736363636363,
+            "end": 100.73790909090908,
+            "text": " flux",
+            "asr_start": 100.48,
+            "asr_end": 100.62,
+            "alignment_score": -0.24384967709193006,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 100.81827272727273,
+            "end": 101.05936363636364,
+            "text": " poussé.",
+            "asr_start": 100.62,
+            "asr_end": 101.0,
+            "alignment_score": -0.01332445565397696,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 96.98,
+            "end": 97.54,
+            "text": " Entre"
+          },
+          {
+            "start": 97.54,
+            "end": 98.3,
+            "text": " préparation"
+          },
+          {
+            "start": 98.3,
+            "end": 98.42,
+            "text": " et"
+          },
+          {
+            "start": 98.42,
+            "end": 98.9,
+            "text": " vérification,"
+          },
+          {
+            "start": 99.26,
+            "end": 99.7,
+            "text": " les"
+          },
+          {
+            "start": 99.7,
+            "end": 99.9,
+            "text": " kits"
+          },
+          {
+            "start": 99.9,
+            "end": 100.28,
+            "text": " avancent"
+          },
+          {
+            "start": 100.28,
+            "end": 100.48,
+            "text": " en"
+          },
+          {
+            "start": 100.48,
+            "end": 100.62,
+            "text": " flux"
+          },
+          {
+            "start": 100.62,
+            "end": 101.0,
+            "text": " poussé."
+          }
+        ],
+        "original_source_ids": [
+          21
+        ]
+      },
+      {
+        "start": 101.24,
+        "end": 105.22,
+        "text": "Entre vérification et fermeture, nous utilisons une file FIFO.",
+        "words": [
+          {
+            "start": 101.80348623853212,
+            "end": 101.94412844036698,
+            "text": " Entre",
+            "asr_start": 101.24,
+            "asr_end": 101.82,
+            "alignment_score": -0.008182131336070597,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 102.06467889908258,
+            "end": 102.60715596330276,
+            "text": " vérification",
+            "asr_start": 101.82,
+            "asr_end": 102.38,
+            "alignment_score": -0.004009987511381041,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 102.72770642201836,
+            "end": 102.78798165137616,
+            "text": " et",
+            "asr_start": 102.38,
+            "asr_end": 102.7,
+            "alignment_score": -0.047721460461616516,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 102.88844036697249,
+            "end": 103.3505504587156,
+            "text": " fermeture,",
+            "asr_start": 102.7,
+            "asr_end": 103.3,
+            "alignment_score": -0.015693350284386218,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 103.81266055045872,
+            "end": 103.91311926605505,
+            "text": " nous",
+            "asr_start": 103.42,
+            "asr_end": 103.8,
+            "alignment_score": -0.005547917018702719,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 103.97339449541285,
+            "end": 104.37522935779818,
+            "text": " utilisons",
+            "asr_start": 103.8,
+            "asr_end": 104.28,
+            "alignment_score": -0.03252990314245431,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 104.49577981651376,
+            "end": 104.59623853211009,
+            "text": " une",
+            "asr_start": 104.28,
+            "asr_end": 104.48,
+            "alignment_score": -0.0614149120519869,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 104.67660550458716,
+            "end": 104.87752293577982,
+            "text": " file",
+            "asr_start": 104.48,
+            "asr_end": 104.7,
+            "alignment_score": -0.08766307434416376,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 104.97798165137615,
+            "end": 105.23917431192662,
+            "text": " FIFO.",
+            "asr_start": 104.7,
+            "asr_end": 105.22,
+            "alignment_score": -0.13864240236580372,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 101.24,
+            "end": 101.82,
+            "text": " Entre"
+          },
+          {
+            "start": 101.82,
+            "end": 102.38,
+            "text": " vérification"
+          },
+          {
+            "start": 102.38,
+            "end": 102.7,
+            "text": " et"
+          },
+          {
+            "start": 102.7,
+            "end": 103.3,
+            "text": " fermeture,"
+          },
+          {
+            "start": 103.42,
+            "end": 103.8,
+            "text": " nous"
+          },
+          {
+            "start": 103.8,
+            "end": 104.28,
+            "text": " utilisons"
+          },
+          {
+            "start": 104.28,
+            "end": 104.48,
+            "text": " une"
+          },
+          {
+            "start": 104.48,
+            "end": 104.7,
+            "text": " file"
+          },
+          {
+            "start": 104.7,
+            "end": 105.22,
+            "text": " FIFO."
+          }
+        ],
+        "original_source_ids": [
+          22
+        ]
+      },
+      {
+        "start": 105.42,
+        "end": 111.3,
+        "text": "Après la fermeture, 24 kits terminés attendent l'expédition pendant une heure et quinze minutes.",
+        "words": [
+          {
+            "start": 105.90217252396167,
+            "end": 106.10281150159744,
+            "text": " Après",
+            "asr_start": 105.42,
+            "asr_end": 105.96,
+            "alignment_score": -0.0023020884487777948,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 106.18306709265175,
+            "end": 106.24325878594249,
+            "text": " la",
+            "asr_start": 105.96,
+            "asr_end": 106.14,
+            "alignment_score": -0.00044043734669685364,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 106.28338658146964,
+            "end": 106.76492012779552,
+            "text": " fermeture,",
+            "asr_start": 106.14,
+            "asr_end": 106.8,
+            "alignment_score": -0.008814387903031375,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 106.9,
+            "end": 107.34,
+            "text": " 24",
+            "asr_start": 106.9,
+            "asr_end": 107.34,
+            "alignment_status": "unsupported"
+          },
+          {
+            "start": 107.34,
+            "end": 107.8,
+            "text": " kits",
+            "asr_start": 107.34,
+            "asr_end": 107.8,
+            "alignment_score": -8.850472956895828,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 107.8,
+            "end": 108.44,
+            "text": " terminés",
+            "asr_start": 107.8,
+            "asr_end": 108.44,
+            "alignment_score": -0.5989331910168403,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 108.69105431309904,
+            "end": 109.01207667731629,
+            "text": " attendent",
+            "asr_start": 108.44,
+            "asr_end": 108.94,
+            "alignment_score": -0.6994521841665523,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 109.07226837060703,
+            "end": 109.59392971246007,
+            "text": " l'expédition",
+            "asr_start": 108.94,
+            "asr_end": 109.44,
+            "alignment_score": -0.0421096264035441,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 109.77450479233227,
+            "end": 110.01527156549521,
+            "text": " pendant",
+            "asr_start": 109.44,
+            "asr_end": 109.84,
+            "alignment_score": -0.002612762456660026,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.21591054313099,
+            "end": 110.33629392971245,
+            "text": " une",
+            "asr_start": 109.84,
+            "asr_end": 110.18,
+            "alignment_score": -0.11052917052681248,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.37642172523961,
+            "end": 110.53693290734824,
+            "text": " heure",
+            "asr_start": 110.18,
+            "asr_end": 110.46,
+            "alignment_score": -0.29120460082776845,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.73757188498402,
+            "end": 110.79776357827475,
+            "text": " et",
+            "asr_start": 110.46,
+            "asr_end": 110.68,
+            "alignment_score": -0.0177949799108319,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.91814696485623,
+            "end": 111.11878594249201,
+            "text": " quinze",
+            "asr_start": 110.68,
+            "asr_end": 111.02,
+            "alignment_score": -0.059135137713080134,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 111.19904153354632,
+            "end": 111.43980830670927,
+            "text": " minutes.",
+            "asr_start": 111.02,
+            "asr_end": 111.3,
+            "alignment_score": -0.07493096669869763,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 105.42,
+            "end": 105.96,
+            "text": " Après"
+          },
+          {
+            "start": 105.96,
+            "end": 106.14,
+            "text": " la"
+          },
+          {
+            "start": 106.14,
+            "end": 106.8,
+            "text": " fermeture,"
+          },
+          {
+            "start": 106.9,
+            "end": 107.34,
+            "text": " 24"
+          },
+          {
+            "start": 107.34,
+            "end": 107.8,
+            "text": " kits"
+          },
+          {
+            "start": 107.8,
+            "end": 108.44,
+            "text": " terminés"
+          },
+          {
+            "start": 108.44,
+            "end": 108.94,
+            "text": " attendent"
+          },
+          {
+            "start": 108.94,
+            "end": 109.0,
+            "text": " l"
+          },
+          {
+            "start": 109.0,
+            "end": 109.44,
+            "text": "'expédition"
+          },
+          {
+            "start": 109.44,
+            "end": 109.84,
+            "text": " pendant"
+          },
+          {
+            "start": 109.84,
+            "end": 110.18,
+            "text": " une"
+          },
+          {
+            "start": 110.18,
+            "end": 110.46,
+            "text": " heure"
+          },
+          {
+            "start": 110.46,
+            "end": 110.68,
+            "text": " et"
+          },
+          {
+            "start": 110.68,
+            "end": 111.02,
+            "text": " quinze"
+          },
+          {
+            "start": 111.02,
+            "end": 111.3,
+            "text": " minutes."
+          }
+        ],
+        "original_source_ids": [
+          23
+        ]
+      },
+      {
+        "start": 111.74,
+        "end": 115.2,
+        "text": "Maintenance Sud transmet une commande chaque matin à l'ordonnancement.",
+        "words": [
+          {
+            "start": 112.0828125,
+            "end": 112.48489583333334,
+            "text": " Maintenance",
+            "asr_start": 111.74,
+            "asr_end": 112.32,
+            "alignment_score": -1.139143872984939,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 112.54520833333333,
+            "end": 112.72614583333333,
+            "text": " Sud",
+            "asr_start": 112.32,
+            "asr_end": 112.58,
+            "alignment_score": -0.015506877874334654,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 112.94729166666667,
+            "end": 113.24885416666667,
+            "text": " transmet",
+            "asr_start": 112.58,
+            "asr_end": 113.18,
+            "alignment_score": -0.05485622654668987,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 113.30916666666667,
+            "end": 113.38958333333333,
+            "text": " une",
+            "asr_start": 113.18,
+            "asr_end": 113.28,
+            "alignment_score": -0.04427673504687846,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 113.42979166666667,
+            "end": 113.73135416666668,
+            "text": " commande",
+            "asr_start": 113.28,
+            "asr_end": 113.72,
+            "alignment_score": -0.030238794435717864,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 113.91229166666668,
+            "end": 114.11333333333334,
+            "text": " chaque",
+            "asr_start": 113.72,
+            "asr_end": 113.9,
+            "alignment_score": -0.014954125033303475,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 114.19375000000001,
+            "end": 114.41489583333333,
+            "text": " matin",
+            "asr_start": 113.9,
+            "asr_end": 114.3,
+            "alignment_score": -0.04946647706092335,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 114.57572916666668,
+            "end": 114.59583333333335,
+            "text": " à",
+            "asr_start": 114.3,
+            "asr_end": 114.54,
+            "alignment_score": -0.025803815573453903,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 114.65614583333334,
+            "end": 115.23916666666668,
+            "text": " l'ordonnancement.",
+            "asr_start": 114.54,
+            "asr_end": 115.2,
+            "alignment_score": -0.4473461960345351,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 111.74,
+            "end": 112.32,
+            "text": " Maintenance"
+          },
+          {
+            "start": 112.32,
+            "end": 112.58,
+            "text": " Sud"
+          },
+          {
+            "start": 112.58,
+            "end": 113.18,
+            "text": " transmet"
+          },
+          {
+            "start": 113.18,
+            "end": 113.28,
+            "text": " une"
+          },
+          {
+            "start": 113.28,
+            "end": 113.72,
+            "text": " commande"
+          },
+          {
+            "start": 113.72,
+            "end": 113.9,
+            "text": " chaque"
+          },
+          {
+            "start": 113.9,
+            "end": 114.3,
+            "text": " matin"
+          },
+          {
+            "start": 114.3,
+            "end": 114.54,
+            "text": " à"
+          },
+          {
+            "start": 114.54,
+            "end": 114.58,
+            "text": " l"
+          },
+          {
+            "start": 114.58,
+            "end": 115.2,
+            "text": "'ordonnancement."
+          }
+        ],
+        "original_source_ids": [
+          24
+        ]
+      },
+      {
+        "start": 115.2,
+        "end": 120.22,
+        "text": "L'ordonnancement envoie ensuite un programme quotidien à Yasmine, au poste de préparation.",
+        "words": [
+          {
+            "start": 115.90333333333334,
+            "end": 116.48548148148149,
+            "text": " L'ordonnancement",
+            "asr_start": 115.2,
+            "asr_end": 116.46,
+            "alignment_score": -0.33013945368584247,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 116.68622222222223,
+            "end": 116.88696296296297,
+            "text": " envoie",
+            "asr_start": 116.46,
+            "asr_end": 116.82,
+            "alignment_score": -0.12351045218141128,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 116.98733333333334,
+            "end": 117.2482962962963,
+            "text": " ensuite",
+            "asr_start": 116.82,
+            "asr_end": 117.06,
+            "alignment_score": -0.012365665103841041,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 117.34866666666667,
+            "end": 117.38881481481482,
+            "text": " un",
+            "asr_start": 117.06,
+            "asr_end": 117.32,
+            "alignment_score": -0.0014102232526056468,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 117.44903703703704,
+            "end": 117.73007407407407,
+            "text": " programme",
+            "asr_start": 117.32,
+            "asr_end": 117.54,
+            "alignment_score": -0.024249031527789257,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 117.83044444444444,
+            "end": 118.21185185185185,
+            "text": " quotidien",
+            "asr_start": 117.54,
+            "asr_end": 118.22,
+            "alignment_score": -0.0016211996019895498,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 118.33229629629629,
+            "end": 118.35237037037037,
+            "text": " à",
+            "asr_start": 118.22,
+            "asr_end": 118.3,
+            "alignment_score": -0.79280024766922,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 118.45274074074074,
+            "end": 118.83414814814815,
+            "text": " Yasmine,",
+            "asr_start": 118.3,
+            "asr_end": 118.68,
+            "alignment_score": -0.6549070295212525,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 119.2557037037037,
+            "end": 119.29585185185185,
+            "text": " au",
+            "asr_start": 118.88,
+            "asr_end": 119.18,
+            "alignment_score": -0.002768755774013698,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 119.35607407407407,
+            "end": 119.55681481481481,
+            "text": " poste",
+            "asr_start": 119.18,
+            "asr_end": 119.54,
+            "alignment_score": -0.002942915941821411,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 119.67725925925926,
+            "end": 119.7174074074074,
+            "text": " de",
+            "asr_start": 119.54,
+            "asr_end": 119.6,
+            "alignment_score": -0.00028433316037990153,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 119.7977037037037,
+            "end": 120.23933333333333,
+            "text": " préparation.",
+            "asr_start": 119.6,
+            "asr_end": 120.22,
+            "alignment_score": -0.04176539968301023,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 115.2,
+            "end": 115.82,
+            "text": " L"
+          },
+          {
+            "start": 115.82,
+            "end": 116.46,
+            "text": "'ordonnancement"
+          },
+          {
+            "start": 116.46,
+            "end": 116.82,
+            "text": " envoie"
+          },
+          {
+            "start": 116.82,
+            "end": 117.06,
+            "text": " ensuite"
+          },
+          {
+            "start": 117.06,
+            "end": 117.32,
+            "text": " un"
+          },
+          {
+            "start": 117.32,
+            "end": 117.54,
+            "text": " programme"
+          },
+          {
+            "start": 117.54,
+            "end": 118.22,
+            "text": " quotidien"
+          },
+          {
+            "start": 118.22,
+            "end": 118.3,
+            "text": " à"
+          },
+          {
+            "start": 118.3,
+            "end": 118.68,
+            "text": " Yasmine,"
+          },
+          {
+            "start": 118.88,
+            "end": 119.18,
+            "text": " au"
+          },
+          {
+            "start": 119.18,
+            "end": 119.54,
+            "text": " poste"
+          },
+          {
+            "start": 119.54,
+            "end": 119.6,
+            "text": " de"
+          },
+          {
+            "start": 119.6,
+            "end": 120.22,
+            "text": " préparation."
+          }
+        ],
+        "original_source_ids": [
+          25
+        ]
+      },
+      {
+        "start": 120.36,
+        "end": 124.86,
+        "text": "Lorsqu'un kit est incomplet, la vérification envoie une alerte au poste de préparation.",
+        "words": [
+          {
+            "start": 120.8427868852459,
+            "end": 121.16409836065573,
+            "text": " Lorsqu'un",
+            "asr_start": 120.36,
+            "asr_end": 121.06,
+            "alignment_score": -0.13692172535229474,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 121.18418032786884,
+            "end": 121.34483606557377,
+            "text": " kit",
+            "asr_start": 121.06,
+            "asr_end": 121.22,
+            "alignment_score": -2.2426782436668873,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 121.38499999999999,
+            "end": 121.48540983606557,
+            "text": " est",
+            "asr_start": 121.22,
+            "asr_end": 121.38,
+            "alignment_score": -2.833421586702267,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 121.54565573770492,
+            "end": 121.94729508196721,
+            "text": " incomplet,",
+            "asr_start": 121.38,
+            "asr_end": 121.86,
+            "alignment_score": -0.03411988732922408,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 122.40918032786885,
+            "end": 122.46942622950819,
+            "text": " la",
+            "asr_start": 122.02,
+            "asr_end": 122.34,
+            "alignment_score": -0.1336912107653916,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 122.50959016393442,
+            "end": 123.01163934426229,
+            "text": " vérification",
+            "asr_start": 122.34,
+            "asr_end": 122.78,
+            "alignment_score": -0.00734394167981615,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 123.1722950819672,
+            "end": 123.37311475409835,
+            "text": " envoie",
+            "asr_start": 122.78,
+            "asr_end": 123.3,
+            "alignment_score": -0.026279421251577634,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 123.45344262295082,
+            "end": 123.53377049180328,
+            "text": " une",
+            "asr_start": 123.3,
+            "asr_end": 123.42,
+            "alignment_score": -0.0010149335333456595,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 123.5739344262295,
+            "end": 123.85508196721311,
+            "text": " alerte",
+            "asr_start": 123.42,
+            "asr_end": 123.82,
+            "alignment_score": -0.050751238562952494,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 123.91532786885246,
+            "end": 123.9755737704918,
+            "text": " au",
+            "asr_start": 123.82,
+            "asr_end": 123.86,
+            "alignment_score": -0.06267258478328586,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 124.05590163934426,
+            "end": 124.23663934426229,
+            "text": " poste",
+            "asr_start": 123.86,
+            "asr_end": 124.2,
+            "alignment_score": -0.02882419508532621,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 124.33704918032787,
+            "end": 124.3772131147541,
+            "text": " de",
+            "asr_start": 124.2,
+            "asr_end": 124.26,
+            "alignment_score": -0.0022807264467701316,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 124.43745901639343,
+            "end": 124.89934426229507,
+            "text": " préparation.",
+            "asr_start": 124.26,
+            "asr_end": 124.86,
+            "alignment_score": -0.03067172210880513,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 120.36,
+            "end": 120.96,
+            "text": " Lorsqu"
+          },
+          {
+            "start": 120.96,
+            "end": 121.06,
+            "text": "'un"
+          },
+          {
+            "start": 121.06,
+            "end": 121.22,
+            "text": " kit"
+          },
+          {
+            "start": 121.22,
+            "end": 121.38,
+            "text": " est"
+          },
+          {
+            "start": 121.38,
+            "end": 121.86,
+            "text": " incomplet,"
+          },
+          {
+            "start": 122.02,
+            "end": 122.34,
+            "text": " la"
+          },
+          {
+            "start": 122.34,
+            "end": 122.78,
+            "text": " vérification"
+          },
+          {
+            "start": 122.78,
+            "end": 123.3,
+            "text": " envoie"
+          },
+          {
+            "start": 123.3,
+            "end": 123.42,
+            "text": " une"
+          },
+          {
+            "start": 123.42,
+            "end": 123.82,
+            "text": " alerte"
+          },
+          {
+            "start": 123.82,
+            "end": 123.86,
+            "text": " au"
+          },
+          {
+            "start": 123.86,
+            "end": 124.2,
+            "text": " poste"
+          },
+          {
+            "start": 124.2,
+            "end": 124.26,
+            "text": " de"
+          },
+          {
+            "start": 124.26,
+            "end": 124.86,
+            "text": " préparation."
+          }
+        ],
+        "original_source_ids": [
+          26
+        ]
+      },
+      {
+        "start": 125.04,
+        "end": 128.94,
+        "text": "Le kit retourne alors en préparation avant de repasser en vérification.",
+        "words": [
+          {
+            "start": 125.70401869158879,
+            "end": 125.74420560747664,
+            "text": " Le",
+            "asr_start": 125.04,
+            "asr_end": 125.64,
+            "alignment_score": -0.08612979203462601,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 125.80448598130842,
+            "end": 125.98532710280374,
+            "text": " kit",
+            "asr_start": 125.64,
+            "asr_end": 125.86,
+            "alignment_score": -0.5472345327337583,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 126.14607476635514,
+            "end": 126.42738317757009,
+            "text": " retourne",
+            "asr_start": 125.86,
+            "asr_end": 126.36,
+            "alignment_score": -0.06313044996932149,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 126.46757009345795,
+            "end": 126.6685046728972,
+            "text": " alors",
+            "asr_start": 126.36,
+            "asr_end": 126.54,
+            "alignment_score": -0.5805443793535232,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 126.72878504672897,
+            "end": 126.76897196261683,
+            "text": " en",
+            "asr_start": 126.54,
+            "asr_end": 126.7,
+            "alignment_score": -0.025833641178905964,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 126.84934579439252,
+            "end": 127.3114953271028,
+            "text": " préparation",
+            "asr_start": 126.7,
+            "asr_end": 127.26,
+            "alignment_score": -0.013504064715975388,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 127.67317757009346,
+            "end": 127.83392523364486,
+            "text": " avant",
+            "asr_start": 127.26,
+            "asr_end": 127.68,
+            "alignment_score": -0.057894179597496986,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 127.89420560747664,
+            "end": 127.95448598130841,
+            "text": " de",
+            "asr_start": 127.68,
+            "asr_end": 127.86,
+            "alignment_score": -0.011420582886785269,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 128.1152336448598,
+            "end": 128.4970093457944,
+            "text": " repasser",
+            "asr_start": 127.86,
+            "asr_end": 128.42,
+            "alignment_score": -0.03718349646078423,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 128.59747663551403,
+            "end": 128.6376635514019,
+            "text": " en",
+            "asr_start": 128.42,
+            "asr_end": 128.56,
+            "alignment_score": -0.08974406495690346,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 128.71803738317757,
+            "end": 129.14000000000001,
+            "text": " vérification.",
+            "asr_start": 128.56,
+            "asr_end": 128.94,
+            "alignment_score": -2.053182234366735,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 125.04,
+            "end": 125.64,
+            "text": " Le"
+          },
+          {
+            "start": 125.64,
+            "end": 125.86,
+            "text": " kit"
+          },
+          {
+            "start": 125.86,
+            "end": 126.36,
+            "text": " retourne"
+          },
+          {
+            "start": 126.36,
+            "end": 126.54,
+            "text": " alors"
+          },
+          {
+            "start": 126.54,
+            "end": 126.7,
+            "text": " en"
+          },
+          {
+            "start": 126.7,
+            "end": 127.26,
+            "text": " préparation"
+          },
+          {
+            "start": 127.26,
+            "end": 127.68,
+            "text": " avant"
+          },
+          {
+            "start": 127.68,
+            "end": 127.86,
+            "text": " de"
+          },
+          {
+            "start": 127.86,
+            "end": 128.42,
+            "text": " repasser"
+          },
+          {
+            "start": 128.42,
+            "end": 128.56,
+            "text": " en"
+          },
+          {
+            "start": 128.56,
+            "end": 128.94,
+            "text": " vérification."
+          }
+        ],
+        "original_source_ids": [
+          27
+        ]
+      },
+      {
+        "start": 129.44,
+        "end": 133.34,
+        "text": "Nous n'avons mesuré ni le stock ni l'attente de cette boucle de retouche.",
+        "words": [
+          {
+            "start": 130.043738317757,
+            "end": 130.14420560747664,
+            "text": " Nous",
+            "asr_start": 129.44,
+            "asr_end": 130.04,
+            "alignment_score": -0.024667941965162754,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 130.16429906542058,
+            "end": 130.3451401869159,
+            "text": " n'avons",
+            "asr_start": 130.04,
+            "asr_end": 130.26,
+            "alignment_score": -0.041035173873145446,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 130.4255140186916,
+            "end": 130.68672897196262,
+            "text": " mesuré",
+            "asr_start": 130.26,
+            "asr_end": 130.66,
+            "alignment_score": -0.019408449617912993,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 130.94794392523366,
+            "end": 131.00822429906543,
+            "text": " ni",
+            "asr_start": 130.66,
+            "asr_end": 130.92,
+            "alignment_score": -0.01343826949596405,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 131.12878504672898,
+            "end": 131.18906542056075,
+            "text": " le",
+            "asr_start": 130.92,
+            "asr_end": 131.1,
+            "alignment_score": -0.0027520832954905927,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 131.26943925233647,
+            "end": 131.53065420560748,
+            "text": " stock",
+            "asr_start": 131.1,
+            "asr_end": 131.36,
+            "alignment_score": -0.055829493881901726,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 131.83205607476637,
+            "end": 131.89233644859814,
+            "text": " ni",
+            "asr_start": 131.36,
+            "asr_end": 131.78,
+            "alignment_score": -0.006003094924381003,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 132.0128971962617,
+            "end": 132.3343925233645,
+            "text": " l'attente",
+            "asr_start": 131.78,
+            "asr_end": 132.3,
+            "alignment_score": -0.02660618795925984,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 132.45495327102805,
+            "end": 132.4951401869159,
+            "text": " de",
+            "asr_start": 132.3,
+            "asr_end": 132.42,
+            "alignment_score": -0.001707216608338058,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 132.55542056074768,
+            "end": 132.71616822429908,
+            "text": " cette",
+            "asr_start": 132.42,
+            "asr_end": 132.58,
+            "alignment_score": -0.032110880222171546,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 132.7563551401869,
+            "end": 132.9773831775701,
+            "text": " boucle",
+            "asr_start": 132.58,
+            "asr_end": 132.86,
+            "alignment_score": -0.13284105132333934,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 133.0376635514019,
+            "end": 133.07785046728972,
+            "text": " de",
+            "asr_start": 132.86,
+            "asr_end": 132.96,
+            "alignment_score": -0.020729253068566322,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 133.15822429906544,
+            "end": 133.4395327102804,
+            "text": " retouche.",
+            "asr_start": 132.96,
+            "asr_end": 133.34,
+            "alignment_score": -0.5034785493044183,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 129.44,
+            "end": 130.04,
+            "text": " Nous"
+          },
+          {
+            "start": 130.04,
+            "end": 130.12,
+            "text": " n"
+          },
+          {
+            "start": 130.12,
+            "end": 130.26,
+            "text": "'avons"
+          },
+          {
+            "start": 130.26,
+            "end": 130.66,
+            "text": " mesuré"
+          },
+          {
+            "start": 130.66,
+            "end": 130.92,
+            "text": " ni"
+          },
+          {
+            "start": 130.92,
+            "end": 131.1,
+            "text": " le"
+          },
+          {
+            "start": 131.1,
+            "end": 131.36,
+            "text": " stock"
+          },
+          {
+            "start": 131.36,
+            "end": 131.78,
+            "text": " ni"
+          },
+          {
+            "start": 131.78,
+            "end": 131.92,
+            "text": " l"
+          },
+          {
+            "start": 131.92,
+            "end": 132.3,
+            "text": "'attente"
+          },
+          {
+            "start": 132.3,
+            "end": 132.42,
+            "text": " de"
+          },
+          {
+            "start": 132.42,
+            "end": 132.58,
+            "text": " cette"
+          },
+          {
+            "start": 132.58,
+            "end": 132.86,
+            "text": " boucle"
+          },
+          {
+            "start": 132.86,
+            "end": 132.96,
+            "text": " de"
+          },
+          {
+            "start": 132.96,
+            "end": 133.34,
+            "text": " retouche."
+          }
+        ],
+        "original_source_ids": [
+          28
+        ]
+      },
+      {
+        "start": 133.64,
+        "end": 138.44,
+        "text": "Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes.",
+        "words": [
+          {
+            "start": 134.06239382239383,
+            "end": 134.10254826254825,
+            "text": " Le",
+            "asr_start": 133.64,
+            "asr_end": 134.02,
+            "alignment_score": -0.026833701878786087,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 134.16277992277992,
+            "end": 134.28324324324325,
+            "text": " mois",
+            "asr_start": 134.02,
+            "asr_end": 134.16,
+            "alignment_score": -0.03615035052644089,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 134.36355212355213,
+            "end": 134.66471042471042,
+            "text": " prochain,",
+            "asr_start": 134.16,
+            "asr_end": 134.54,
+            "alignment_score": -0.02693134125729557,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 134.98594594594596,
+            "end": 135.08633204633205,
+            "text": " nous",
+            "asr_start": 134.72,
+            "asr_end": 134.98,
+            "alignment_score": -0.011497590065118857,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 135.12648648648647,
+            "end": 135.447722007722,
+            "text": " voudrions",
+            "asr_start": 134.98,
+            "asr_end": 135.34,
+            "alignment_score": -0.007718106680032279,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 135.60833976833976,
+            "end": 135.90949806949806,
+            "text": " réduire",
+            "asr_start": 135.34,
+            "asr_end": 135.84,
+            "alignment_score": -0.06305735129197794,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 136.00988416988417,
+            "end": 136.0500386100386,
+            "text": " le",
+            "asr_start": 135.84,
+            "asr_end": 136.0,
+            "alignment_score": -0.001680921297520399,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 136.15042471042472,
+            "end": 136.39135135135135,
+            "text": " cycle",
+            "asr_start": 136.0,
+            "asr_end": 136.26,
+            "alignment_score": -0.1898541168833617,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 136.47166023166022,
+            "end": 136.51181467181468,
+            "text": " de",
+            "asr_start": 136.26,
+            "asr_end": 136.4,
+            "alignment_score": -0.00035142288834322244,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 136.59212355212355,
+            "end": 137.0538996138996,
+            "text": " préparation",
+            "asr_start": 136.4,
+            "asr_end": 137.0,
+            "alignment_score": -0.004502575463530692,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 137.3349806949807,
+            "end": 137.35505791505793,
+            "text": " à",
+            "asr_start": 137.0,
+            "asr_end": 137.28,
+            "alignment_score": -0.014261349104344845,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 137.35505791505793,
+            "end": 137.72,
+            "text": " 90",
+            "asr_start": 137.28,
+            "asr_end": 137.72,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 138.11799227799227,
+            "end": 138.45930501930502,
+            "text": " secondes.",
+            "asr_start": 137.72,
+            "asr_end": 138.44,
+            "alignment_score": -0.02172001893632114,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 133.64,
+            "end": 134.02,
+            "text": " Le"
+          },
+          {
+            "start": 134.02,
+            "end": 134.16,
+            "text": " mois"
+          },
+          {
+            "start": 134.16,
+            "end": 134.54,
+            "text": " prochain,"
+          },
+          {
+            "start": 134.72,
+            "end": 134.98,
+            "text": " nous"
+          },
+          {
+            "start": 134.98,
+            "end": 135.34,
+            "text": " voudrions"
+          },
+          {
+            "start": 135.34,
+            "end": 135.84,
+            "text": " réduire"
+          },
+          {
+            "start": 135.84,
+            "end": 136.0,
+            "text": " le"
+          },
+          {
+            "start": 136.0,
+            "end": 136.26,
+            "text": " cycle"
+          },
+          {
+            "start": 136.26,
+            "end": 136.4,
+            "text": " de"
+          },
+          {
+            "start": 136.4,
+            "end": 137.0,
+            "text": " préparation"
+          },
+          {
+            "start": 137.0,
+            "end": 137.28,
+            "text": " à"
+          },
+          {
+            "start": 137.28,
+            "end": 137.72,
+            "text": " 90"
+          },
+          {
+            "start": 137.72,
+            "end": 138.44,
+            "text": " secondes."
+          }
+        ],
+        "original_source_ids": [
+          29
+        ]
+      },
+      {
+        "start": 138.46,
+        "end": 142.34,
+        "text": "C'est un objectif futur. Aujourd'hui, il reste à deux minutes.",
+        "words": [
+          {
+            "start": 139.0637558685446,
+            "end": 139.18431924882628,
+            "text": " C'est",
+            "asr_start": 138.46,
+            "asr_end": 139.14,
+            "alignment_score": -0.030243347166106105,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 139.24460093896712,
+            "end": 139.30488262910796,
+            "text": " un",
+            "asr_start": 139.14,
+            "asr_end": 139.2,
+            "alignment_score": -0.0758066545240581,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 139.3450704225352,
+            "end": 139.66657276995304,
+            "text": " objectif",
+            "asr_start": 139.2,
+            "asr_end": 139.64,
+            "alignment_score": -0.0401856161570322,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 139.80723004694835,
+            "end": 140.10863849765258,
+            "text": " futur.",
+            "asr_start": 139.64,
+            "asr_end": 139.94,
+            "alignment_score": -0.013188769202679395,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 140.77173708920188,
+            "end": 141.11333333333332,
+            "text": " Aujourd'hui,",
+            "asr_start": 140.28,
+            "asr_end": 141.1,
+            "alignment_score": -0.03154460189980455,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 141.47502347417839,
+            "end": 141.55539906103286,
+            "text": " il",
+            "asr_start": 141.1,
+            "asr_end": 141.46,
+            "alignment_score": -0.031551808468066156,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 141.65586854460093,
+            "end": 141.81661971830985,
+            "text": " reste",
+            "asr_start": 141.46,
+            "asr_end": 141.68,
+            "alignment_score": -0.05429813714581542,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 141.8969953051643,
+            "end": 141.91708920187793,
+            "text": " à",
+            "asr_start": 141.68,
+            "asr_end": 141.88,
+            "alignment_score": -0.06012050434947014,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 142.07784037558685,
+            "end": 142.17830985915492,
+            "text": " deux",
+            "asr_start": 141.88,
+            "asr_end": 142.06,
+            "alignment_score": -0.011920805962290615,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 142.23859154929576,
+            "end": 142.49981220657276,
+            "text": " minutes.",
+            "asr_start": 142.06,
+            "asr_end": 142.34,
+            "alignment_score": -0.36640552564391066,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 138.46,
+            "end": 139.0,
+            "text": " C"
+          },
+          {
+            "start": 139.0,
+            "end": 139.14,
+            "text": "'est"
+          },
+          {
+            "start": 139.14,
+            "end": 139.2,
+            "text": " un"
+          },
+          {
+            "start": 139.2,
+            "end": 139.64,
+            "text": " objectif"
+          },
+          {
+            "start": 139.64,
+            "end": 139.94,
+            "text": " futur."
+          },
+          {
+            "start": 140.28,
+            "end": 140.76,
+            "text": " Aujourd"
+          },
+          {
+            "start": 140.76,
+            "end": 141.1,
+            "text": "'hui,"
+          },
+          {
+            "start": 141.1,
+            "end": 141.46,
+            "text": " il"
+          },
+          {
+            "start": 141.46,
+            "end": 141.68,
+            "text": " reste"
+          },
+          {
+            "start": 141.68,
+            "end": 141.88,
+            "text": " à"
+          },
+          {
+            "start": 141.88,
+            "end": 142.06,
+            "text": " deux"
+          },
+          {
+            "start": 142.06,
+            "end": 142.34,
+            "text": " minutes."
+          }
+        ],
+        "original_source_ids": [
+          30
+        ]
+      },
+      {
+        "start": 142.64,
+        "end": 148.32,
+        "text": "Pour les K43, la fermeture prend 60 secondes, et le stock avant fermeture est de 10 kits.",
+        "words": [
+          {
+            "start": 142.8631343283582,
+            "end": 142.98402985074625,
+            "text": " Pour",
+            "asr_start": 142.64,
+            "asr_end": 142.88,
+            "alignment_score": -0.08318082243204117,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 143.02432835820895,
+            "end": 143.084776119403,
+            "text": " les",
+            "asr_start": 142.88,
+            "asr_end": 143.0,
+            "alignment_score": -0.00932260292271773,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 143.6086567164179,
+            "end": 143.62880597014924,
+            "text": " K43,",
+            "asr_start": 143.0,
+            "asr_end": 143.46,
+            "alignment_score": -14.668312072753906,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 144.2534328358209,
+            "end": 144.29373134328358,
+            "text": " la",
+            "asr_start": 143.8,
+            "asr_end": 144.18,
+            "alignment_score": -0.00028802645101677626,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 144.35417910447762,
+            "end": 144.79746268656717,
+            "text": " fermeture",
+            "asr_start": 144.18,
+            "asr_end": 144.72,
+            "alignment_score": -0.02198683288992874,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 144.87805970149253,
+            "end": 145.03925373134328,
+            "text": " prend",
+            "asr_start": 144.72,
+            "asr_end": 144.94,
+            "alignment_score": -2.0235169410705565,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 142.64,
+            "end": 142.88,
+            "text": " Pour"
+          },
+          {
+            "start": 142.88,
+            "end": 143.0,
+            "text": " les"
+          },
+          {
+            "start": 143.0,
+            "end": 143.46,
+            "text": " K43,"
+          },
+          {
+            "start": 143.8,
+            "end": 144.18,
+            "text": " la"
+          },
+          {
+            "start": 144.18,
+            "end": 144.72,
+            "text": " fermeture"
+          },
+          {
+            "start": 144.72,
+            "end": 144.94,
+            "text": " prend"
+          }
+        ],
+        "original_source_ids": [
+          31,
+          32
+        ]
+      },
+      {
+        "start": 148.64,
+        "end": 152.48,
+        "text": "Ces chiffres concernent uniquement les K43, pas les K42.",
+        "words": [
+          {
+            "start": 149.18350710900475,
+            "end": 149.28398104265403,
+            "text": " Ces",
+            "asr_start": 148.64,
+            "asr_end": 149.14,
+            "alignment_score": -0.011287218008268004,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 149.3442654028436,
+            "end": 149.6255924170616,
+            "text": " chiffres",
+            "asr_start": 149.14,
+            "asr_end": 149.56,
+            "alignment_score": -0.016334186224412406,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 149.7260663507109,
+            "end": 150.08777251184833,
+            "text": " concernent",
+            "asr_start": 149.56,
+            "asr_end": 150.04,
+            "alignment_score": -0.020837987362756393,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 150.28872037914692,
+            "end": 150.65042654028437,
+            "text": " uniquement",
+            "asr_start": 150.04,
+            "asr_end": 150.62,
+            "alignment_score": -0.005506099193007685,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 150.75090047393365,
+            "end": 150.83127962085308,
+            "text": " les",
+            "asr_start": 150.62,
+            "asr_end": 150.72,
+            "alignment_score": -0.020064436209698517,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 150.85137440758294,
+            "end": 150.8714691943128,
+            "text": " K43,",
+            "asr_start": 150.72,
+            "asr_end": 151.18,
+            "alignment_score": -8.09818172454834,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 151.9163981042654,
+            "end": 151.99677725118482,
+            "text": " pas",
+            "asr_start": 151.46,
+            "asr_end": 151.9,
+            "alignment_score": -0.02446959416071574,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 152.0570616113744,
+            "end": 152.13744075829385,
+            "text": " les",
+            "asr_start": 151.9,
+            "asr_end": 152.02,
+            "alignment_score": -0.03986672653506199,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 152.31829383886256,
+            "end": 152.33838862559242,
+            "text": " K42.",
+            "asr_start": 152.02,
+            "asr_end": 152.48,
+            "alignment_score": -11.791123390197754,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 148.64,
+            "end": 149.14,
+            "text": " Ces"
+          },
+          {
+            "start": 149.14,
+            "end": 149.56,
+            "text": " chiffres"
+          },
+          {
+            "start": 149.56,
+            "end": 150.04,
+            "text": " concernent"
+          },
+          {
+            "start": 150.04,
+            "end": 150.62,
+            "text": " uniquement"
+          },
+          {
+            "start": 150.62,
+            "end": 150.72,
+            "text": " les"
+          },
+          {
+            "start": 150.72,
+            "end": 151.18,
+            "text": " K43,"
+          },
+          {
+            "start": 151.46,
+            "end": 151.9,
+            "text": " pas"
+          },
+          {
+            "start": 151.9,
+            "end": 152.02,
+            "text": " les"
+          },
+          {
+            "start": 152.02,
+            "end": 152.48,
+            "text": " K42."
+          }
+        ],
+        "original_source_ids": [
+          33
+        ]
+      },
+      {
+        "start": 152.76,
+        "end": 157.76,
+        "text": "Très bien. Et les six personnes qui vont déjeuner à 13 heures, on confirme après la réunion.",
+        "words": [
+          {
+            "start": 153.22245353159852,
+            "end": 153.3228252788104,
+            "text": " Très",
+            "asr_start": 152.76,
+            "asr_end": 153.26,
+            "alignment_score": -0.01973292650654912,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 153.36297397769516,
+            "end": 153.48342007434945,
+            "text": " bien.",
+            "asr_start": 153.26,
+            "asr_end": 153.4,
+            "alignment_score": -0.023065651301294565,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 154.08565055762082,
+            "end": 154.16594795539035,
+            "text": " Et",
+            "asr_start": 153.52,
+            "asr_end": 154.08,
+            "alignment_score": -0.2221485935151577,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 154.22617100371747,
+            "end": 154.306468401487,
+            "text": " les",
+            "asr_start": 154.08,
+            "asr_end": 154.2,
+            "alignment_score": -0.01460989199889203,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 154.3867657992565,
+            "end": 154.4871375464684,
+            "text": " six",
+            "asr_start": 154.2,
+            "asr_end": 154.42,
+            "alignment_score": -0.006392175409321983,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 154.5875092936803,
+            "end": 154.94884758364313,
+            "text": " personnes",
+            "asr_start": 154.42,
+            "asr_end": 154.82,
+            "alignment_score": -0.025875659245583747,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 154.9889962825279,
+            "end": 155.0692936802974,
+            "text": " qui",
+            "asr_start": 154.82,
+            "asr_end": 155.0,
+            "alignment_score": -0.003390438466643294,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 155.12951672862454,
+            "end": 155.27003717472118,
+            "text": " vont",
+            "asr_start": 155.0,
+            "asr_end": 155.14,
+            "alignment_score": -0.035939395311288536,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 155.33026022304833,
+            "end": 155.63137546468403,
+            "text": " déjeuner",
+            "asr_start": 155.14,
+            "asr_end": 155.56,
+            "alignment_score": -0.6550806915620342,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 155.69159851301114,
+            "end": 155.7317472118959,
+            "text": " à",
+            "asr_start": 155.56,
+            "asr_end": 155.64,
+            "alignment_score": -0.046147942543029785,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 155.7317472118959,
+            "end": 155.86,
+            "text": " 13",
+            "asr_start": 155.64,
+            "asr_end": 155.86,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 156.052936802974,
+            "end": 156.27375464684016,
+            "text": " heures,",
+            "asr_start": 155.86,
+            "asr_end": 156.22,
+            "alignment_score": -0.09075234325428028,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 156.65516728624536,
+            "end": 156.7153903345725,
+            "text": " on",
+            "asr_start": 156.34,
+            "asr_end": 156.62,
+            "alignment_score": -0.08176392875611782,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 156.81576208178438,
+            "end": 157.15702602230485,
+            "text": " confirme",
+            "asr_start": 156.62,
+            "asr_end": 157.12,
+            "alignment_score": -0.013377765455516055,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 157.23732342007435,
+            "end": 157.41799256505575,
+            "text": " après",
+            "asr_start": 157.12,
+            "asr_end": 157.26,
+            "alignment_score": -0.004054764145985245,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 157.49828996282528,
+            "end": 157.53843866171005,
+            "text": " la",
+            "asr_start": 157.26,
+            "asr_end": 157.44,
+            "alignment_score": -0.07099388912320137,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 157.5785873605948,
+            "end": 157.8596282527881,
+            "text": " réunion.",
+            "asr_start": 157.44,
+            "asr_end": 157.76,
+            "alignment_score": -0.5419923365116119,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 152.76,
+            "end": 153.26,
+            "text": " Très"
+          },
+          {
+            "start": 153.26,
+            "end": 153.4,
+            "text": " bien."
+          },
+          {
+            "start": 153.52,
+            "end": 154.08,
+            "text": " Et"
+          },
+          {
+            "start": 154.08,
+            "end": 154.2,
+            "text": " les"
+          },
+          {
+            "start": 154.2,
+            "end": 154.42,
+            "text": " six"
+          },
+          {
+            "start": 154.42,
+            "end": 154.82,
+            "text": " personnes"
+          },
+          {
+            "start": 154.82,
+            "end": 155.0,
+            "text": " qui"
+          },
+          {
+            "start": 155.0,
+            "end": 155.14,
+            "text": " vont"
+          },
+          {
+            "start": 155.14,
+            "end": 155.56,
+            "text": " déjeuner"
+          },
+          {
+            "start": 155.56,
+            "end": 155.64,
+            "text": " à"
+          },
+          {
+            "start": 155.64,
+            "end": 155.86,
+            "text": " 13"
+          },
+          {
+            "start": 155.86,
+            "end": 156.22,
+            "text": " heures,"
+          },
+          {
+            "start": 156.34,
+            "end": 156.62,
+            "text": " on"
+          },
+          {
+            "start": 156.62,
+            "end": 157.12,
+            "text": " confirme"
+          },
+          {
+            "start": 157.12,
+            "end": 157.26,
+            "text": " après"
+          },
+          {
+            "start": 157.26,
+            "end": 157.44,
+            "text": " la"
+          },
+          {
+            "start": 157.44,
+            "end": 157.76,
+            "text": " réunion."
+          }
+        ],
+        "original_source_ids": [
+          34
+        ]
+      },
+      {
+        "start": 157.96,
+        "end": 159.9,
+        "text": "Ça ne concerne pas la cartographie.",
+        "words": [
+          {
+            "start": 158.4660344827586,
+            "end": 158.56689655172414,
+            "text": " Ça",
+            "asr_start": 157.96,
+            "asr_end": 158.48,
+            "alignment_score": -0.7797938715666533,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 158.62741379310344,
+            "end": 158.68793103448274,
+            "text": " ne",
+            "asr_start": 158.48,
+            "asr_end": 158.56,
+            "alignment_score": -0.0010468836408108473,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 158.74844827586205,
+            "end": 159.03086206896552,
+            "text": " concerne",
+            "asr_start": 158.56,
+            "asr_end": 158.98,
+            "alignment_score": -0.005796669945993926,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 159.15189655172412,
+            "end": 159.21241379310345,
+            "text": " pas",
+            "asr_start": 158.98,
+            "asr_end": 159.1,
+            "alignment_score": -0.0009277900486874083,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 159.27293103448275,
+            "end": 159.31327586206896,
+            "text": " la",
+            "asr_start": 159.1,
+            "asr_end": 159.24,
+            "alignment_score": -0.001009326137136668,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 159.35362068965517,
+            "end": 159.95879310344827,
+            "text": " cartographie.",
+            "asr_start": 159.24,
+            "asr_end": 159.9,
+            "alignment_score": -0.04586638824063508,
+            "alignment_status": "aligned"
+          }
+        ],
+        "words_before_alignment": [
+          {
+            "start": 157.96,
+            "end": 158.48,
+            "text": " Ça"
+          },
+          {
+            "start": 158.48,
+            "end": 158.56,
+            "text": " ne"
+          },
+          {
+            "start": 158.56,
+            "end": 158.98,
+            "text": " concerne"
+          },
+          {
+            "start": 158.98,
+            "end": 159.1,
+            "text": " pas"
+          },
+          {
+            "start": 159.1,
+            "end": 159.24,
+            "text": " la"
+          },
+          {
+            "start": 159.24,
+            "end": 159.9,
+            "text": " cartographie."
+          }
+        ],
+        "original_source_ids": [
+          35
+        ]
+      }
+    ]
+  },
+  "fp32_facts": [
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Le cycle actuel est de 2 minutes par kit",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 2
+    },
+    {
+      "champ": "va_s",
+      "etape": "préparation",
+      "preuve": "dont 1 minute et 20 secondes de valeur ajoutée",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 1.33
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "Je suis responsable de la préparation",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "La demande actuelle est de 120 kits par jour",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "le temps net disponible est de 410 minutes par jour",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 410
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "préparation",
+      "preuve": "Notre fournisseur est composant Atlas",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "composant Atlas"
+    },
+    {
+      "champ": "client",
+      "etape": "préparation",
+      "preuve": "Notre client est Maintenance Sud",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "préparation",
+      "preuve": "Le service ordonnancement pilote le travail",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service ordonnancement"
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le parcours normal comprend 3 étapes. Préparation, vérification, puis fermeture.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "information",
+      "etape": "service ordonnancement",
+      "preuve": "Le service ordonnancement pilote le travail",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "pilote le travail"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Aucune retouche n'est mentionnée dans le relevé",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "aucune"
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "préparation",
+      "preuve": "Aucune quantité de stock avant n'est mentionnée",
+      "sources": [
+        3
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Aucune attente avant n'est mentionnée",
+      "sources": [
+        3
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "j'avais annoncé 80 secondes par kit. Je corrige. Le cycle actuel de la vérification est de 70 secondes par kit.",
+      "sources": [
+        9,
+        10
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 16
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "va_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul et l'attente est de 0 minute. Ces 2 zéros ont été observés.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 0
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul et l'attente est de 0 minute. Ces 2 zéros ont été observés.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable de la vérification"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fermeture",
+      "preuve": "Je suis responsable de la fermeture.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable de la fermeture"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "Aucune demande par jour n'est mentionnée dans le relevé.",
+      "sources": [
+        8
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Aucune mesure de temps disponible par jour n'est mentionnée dans le relevé.",
+      "sources": [
+        8
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "vérification",
+      "preuve": "Aucun transfert n'est décrit dans le relevé.",
+      "sources": [
+        8
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable de la vérification"
+    },
+    {
+      "champ": "information",
+      "etape": "fermeture",
+      "preuve": "Je suis responsable de la fermeture.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "responsable de la fermeture"
+    },
+    {
+      "champ": "retouche",
+      "etape": "fermeture",
+      "preuve": "Le changement de série de la fermeture ?",
+      "sources": [
+        15
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "va_s",
+      "etape": "fermeture",
+      "preuve": "dont 30 secondes de valeur ajoutée",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "l'attente est de 0 minute",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "le stock est nul",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 0
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "fermeture",
+      "preuve": "Il prend 9 minutes. C'est 1 réglage entre 2 séries",
+      "sources": [
+        16
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 9
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "les kits avancent en flux poussé",
+      "sources": [
+        17
+      ],
+      "statut": "actuel",
+      "unite": "poussé",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "retouche",
+      "etape": "fermeture",
+      "preuve": "Il prend 9 minutes. C'est 1 réglage entre 2 séries, pas le temps de cycle d'1 kit.",
+      "sources": [
+        16
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": "9 minutes de réglage entre 2 séries"
+    },
+    {
+      "champ": "transfert",
+      "etape": "vérification",
+      "preuve": "Entre vérification et fermeture, nous utilisons 1 file FIFO.",
+      "sources": [
+        18
+      ],
+      "statut": "actuel",
+      "unite": "FIFO",
+      "valeur": "1"
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "24 kits terminés attendent l'expédition pendant 1 heure et ",
+      "sources": [
+        19
+      ],
+      "statut": "actuel",
+      "unite": "heures",
+      "valeur": "1"
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "expédition",
+      "preuve": "24 kits terminés attendent l'expédition pendant 1 heure et 15 minutes.",
+      "sources": [
+        19
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": "24"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "ordonnancement",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": "1"
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "jours",
+      "valeur": "1"
+    },
+    {
+      "champ": "acteur",
+      "etape": "ordonnancement",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "Maintenance Sud",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "Yasmine",
+      "valeur": "Yasmine"
+    },
+    {
+      "champ": "information",
+      "etape": "ordonnancement",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "matin",
+      "valeur": "1 commande"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "quotidien",
+      "valeur": "1 programme"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Aujourd'hui, il reste à 2 minutes.",
+      "sources": [
+        26
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": "2"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes.",
+      "sources": [
+        25
+      ],
+      "statut": "cible",
+      "unite": "secondes",
+      "valeur": "90"
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "le stock avant fermeture est de 10 kits.",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": "10"
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Nous n'avons mesuré ni le stock ni l'attente de cette boucle de retouche.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "non spécifié",
+      "valeur": null
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "Aucune demande par jour mentionnée.",
+      "sources": [
+        26
+      ],
+      "statut": "incertain",
+      "unite": "non spécifié",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "Aucune information sur les minutes disponibles par jour.",
+      "sources": [
+        26
+      ],
+      "statut": "incertain",
+      "unite": "non spécifié",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "La vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "non spécifié",
+      "valeur": "poste de préparation"
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        23
+      ],
+      "statut": "actuel",
+      "unite": "non spécifié",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "non spécifié",
+      "valeur": "1 alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        23
+      ],
+      "statut": "actuel",
+      "unite": "non spécifié",
+      "valeur": "retour en préparation"
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "non spécifié",
+      "valeur": "préparation → vérification"
+    },
+    {
+      "champ": "ordre",
+      "etape": "fermeture",
+      "preuve": "Pour les K43, la fermeture prend 60 secondes, et le stock avant fermeture est de 10 kits.",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "non spécifié",
+      "valeur": "fermeture"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Pour les K43, la fermeture prend 60 secondes",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": "60"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        28
+      ],
+      "statut": "hors_perimetre",
+      "unite": "secondes",
+      "valeur": "60"
+    }
+  ]
+}

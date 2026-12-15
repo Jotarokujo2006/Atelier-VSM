@@ -1,0 +1,6014 @@
+{
+  "case": {
+    "name": "s28_real_audio",
+    "expected": {
+      "découpe": {
+        "cycle_s": 48,
+        "va_s": 36,
+        "stock_avant": 30,
+        "attente_avant_min": 20
+      },
+      "perçage": {
+        "cycle_s": 72,
+        "va_s": 54,
+        "stock_avant": 15,
+        "attente_avant_min": 10
+      },
+      "emballage": {
+        "cycle_s": 30,
+        "va_s": 24,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "découpe": "Youssef",
+      "perçage": "Salma",
+      "emballage": "Karim"
+    },
+    "project": {
+      "fournisseur": "Acier Sud",
+      "client": "Meca Atlas",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 150,
+      "minutes_disponibles_par_jour": 450
+    },
+    "transfers": {
+      "perçage": "Poussé",
+      "emballage": "FIFO"
+    },
+    "transfer_convention": "incoming",
+    "output": {
+      "stock": 20,
+      "attente_min": 35
+    },
+    "strict": true,
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotidien"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "découpe",
+        "keywords": [
+          "programme",
+          "quotidien"
+        ]
+      }
+    ]
+  },
+  "transcript": {
+    "speaker_segments": [
+      {
+        "start": 0.0,
+        "end": 5.0,
+        "text": "Bonjour. Nous décrivons uniquement la situation actuelle des supports métalliques S-28.",
+        "words": [
+          {
+            "start": 0.16061776061776062,
+            "end": 0.48185328185328186,
+            "text": " Bonjour.",
+            "probability": 0.99072265625,
+            "asr_start": 0.0,
+            "asr_end": 0.26,
+            "alignment_score": -0.2107752189040184,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.064092664092664,
+            "end": 1.1644787644787644,
+            "text": " Nous",
+            "probability": 0.99951171875,
+            "asr_start": 0.58,
+            "asr_end": 1.04,
+            "alignment_score": -0.07599253547959961,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.2247104247104248,
+            "end": 1.6262548262548262,
+            "text": " décrivons",
+            "probability": 0.996826171875,
+            "asr_start": 1.04,
+            "asr_end": 1.56,
+            "alignment_score": -0.013443204525780553,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 1.827027027027027,
+            "end": 2.1884169884169884,
+            "text": " uniquement",
+            "probability": 0.99951171875,
+            "asr_start": 1.56,
+            "asr_end": 2.12,
+            "alignment_score": -0.023940404438326367,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 2.328957528957529,
+            "end": 2.389189189189189,
+            "text": " la",
+            "probability": 0.99951171875,
+            "asr_start": 2.12,
+            "asr_end": 2.28,
+            "alignment_score": -0.021272449987009168,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 2.4694980694980697,
+            "end": 2.9312741312741313,
+            "text": " situation",
+            "probability": 0.99951171875,
+            "asr_start": 2.28,
+            "asr_end": 2.62,
+            "alignment_score": -0.05696637085121539,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 3.0517374517374516,
+            "end": 3.433204633204633,
+            "text": " actuelle",
+            "probability": 1.0,
+            "asr_start": 2.62,
+            "asr_end": 3.36,
+            "alignment_score": -0.006185661185554636,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 3.573745173745174,
+            "end": 3.654054054054054,
+            "text": " des",
+            "probability": 0.99951171875,
+            "asr_start": 3.36,
+            "asr_end": 3.56,
+            "alignment_score": -0.004711909840504329,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 3.7343629343629345,
+            "end": 4.055598455598456,
+            "text": " supports",
+            "probability": 0.99365234375,
+            "asr_start": 3.56,
+            "asr_end": 3.82,
+            "alignment_score": -0.12142614740878344,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.115830115830116,
+            "end": 4.597683397683397,
+            "text": " métalliques",
+            "probability": 0.9993489583333334,
+            "asr_start": 3.82,
+            "asr_end": 4.44,
+            "alignment_score": -1.4866185870698907,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 4.818532818532819,
+            "end": 4.838610038610039,
+            "text": " S-28.",
+            "probability": 0.741455078125,
+            "asr_start": 4.44,
+            "asr_end": 5.0,
+            "alignment_score": -0.29088979959487915,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.08261718396097421,
+        "no_speech_prob": 0.0006666183471679688,
+        "words_before_alignment": [
+          {
+            "start": 0.0,
+            "end": 0.26,
+            "text": " Bonjour.",
+            "probability": 0.99072265625
+          },
+          {
+            "start": 0.58,
+            "end": 1.04,
+            "text": " Nous",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 1.04,
+            "end": 1.56,
+            "text": " décrivons",
+            "probability": 0.996826171875
+          },
+          {
+            "start": 1.56,
+            "end": 2.12,
+            "text": " uniquement",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 2.12,
+            "end": 2.28,
+            "text": " la",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 2.28,
+            "end": 2.62,
+            "text": " situation",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 2.62,
+            "end": 3.36,
+            "text": " actuelle",
+            "probability": 1.0
+          },
+          {
+            "start": 3.36,
+            "end": 3.56,
+            "text": " des",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 3.56,
+            "end": 3.82,
+            "text": " supports",
+            "probability": 0.99365234375
+          },
+          {
+            "start": 3.82,
+            "end": 4.44,
+            "text": " métalliques",
+            "probability": 0.9993489583333334
+          },
+          {
+            "start": 4.44,
+            "end": 4.8,
+            "text": " S",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 4.8,
+            "end": 5.0,
+            "text": "-28.",
+            "probability": 0.741455078125
+          }
+        ],
+        "original_source_ids": [
+          1
+        ]
+      },
+      {
+        "start": 5.4,
+        "end": 9.42,
+        "text": "Notre fournisseur est Acier Sud. Notre client est Meka Atlas.",
+        "words": [
+          {
+            "start": 5.963454545454546,
+            "end": 6.124181818181818,
+            "text": " Notre",
+            "probability": 0.99951171875,
+            "asr_start": 5.4,
+            "asr_end": 5.98,
+            "alignment_score": -0.010407456207758514,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 6.224636363636364,
+            "end": 6.706818181818182,
+            "text": " fournisseur",
+            "probability": 1.0,
+            "asr_start": 5.98,
+            "asr_end": 6.76,
+            "alignment_score": -0.05803909158831547,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 6.887636363636364,
+            "end": 6.988090909090909,
+            "text": " est",
+            "probability": 1.0,
+            "asr_start": 6.76,
+            "asr_end": 6.92,
+            "alignment_score": -0.07507216666514675,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 7.108636363636363,
+            "end": 7.369818181818182,
+            "text": " Acier",
+            "probability": 0.942626953125,
+            "asr_start": 6.92,
+            "asr_end": 7.3,
+            "alignment_score": -1.5103172578383237,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 7.470272727272727,
+            "end": 7.671181818181818,
+            "text": " Sud.",
+            "probability": 0.98974609375,
+            "asr_start": 7.3,
+            "asr_end": 7.52,
+            "alignment_score": -0.022550637756163876,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.133272727272727,
+            "end": 8.294,
+            "text": " Notre",
+            "probability": 1.0,
+            "asr_start": 7.74,
+            "asr_end": 8.12,
+            "alignment_score": -0.06005621893564239,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.374363636363636,
+            "end": 8.635545454545454,
+            "text": " client",
+            "probability": 1.0,
+            "asr_start": 8.12,
+            "asr_end": 8.48,
+            "alignment_score": -0.1279389097665747,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 8.876636363636363,
+            "end": 8.957,
+            "text": " est",
+            "probability": 0.99951171875,
+            "asr_start": 8.48,
+            "asr_end": 8.88,
+            "alignment_score": -0.06694603059440851,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 9.057454545454545,
+            "end": 9.278454545454546,
+            "text": " Meka",
+            "probability": 0.52783203125,
+            "asr_start": 8.88,
+            "asr_end": 9.12,
+            "alignment_score": -0.630178309744224,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 9.318636363636363,
+            "end": 9.620000000000001,
+            "text": " Atlas.",
+            "probability": 0.9677734375,
+            "asr_start": 9.12,
+            "asr_end": 9.42,
+            "alignment_score": -1.697281640768051,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.08261718396097421,
+        "no_speech_prob": 0.0006666183471679688,
+        "words_before_alignment": [
+          {
+            "start": 5.4,
+            "end": 5.98,
+            "text": " Notre",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 5.98,
+            "end": 6.76,
+            "text": " fournisseur",
+            "probability": 1.0
+          },
+          {
+            "start": 6.76,
+            "end": 6.92,
+            "text": " est",
+            "probability": 1.0
+          },
+          {
+            "start": 6.92,
+            "end": 7.3,
+            "text": " Acier",
+            "probability": 0.942626953125
+          },
+          {
+            "start": 7.3,
+            "end": 7.52,
+            "text": " Sud.",
+            "probability": 0.98974609375
+          },
+          {
+            "start": 7.74,
+            "end": 8.12,
+            "text": " Notre",
+            "probability": 1.0
+          },
+          {
+            "start": 8.12,
+            "end": 8.48,
+            "text": " client",
+            "probability": 1.0
+          },
+          {
+            "start": 8.48,
+            "end": 8.88,
+            "text": " est",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 8.88,
+            "end": 9.12,
+            "text": " Meka",
+            "probability": 0.52783203125
+          },
+          {
+            "start": 9.12,
+            "end": 9.42,
+            "text": " Atlas.",
+            "probability": 0.9677734375
+          }
+        ],
+        "original_source_ids": [
+          2
+        ]
+      },
+      {
+        "start": 10.08,
+        "end": 14.92,
+        "text": "Le parcours comprend trois étapes. Découpe, perçage, puis emballage.",
+        "words": [
+          {
+            "start": 10.482298850574713,
+            "end": 10.522452107279694,
+            "text": " Le",
+            "probability": 1.0,
+            "asr_start": 10.08,
+            "asr_end": 10.42,
+            "alignment_score": -0.10696157068014145,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 10.582681992337166,
+            "end": 10.883831417624522,
+            "text": " parcours",
+            "probability": 0.999755859375,
+            "asr_start": 10.42,
+            "asr_end": 10.88,
+            "alignment_score": -0.0815706403227523,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 11.004291187739465,
+            "end": 11.345593869731802,
+            "text": " comprend",
+            "probability": 1.0,
+            "asr_start": 10.88,
+            "asr_end": 11.08,
+            "alignment_score": -0.13084850856103003,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 11.486130268199235,
+            "end": 11.646743295019158,
+            "text": " trois",
+            "probability": 0.9873046875,
+            "asr_start": 11.08,
+            "asr_end": 11.5,
+            "alignment_score": -0.05106493309140205,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 11.767203065134101,
+            "end": 12.068352490421457,
+            "text": " étapes.",
+            "probability": 1.0,
+            "asr_start": 11.5,
+            "asr_end": 12.1,
+            "alignment_score": -1.236159845565756,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 12.650574712643678,
+            "end": 13.011954022988506,
+            "text": " Découpe,",
+            "probability": 0.9973958333333334,
+            "asr_start": 12.28,
+            "asr_end": 12.96,
+            "alignment_score": -3.2209224229279374,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 13.393409961685824,
+            "end": 13.915402298850577,
+            "text": " perçage,",
+            "probability": 0.9060872395833334,
+            "asr_start": 13.04,
+            "asr_end": 13.86,
+            "alignment_score": -0.45692136750689577,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 14.236628352490422,
+            "end": 14.377164750957856,
+            "text": " puis",
+            "probability": 1.0,
+            "asr_start": 13.98,
+            "asr_end": 14.28,
+            "alignment_score": -0.1371643857564777,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 14.59800766283525,
+            "end": 15.03969348659004,
+            "text": " emballage.",
+            "probability": 0.9998372395833334,
+            "asr_start": 14.28,
+            "asr_end": 14.92,
+            "alignment_score": -0.9901904585874743,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.08261718396097421,
+        "no_speech_prob": 0.0006666183471679688,
+        "words_before_alignment": [
+          {
+            "start": 10.08,
+            "end": 10.42,
+            "text": " Le",
+            "probability": 1.0
+          },
+          {
+            "start": 10.42,
+            "end": 10.88,
+            "text": " parcours",
+            "probability": 0.999755859375
+          },
+          {
+            "start": 10.88,
+            "end": 11.08,
+            "text": " comprend",
+            "probability": 1.0
+          },
+          {
+            "start": 11.08,
+            "end": 11.5,
+            "text": " trois",
+            "probability": 0.9873046875
+          },
+          {
+            "start": 11.5,
+            "end": 12.1,
+            "text": " étapes.",
+            "probability": 1.0
+          },
+          {
+            "start": 12.28,
+            "end": 12.96,
+            "text": " Découpe,",
+            "probability": 0.9973958333333334
+          },
+          {
+            "start": 13.04,
+            "end": 13.86,
+            "text": " perçage,",
+            "probability": 0.9060872395833334
+          },
+          {
+            "start": 13.98,
+            "end": 14.28,
+            "text": " puis",
+            "probability": 1.0
+          },
+          {
+            "start": 14.28,
+            "end": 14.92,
+            "text": " emballage.",
+            "probability": 0.9998372395833334
+          }
+        ],
+        "original_source_ids": [
+          3
+        ]
+      },
+      {
+        "start": 15.2,
+        "end": 17.8,
+        "text": "La demande est de 150 pièces par jour.",
+        "words": [
+          {
+            "start": 15.765100671140939,
+            "end": 15.805369127516778,
+            "text": " La",
+            "probability": 1.0,
+            "asr_start": 15.2,
+            "asr_end": 15.72,
+            "alignment_score": -0.0024790011229924858,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 15.885906040268456,
+            "end": 16.187919463087248,
+            "text": " demande",
+            "probability": 1.0,
+            "asr_start": 15.72,
+            "asr_end": 16.02,
+            "alignment_score": -0.0043812009888435045,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 16.711409395973153,
+            "end": 16.812080536912752,
+            "text": " est",
+            "probability": 1.0,
+            "asr_start": 16.02,
+            "asr_end": 16.3,
+            "alignment_score": -4.455080559127964,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.154362416107382,
+            "end": 17.21476510067114,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 16.3,
+            "asr_end": 16.48,
+            "alignment_score": -6.190837455331348,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.21476510067114,
+            "end": 17.21476510067114,
+            "text": " 150",
+            "probability": 1.0,
+            "asr_start": 16.48,
+            "asr_end": 16.8,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 17.2751677852349,
+            "end": 17.496644295302012,
+            "text": " pièces",
+            "probability": 0.99755859375,
+            "asr_start": 16.8,
+            "asr_end": 17.36,
+            "alignment_score": -0.06539531481879142,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.55704697986577,
+            "end": 17.65771812080537,
+            "text": " par",
+            "probability": 1.0,
+            "asr_start": 17.36,
+            "asr_end": 17.56,
+            "alignment_score": -0.014702701941132545,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 17.738255033557046,
+            "end": 17.879194630872483,
+            "text": " jour.",
+            "probability": 1.0,
+            "asr_start": 17.56,
+            "asr_end": 17.8,
+            "alignment_score": -0.5762506574392319,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.08261718396097421,
+        "no_speech_prob": 0.0006666183471679688,
+        "words_before_alignment": [
+          {
+            "start": 15.2,
+            "end": 15.72,
+            "text": " La",
+            "probability": 1.0
+          },
+          {
+            "start": 15.72,
+            "end": 16.02,
+            "text": " demande",
+            "probability": 1.0
+          },
+          {
+            "start": 16.02,
+            "end": 16.3,
+            "text": " est",
+            "probability": 1.0
+          },
+          {
+            "start": 16.3,
+            "end": 16.48,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 16.48,
+            "end": 16.8,
+            "text": " 150",
+            "probability": 1.0
+          },
+          {
+            "start": 16.8,
+            "end": 17.36,
+            "text": " pièces",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 17.36,
+            "end": 17.56,
+            "text": " par",
+            "probability": 1.0
+          },
+          {
+            "start": 17.56,
+            "end": 17.8,
+            "text": " jour.",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          4
+        ]
+      },
+      {
+        "start": 18.08,
+        "end": 23.46,
+        "text": "Nous disposons de 450 minutes nettes de production par jour, poses déjà retirées.",
+        "words": [
+          {
+            "start": 18.582430555555554,
+            "end": 18.682777777777776,
+            "text": " Nous",
+            "probability": 1.0,
+            "asr_start": 18.08,
+            "asr_end": 18.58,
+            "alignment_score": -0.08733125869184732,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 18.763055555555553,
+            "end": 19.204583333333332,
+            "text": " disposons",
+            "probability": 1.0,
+            "asr_start": 18.58,
+            "asr_end": 19.16,
+            "alignment_score": -0.02832428064236107,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.304930555555554,
+            "end": 19.706319444444443,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 19.16,
+            "asr_end": 19.32,
+            "alignment_score": -0.8819887954741716,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 19.706319444444443,
+            "end": 19.72,
+            "text": " 450",
+            "probability": 1.0,
+            "asr_start": 19.32,
+            "asr_end": 19.72,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 19.866875,
+            "end": 20.649583333333332,
+            "text": " minutes",
+            "probability": 0.99951171875,
+            "asr_start": 19.72,
+            "asr_end": 20.42,
+            "alignment_score": -2.2708001027601443,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 20.72986111111111,
+            "end": 20.910486111111112,
+            "text": " nettes",
+            "probability": 0.994873046875,
+            "asr_start": 20.42,
+            "asr_end": 20.9,
+            "alignment_score": -0.8151028134549657,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.01083333333333,
+            "end": 21.05097222222222,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 20.9,
+            "asr_end": 20.96,
+            "alignment_score": -0.0013579938095062971,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.151319444444443,
+            "end": 21.512569444444445,
+            "text": " production",
+            "probability": 1.0,
+            "asr_start": 20.96,
+            "asr_end": 21.3,
+            "alignment_score": -0.0010453900635184255,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.653055555555554,
+            "end": 21.733333333333334,
+            "text": " par",
+            "probability": 1.0,
+            "asr_start": 21.3,
+            "asr_end": 21.62,
+            "alignment_score": -0.0009104721733213713,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 21.833680555555553,
+            "end": 22.034374999999997,
+            "text": " jour,",
+            "probability": 1.0,
+            "asr_start": 21.62,
+            "asr_end": 21.92,
+            "alignment_score": -0.047093776462133974,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.475902777777776,
+            "end": 22.776944444444442,
+            "text": " poses",
+            "probability": 0.400146484375,
+            "asr_start": 22.16,
+            "asr_end": 22.58,
+            "alignment_score": -0.9031169786350801,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 22.877291666666665,
+            "end": 23.017777777777777,
+            "text": " déjà",
+            "probability": 1.0,
+            "asr_start": 22.58,
+            "asr_end": 22.88,
+            "alignment_score": -0.0009447788979741745,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 23.138194444444444,
+            "end": 23.499444444444443,
+            "text": " retirées.",
+            "probability": 0.999755859375,
+            "asr_start": 22.88,
+            "asr_end": 23.46,
+            "alignment_score": -0.48952053943503415,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.08261718396097421,
+        "no_speech_prob": 0.0006666183471679688,
+        "words_before_alignment": [
+          {
+            "start": 18.08,
+            "end": 18.58,
+            "text": " Nous",
+            "probability": 1.0
+          },
+          {
+            "start": 18.58,
+            "end": 19.16,
+            "text": " disposons",
+            "probability": 1.0
+          },
+          {
+            "start": 19.16,
+            "end": 19.32,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 19.32,
+            "end": 19.72,
+            "text": " 450",
+            "probability": 1.0
+          },
+          {
+            "start": 19.72,
+            "end": 20.42,
+            "text": " minutes",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 20.42,
+            "end": 20.9,
+            "text": " nettes",
+            "probability": 0.994873046875
+          },
+          {
+            "start": 20.9,
+            "end": 20.96,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 20.96,
+            "end": 21.3,
+            "text": " production",
+            "probability": 1.0
+          },
+          {
+            "start": 21.3,
+            "end": 21.62,
+            "text": " par",
+            "probability": 1.0
+          },
+          {
+            "start": 21.62,
+            "end": 21.92,
+            "text": " jour,",
+            "probability": 1.0
+          },
+          {
+            "start": 22.16,
+            "end": 22.58,
+            "text": " poses",
+            "probability": 0.400146484375
+          },
+          {
+            "start": 22.58,
+            "end": 22.88,
+            "text": " déjà",
+            "probability": 1.0
+          },
+          {
+            "start": 22.88,
+            "end": 23.46,
+            "text": " retirées.",
+            "probability": 0.999755859375
+          }
+        ],
+        "original_source_ids": [
+          5
+        ]
+      },
+      {
+        "start": 23.72,
+        "end": 27.56,
+        "text": "Meka Atlas envoie sa commande chaque matin au service ordonnancement.",
+        "words": [
+          {
+            "start": 24.14293838862559,
+            "end": 24.34388625592417,
+            "text": " Meka",
+            "probability": 0.997314453125,
+            "asr_start": 23.72,
+            "asr_end": 24.22,
+            "alignment_score": -0.7212225564289838,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.44436018957346,
+            "end": 24.72568720379147,
+            "text": " Atlas",
+            "probability": 1.0,
+            "asr_start": 24.22,
+            "asr_end": 24.56,
+            "alignment_score": -0.42762033473700284,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 24.866350710900473,
+            "end": 25.08739336492891,
+            "text": " envoie",
+            "probability": 0.9998372395833334,
+            "asr_start": 24.56,
+            "asr_end": 25.02,
+            "alignment_score": -0.2263296558909739,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.16777251184834,
+            "end": 25.24815165876777,
+            "text": " sa",
+            "probability": 1.0,
+            "asr_start": 25.02,
+            "asr_end": 25.14,
+            "alignment_score": -0.20319311507046223,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.308436018957345,
+            "end": 25.65004739336493,
+            "text": " commande",
+            "probability": 0.99951171875,
+            "asr_start": 25.14,
+            "asr_end": 25.66,
+            "alignment_score": -0.001950156043676543,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 25.891184834123223,
+            "end": 26.072037914691943,
+            "text": " chaque",
+            "probability": 1.0,
+            "asr_start": 25.66,
+            "asr_end": 25.9,
+            "alignment_score": -0.02551444036362227,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.152417061611374,
+            "end": 26.433744075829384,
+            "text": " matin",
+            "probability": 1.0,
+            "asr_start": 25.9,
+            "asr_end": 26.28,
+            "alignment_score": -2.0511931975372137,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.55431279620853,
+            "end": 26.614597156398105,
+            "text": " au",
+            "probability": 0.9931640625,
+            "asr_start": 26.28,
+            "asr_end": 26.48,
+            "alignment_score": -0.15021682903170586,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 26.694976303317535,
+            "end": 26.956208530805686,
+            "text": " service",
+            "probability": 0.9921875,
+            "asr_start": 26.48,
+            "asr_end": 26.78,
+            "alignment_score": -0.08344150711283353,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 27.03658767772512,
+            "end": 27.619336492890994,
+            "text": " ordonnancement.",
+            "probability": 0.995849609375,
+            "asr_start": 26.78,
+            "asr_end": 27.56,
+            "alignment_score": -0.328850762294938,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.08261718396097421,
+        "no_speech_prob": 0.0006666183471679688,
+        "words_before_alignment": [
+          {
+            "start": 23.72,
+            "end": 24.22,
+            "text": " Meka",
+            "probability": 0.997314453125
+          },
+          {
+            "start": 24.22,
+            "end": 24.56,
+            "text": " Atlas",
+            "probability": 1.0
+          },
+          {
+            "start": 24.56,
+            "end": 25.02,
+            "text": " envoie",
+            "probability": 0.9998372395833334
+          },
+          {
+            "start": 25.02,
+            "end": 25.14,
+            "text": " sa",
+            "probability": 1.0
+          },
+          {
+            "start": 25.14,
+            "end": 25.66,
+            "text": " commande",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 25.66,
+            "end": 25.9,
+            "text": " chaque",
+            "probability": 1.0
+          },
+          {
+            "start": 25.9,
+            "end": 26.28,
+            "text": " matin",
+            "probability": 1.0
+          },
+          {
+            "start": 26.28,
+            "end": 26.48,
+            "text": " au",
+            "probability": 0.9931640625
+          },
+          {
+            "start": 26.48,
+            "end": 26.78,
+            "text": " service",
+            "probability": 0.9921875
+          },
+          {
+            "start": 26.78,
+            "end": 27.56,
+            "text": " ordonnancement.",
+            "probability": 0.995849609375
+          }
+        ],
+        "original_source_ids": [
+          6
+        ]
+      },
+      {
+        "start": 27.56,
+        "end": 31.4,
+        "text": "L'ordonnancement transmet ensuite un programme quotidien à la découpe.",
+        "words": [
+          {
+            "start": 28.20398104265403,
+            "end": 28.786729857819903,
+            "text": " L'ordonnancement",
+            "probability": 0.96826171875,
+            "asr_start": 27.56,
+            "asr_end": 28.76,
+            "alignment_score": -0.3206306221739699,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 28.967582938388624,
+            "end": 29.28909952606635,
+            "text": " transmet",
+            "probability": 0.99951171875,
+            "asr_start": 28.76,
+            "asr_end": 29.22,
+            "alignment_score": -0.04445874920929782,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.38957345971564,
+            "end": 29.711090047393363,
+            "text": " ensuite",
+            "probability": 0.99951171875,
+            "asr_start": 29.22,
+            "asr_end": 29.48,
+            "alignment_score": -0.23149952877845084,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.77137440758294,
+            "end": 29.83165876777251,
+            "text": " un",
+            "probability": 1.0,
+            "asr_start": 29.48,
+            "asr_end": 29.78,
+            "alignment_score": -0.13649708591401577,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 29.912037914691943,
+            "end": 30.233554502369667,
+            "text": " programme",
+            "probability": 1.0,
+            "asr_start": 29.78,
+            "asr_end": 30.02,
+            "alignment_score": -0.044334345282145984,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.313933649289098,
+            "end": 30.735924170616112,
+            "text": " quotidien",
+            "probability": 1.0,
+            "asr_start": 30.02,
+            "asr_end": 30.74,
+            "alignment_score": -0.007689965022210445,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.916777251184833,
+            "end": 30.936872037914693,
+            "text": " à",
+            "probability": 1.0,
+            "asr_start": 30.74,
+            "asr_end": 30.86,
+            "alignment_score": -0.04602108523249626,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 30.997156398104266,
+            "end": 31.057440758293836,
+            "text": " la",
+            "probability": 0.99462890625,
+            "asr_start": 30.86,
+            "asr_end": 30.96,
+            "alignment_score": -0.01123421941883862,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 31.117725118483413,
+            "end": 31.459336492890994,
+            "text": " découpe.",
+            "probability": 0.9970703125,
+            "asr_start": 30.96,
+            "asr_end": 31.4,
+            "alignment_score": -0.5138311391097626,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 27.56,
+            "end": 28.12,
+            "text": " L",
+            "probability": 0.96826171875
+          },
+          {
+            "start": 28.12,
+            "end": 28.76,
+            "text": "'ordonnancement",
+            "probability": 0.994921875
+          },
+          {
+            "start": 28.76,
+            "end": 29.22,
+            "text": " transmet",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 29.22,
+            "end": 29.48,
+            "text": " ensuite",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 29.48,
+            "end": 29.78,
+            "text": " un",
+            "probability": 1.0
+          },
+          {
+            "start": 29.78,
+            "end": 30.02,
+            "text": " programme",
+            "probability": 1.0
+          },
+          {
+            "start": 30.02,
+            "end": 30.74,
+            "text": " quotidien",
+            "probability": 1.0
+          },
+          {
+            "start": 30.74,
+            "end": 30.86,
+            "text": " à",
+            "probability": 1.0
+          },
+          {
+            "start": 30.86,
+            "end": 30.96,
+            "text": " la",
+            "probability": 0.99462890625
+          },
+          {
+            "start": 30.96,
+            "end": 31.4,
+            "text": " découpe.",
+            "probability": 0.9970703125
+          }
+        ],
+        "original_source_ids": [
+          7
+        ]
+      },
+      {
+        "start": 31.54,
+        "end": 34.1,
+        "text": "Je suis Youssef, responsable de la découpe.",
+        "words": [
+          {
+            "start": 31.923945578231294,
+            "end": 31.984353741496598,
+            "text": " Je",
+            "probability": 0.9853515625,
+            "asr_start": 31.54,
+            "asr_end": 31.88,
+            "alignment_score": -0.028896216477733105,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 32.044761904761906,
+            "end": 32.18571428571428,
+            "text": " suis",
+            "probability": 0.99951171875,
+            "asr_start": 31.88,
+            "asr_end": 32.1,
+            "alignment_score": -0.0017205915464728605,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 32.26625850340136,
+            "end": 32.60857142857143,
+            "text": " Youssef,",
+            "probability": 0.9776611328125,
+            "asr_start": 32.1,
+            "asr_end": 32.52,
+            "alignment_score": -1.5696653659854616,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 33.07170068027211,
+            "end": 33.53482993197279,
+            "text": " responsable",
+            "probability": 1.0,
+            "asr_start": 32.68,
+            "asr_end": 33.5,
+            "alignment_score": -0.012407606064119715,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 33.67578231292517,
+            "end": 33.71605442176871,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 33.5,
+            "asr_end": 33.64,
+            "alignment_score": -0.0074496271554380655,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 33.77646258503401,
+            "end": 33.81673469387755,
+            "text": " la",
+            "probability": 1.0,
+            "asr_start": 33.64,
+            "asr_end": 33.7,
+            "alignment_score": -0.03540974296629429,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 33.87714285714286,
+            "end": 34.21945578231293,
+            "text": " découpe.",
+            "probability": 1.0,
+            "asr_start": 33.7,
+            "asr_end": 34.1,
+            "alignment_score": -1.7296398665223802,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 31.54,
+            "end": 31.88,
+            "text": " Je",
+            "probability": 0.9853515625
+          },
+          {
+            "start": 31.88,
+            "end": 32.1,
+            "text": " suis",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 32.1,
+            "end": 32.52,
+            "text": " Youssef,",
+            "probability": 0.9776611328125
+          },
+          {
+            "start": 32.68,
+            "end": 33.5,
+            "text": " responsable",
+            "probability": 1.0
+          },
+          {
+            "start": 33.5,
+            "end": 33.64,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 33.64,
+            "end": 33.7,
+            "text": " la",
+            "probability": 1.0
+          },
+          {
+            "start": 33.7,
+            "end": 34.1,
+            "text": " découpe.",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          8
+        ]
+      },
+      {
+        "start": 34.51,
+        "end": 39.48,
+        "text": "Le cycle actuel est de 48 secondes par pièce, dont 36 secondes de valeur ajoutée.",
+        "words": [
+          {
+            "start": 34.871044776119405,
+            "end": 34.93115671641791,
+            "text": " Le",
+            "probability": 0.99951171875,
+            "asr_start": 34.51,
+            "asr_end": 34.8,
+            "alignment_score": -0.06620040722191334,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 34.99126865671642,
+            "end": 35.21167910447761,
+            "text": " cycle",
+            "probability": 0.99951171875,
+            "asr_start": 34.8,
+            "asr_end": 35.08,
+            "alignment_score": -0.6748113486217335,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 35.27179104477612,
+            "end": 35.59238805970149,
+            "text": " actuel",
+            "probability": 1.0,
+            "asr_start": 35.08,
+            "asr_end": 35.58,
+            "alignment_score": -0.644382419064641,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 35.75268656716418,
+            "end": 35.85287313432836,
+            "text": " est",
+            "probability": 1.0,
+            "asr_start": 35.58,
+            "asr_end": 35.74,
+            "alignment_score": -0.11076613616508742,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 35.89294776119403,
+            "end": 36.29369402985075,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 35.74,
+            "asr_end": 35.88,
+            "alignment_score": -2.3055576737970114,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 36.29369402985075,
+            "end": 36.32,
+            "text": " 48",
+            "probability": 0.99951171875,
+            "asr_start": 35.88,
+            "asr_end": 36.32,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 36.55417910447761,
+            "end": 36.85473880597015,
+            "text": " secondes",
+            "probability": 0.999755859375,
+            "asr_start": 36.32,
+            "asr_end": 36.8,
+            "alignment_score": -0.42079694801941514,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 36.914850746268655,
+            "end": 36.995000000000005,
+            "text": " par",
+            "probability": 0.99951171875,
+            "asr_start": 36.8,
+            "asr_end": 36.9,
+            "alignment_score": -0.02326077704007427,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 37.07514925373135,
+            "end": 37.81652985074627,
+            "text": " pièce,",
+            "probability": 0.99951171875,
+            "asr_start": 36.9,
+            "asr_end": 37.2,
+            "alignment_score": -1.607821812480688,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 37.99686567164179,
+            "end": 38.15716417910448,
+            "text": " dont",
+            "probability": 0.99658203125,
+            "asr_start": 37.4,
+            "asr_end": 37.76,
+            "alignment_score": -5.576527381137566,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 38.15716417910448,
+            "end": 38.22,
+            "text": " 36",
+            "probability": 1.0,
+            "asr_start": 37.76,
+            "asr_end": 38.22,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 38.457723880597015,
+            "end": 38.758283582089554,
+            "text": " secondes",
+            "probability": 1.0,
+            "asr_start": 38.22,
+            "asr_end": 38.74,
+            "alignment_score": -0.12442649118020199,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 38.838432835820896,
+            "end": 38.87850746268657,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 38.74,
+            "asr_end": 38.82,
+            "alignment_score": -0.02565091149881482,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 38.938619402985076,
+            "end": 39.138992537313435,
+            "text": " valeur",
+            "probability": 0.982421875,
+            "asr_start": 38.82,
+            "asr_end": 38.98,
+            "alignment_score": -0.02646068674706233,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 39.239179104477614,
+            "end": 39.519701492537315,
+            "text": " ajoutée.",
+            "probability": 1.0,
+            "asr_start": 38.98,
+            "asr_end": 39.48,
+            "alignment_score": -0.15346796133755042,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 34.51,
+            "end": 34.8,
+            "text": " Le",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 34.8,
+            "end": 35.08,
+            "text": " cycle",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 35.08,
+            "end": 35.58,
+            "text": " actuel",
+            "probability": 1.0
+          },
+          {
+            "start": 35.58,
+            "end": 35.74,
+            "text": " est",
+            "probability": 1.0
+          },
+          {
+            "start": 35.74,
+            "end": 35.88,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 35.88,
+            "end": 36.32,
+            "text": " 48",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 36.32,
+            "end": 36.8,
+            "text": " secondes",
+            "probability": 0.999755859375
+          },
+          {
+            "start": 36.8,
+            "end": 36.9,
+            "text": " par",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 36.9,
+            "end": 37.2,
+            "text": " pièce,",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 37.4,
+            "end": 37.76,
+            "text": " dont",
+            "probability": 0.99658203125
+          },
+          {
+            "start": 37.76,
+            "end": 38.22,
+            "text": " 36",
+            "probability": 1.0
+          },
+          {
+            "start": 38.22,
+            "end": 38.74,
+            "text": " secondes",
+            "probability": 1.0
+          },
+          {
+            "start": 38.74,
+            "end": 38.82,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 38.82,
+            "end": 38.98,
+            "text": " valeur",
+            "probability": 0.982421875
+          },
+          {
+            "start": 38.98,
+            "end": 39.48,
+            "text": " ajoutée.",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          9
+        ]
+      },
+      {
+        "start": 39.66,
+        "end": 44.18,
+        "text": "Avant la découpe, nous avons 30 pièces en stock, avec une attente de 20 minutes.",
+        "words": [
+          {
+            "start": 40.20302040816327,
+            "end": 40.363673469387756,
+            "text": " Avant",
+            "probability": 1.0,
+            "asr_start": 39.66,
+            "asr_end": 40.24,
+            "alignment_score": -0.0012431491748429834,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 40.444,
+            "end": 40.48416326530612,
+            "text": " la",
+            "probability": 1.0,
+            "asr_start": 40.24,
+            "asr_end": 40.4,
+            "alignment_score": -0.033154685981571674,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 40.54440816326531,
+            "end": 40.88579591836735,
+            "text": " découpe,",
+            "probability": 1.0,
+            "asr_start": 40.4,
+            "asr_end": 40.86,
+            "alignment_score": -0.9777985639604074,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.20710204081633,
+            "end": 41.3275918367347,
+            "text": " nous",
+            "probability": 1.0,
+            "asr_start": 40.92,
+            "asr_end": 41.18,
+            "alignment_score": -0.00016777134260337334,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.38783673469388,
+            "end": 41.54848979591837,
+            "text": " avons",
+            "probability": 1.0,
+            "asr_start": 41.18,
+            "asr_end": 41.4,
+            "alignment_score": -0.002073953626677394,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 41.54848979591837,
+            "end": 41.74,
+            "text": " 30",
+            "probability": 1.0,
+            "asr_start": 41.4,
+            "asr_end": 41.74,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 41.97020408163265,
+            "end": 42.21118367346939,
+            "text": " pièces",
+            "probability": 0.999755859375,
+            "asr_start": 41.74,
+            "asr_end": 42.08,
+            "alignment_score": -0.1832986145018367,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.27142857142857,
+            "end": 42.33167346938776,
+            "text": " en",
+            "probability": 1.0,
+            "asr_start": 42.08,
+            "asr_end": 42.26,
+            "alignment_score": -0.10592845687642694,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.39191836734694,
+            "end": 42.61281632653061,
+            "text": " stock,",
+            "probability": 0.99951171875,
+            "asr_start": 42.26,
+            "asr_end": 42.46,
+            "alignment_score": -0.032401584251783785,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 42.99436734693877,
+            "end": 43.13493877551021,
+            "text": " avec",
+            "probability": 1.0,
+            "asr_start": 42.66,
+            "asr_end": 43.04,
+            "alignment_score": -0.006508465332444757,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.235346938775514,
+            "end": 43.315673469387754,
+            "text": " une",
+            "probability": 1.0,
+            "asr_start": 43.04,
+            "asr_end": 43.2,
+            "alignment_score": -0.002031683591970553,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.35583673469388,
+            "end": 43.636979591836734,
+            "text": " attente",
+            "probability": 0.99951171875,
+            "asr_start": 43.2,
+            "asr_end": 43.54,
+            "alignment_score": -0.014540358230338566,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.7574693877551,
+            "end": 43.81771428571429,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 43.54,
+            "asr_end": 43.72,
+            "alignment_score": -0.016770139802247286,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 43.81771428571429,
+            "end": 43.94,
+            "text": " 20",
+            "probability": 1.0,
+            "asr_start": 43.72,
+            "asr_end": 43.94,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 43.918122448979595,
+            "end": 44.339836734693876,
+            "text": " minutes.",
+            "probability": 1.0,
+            "asr_start": 43.94,
+            "asr_end": 44.18,
+            "alignment_score": -2.330734527802893,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 39.66,
+            "end": 40.24,
+            "text": " Avant",
+            "probability": 1.0
+          },
+          {
+            "start": 40.24,
+            "end": 40.4,
+            "text": " la",
+            "probability": 1.0
+          },
+          {
+            "start": 40.4,
+            "end": 40.86,
+            "text": " découpe,",
+            "probability": 1.0
+          },
+          {
+            "start": 40.92,
+            "end": 41.18,
+            "text": " nous",
+            "probability": 1.0
+          },
+          {
+            "start": 41.18,
+            "end": 41.4,
+            "text": " avons",
+            "probability": 1.0
+          },
+          {
+            "start": 41.4,
+            "end": 41.74,
+            "text": " 30",
+            "probability": 1.0
+          },
+          {
+            "start": 41.74,
+            "end": 42.08,
+            "text": " pièces",
+            "probability": 0.999755859375
+          },
+          {
+            "start": 42.08,
+            "end": 42.26,
+            "text": " en",
+            "probability": 1.0
+          },
+          {
+            "start": 42.26,
+            "end": 42.46,
+            "text": " stock,",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 42.66,
+            "end": 43.04,
+            "text": " avec",
+            "probability": 1.0
+          },
+          {
+            "start": 43.04,
+            "end": 43.2,
+            "text": " une",
+            "probability": 1.0
+          },
+          {
+            "start": 43.2,
+            "end": 43.54,
+            "text": " attente",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 43.54,
+            "end": 43.72,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 43.72,
+            "end": 43.94,
+            "text": " 20",
+            "probability": 1.0
+          },
+          {
+            "start": 43.94,
+            "end": 44.18,
+            "text": " minutes.",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          10
+        ]
+      },
+      {
+        "start": 44.5,
+        "end": 47.4,
+        "text": "Le transfert entre découpe et perçage est poussé.",
+        "words": [
+          {
+            "start": 45.044512195121946,
+            "end": 45.08475609756097,
+            "text": " Le",
+            "probability": 1.0,
+            "asr_start": 44.5,
+            "asr_end": 44.98,
+            "alignment_score": -0.01376930670812726,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 45.16524390243902,
+            "end": 45.547560975609755,
+            "text": " transfert",
+            "probability": 0.999755859375,
+            "asr_start": 44.98,
+            "asr_end": 45.5,
+            "alignment_score": -0.6172655902595984,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 45.64817073170732,
+            "end": 45.80914634146341,
+            "text": " entre",
+            "probability": 1.0,
+            "asr_start": 45.5,
+            "asr_end": 45.68,
+            "alignment_score": -0.05575722116045654,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 45.949999999999996,
+            "end": 46.27195121951219,
+            "text": " découpe",
+            "probability": 0.999755859375,
+            "asr_start": 45.68,
+            "asr_end": 46.24,
+            "alignment_score": -1.0295047386150276,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 46.35243902439024,
+            "end": 46.412804878048775,
+            "text": " et",
+            "probability": 1.0,
+            "asr_start": 46.24,
+            "asr_end": 46.3,
+            "alignment_score": -0.20371057093143463,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 46.47317073170731,
+            "end": 46.915853658536584,
+            "text": " perçage",
+            "probability": 0.9825846354166666,
+            "asr_start": 46.3,
+            "asr_end": 46.82,
+            "alignment_score": -0.3475868401915899,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 47.05670731707317,
+            "end": 47.137195121951216,
+            "text": " est",
+            "probability": 1.0,
+            "asr_start": 46.82,
+            "asr_end": 47.04,
+            "alignment_score": -0.16741674269239107,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 47.21768292682927,
+            "end": 47.45914634146341,
+            "text": " poussé.",
+            "probability": 1.0,
+            "asr_start": 47.04,
+            "asr_end": 47.4,
+            "alignment_score": -0.04019791974375645,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 44.5,
+            "end": 44.98,
+            "text": " Le",
+            "probability": 1.0
+          },
+          {
+            "start": 44.98,
+            "end": 45.5,
+            "text": " transfert",
+            "probability": 0.999755859375
+          },
+          {
+            "start": 45.5,
+            "end": 45.68,
+            "text": " entre",
+            "probability": 1.0
+          },
+          {
+            "start": 45.68,
+            "end": 46.24,
+            "text": " découpe",
+            "probability": 0.999755859375
+          },
+          {
+            "start": 46.24,
+            "end": 46.3,
+            "text": " et",
+            "probability": 1.0
+          },
+          {
+            "start": 46.3,
+            "end": 46.82,
+            "text": " perçage",
+            "probability": 0.9825846354166666
+          },
+          {
+            "start": 46.82,
+            "end": 47.04,
+            "text": " est",
+            "probability": 1.0
+          },
+          {
+            "start": 47.04,
+            "end": 47.4,
+            "text": " poussé.",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          11
+        ]
+      },
+      {
+        "start": 47.81,
+        "end": 53.68,
+        "text": "Nous souhaitons atteindre un cycle de 40 secondes l'année prochaine, mais la mesure actuelle reste 48 secondes.",
+        "words": [
+          {
+            "start": 48.070734824281146,
+            "end": 48.170894568690095,
+            "text": " Nous",
+            "probability": 1.0,
+            "asr_start": 47.81,
+            "asr_end": 48.1,
+            "alignment_score": -0.02775462926365435,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.23099041533546,
+            "end": 48.49140575079872,
+            "text": " souhaitons",
+            "probability": 1.0,
+            "asr_start": 48.1,
+            "asr_end": 48.42,
+            "alignment_score": -0.013694417773513124,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.55150159744409,
+            "end": 48.79188498402556,
+            "text": " atteindre",
+            "probability": 1.0,
+            "asr_start": 48.42,
+            "asr_end": 48.74,
+            "alignment_score": -0.16673317831009626,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 48.91207667731629,
+            "end": 48.95214057507987,
+            "text": " un",
+            "probability": 1.0,
+            "asr_start": 48.74,
+            "asr_end": 48.92,
+            "alignment_score": -2.6142324209213257,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.11239616613418,
+            "end": 49.31271565495208,
+            "text": " cycle",
+            "probability": 1.0,
+            "asr_start": 48.92,
+            "asr_end": 49.18,
+            "alignment_score": -0.017425414704484866,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.39284345047923,
+            "end": 49.85357827476038,
+            "text": " de",
+            "probability": 1.0,
+            "asr_start": 49.18,
+            "asr_end": 49.38,
+            "alignment_score": -0.06104416021844372,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 49.85357827476038,
+            "end": 49.85357827476038,
+            "text": " 40",
+            "probability": 1.0,
+            "asr_start": 49.38,
+            "asr_end": 49.7,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 49.91367412140575,
+            "end": 50.1941214057508,
+            "text": " secondes",
+            "probability": 1.0,
+            "asr_start": 49.7,
+            "asr_end": 50.16,
+            "alignment_score": -0.12827576670679264,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 50.25421725239617,
+            "end": 50.43450479233227,
+            "text": " l'année",
+            "probability": 1.0,
+            "asr_start": 50.16,
+            "asr_end": 50.28,
+            "alignment_score": -0.053543452794353165,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 50.49460063897764,
+            "end": 50.81511182108626,
+            "text": " prochaine,",
+            "probability": 1.0,
+            "asr_start": 50.28,
+            "asr_end": 50.64,
+            "alignment_score": -0.049760948572333694,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.235782747603835,
+            "end": 51.35597444089457,
+            "text": " mais",
+            "probability": 1.0,
+            "asr_start": 50.86,
+            "asr_end": 51.32,
+            "alignment_score": -0.06844485842157155,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.57632587859425,
+            "end": 51.636421725239614,
+            "text": " la",
+            "probability": 1.0,
+            "asr_start": 51.32,
+            "asr_end": 51.52,
+            "alignment_score": -0.0021299392683431506,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.69651757188498,
+            "end": 51.916869009584666,
+            "text": " mesure",
+            "probability": 1.0,
+            "asr_start": 51.52,
+            "asr_end": 51.78,
+            "alignment_score": -0.043911377807186604,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 51.99699680511182,
+            "end": 52.357571884984026,
+            "text": " actuelle",
+            "probability": 1.0,
+            "asr_start": 51.78,
+            "asr_end": 52.26,
+            "alignment_score": -0.7621076551295118,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 52.597955271565496,
+            "end": 53.15884984025559,
+            "text": " reste",
+            "probability": 1.0,
+            "asr_start": 52.26,
+            "asr_end": 52.66,
+            "alignment_score": -0.0010422257502796129,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 53.15884984025559,
+            "end": 53.16,
+            "text": " 48",
+            "probability": 0.99951171875,
+            "asr_start": 52.66,
+            "asr_end": 53.16,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 53.39923322683706,
+            "end": 53.71974440894569,
+            "text": " secondes.",
+            "probability": 1.0,
+            "asr_start": 53.16,
+            "asr_end": 53.68,
+            "alignment_score": -0.11497432285250397,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 47.81,
+            "end": 48.1,
+            "text": " Nous",
+            "probability": 1.0
+          },
+          {
+            "start": 48.1,
+            "end": 48.42,
+            "text": " souhaitons",
+            "probability": 1.0
+          },
+          {
+            "start": 48.42,
+            "end": 48.74,
+            "text": " atteindre",
+            "probability": 1.0
+          },
+          {
+            "start": 48.74,
+            "end": 48.92,
+            "text": " un",
+            "probability": 1.0
+          },
+          {
+            "start": 48.92,
+            "end": 49.18,
+            "text": " cycle",
+            "probability": 1.0
+          },
+          {
+            "start": 49.18,
+            "end": 49.38,
+            "text": " de",
+            "probability": 1.0
+          },
+          {
+            "start": 49.38,
+            "end": 49.7,
+            "text": " 40",
+            "probability": 1.0
+          },
+          {
+            "start": 49.7,
+            "end": 50.16,
+            "text": " secondes",
+            "probability": 1.0
+          },
+          {
+            "start": 50.16,
+            "end": 50.2,
+            "text": " l",
+            "probability": 1.0
+          },
+          {
+            "start": 50.2,
+            "end": 50.28,
+            "text": "'année",
+            "probability": 1.0
+          },
+          {
+            "start": 50.28,
+            "end": 50.64,
+            "text": " prochaine,",
+            "probability": 1.0
+          },
+          {
+            "start": 50.86,
+            "end": 51.32,
+            "text": " mais",
+            "probability": 1.0
+          },
+          {
+            "start": 51.32,
+            "end": 51.52,
+            "text": " la",
+            "probability": 1.0
+          },
+          {
+            "start": 51.52,
+            "end": 51.78,
+            "text": " mesure",
+            "probability": 1.0
+          },
+          {
+            "start": 51.78,
+            "end": 52.26,
+            "text": " actuelle",
+            "probability": 1.0
+          },
+          {
+            "start": 52.26,
+            "end": 52.66,
+            "text": " reste",
+            "probability": 1.0
+          },
+          {
+            "start": 52.66,
+            "end": 53.16,
+            "text": " 48",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 53.16,
+            "end": 53.68,
+            "text": " secondes.",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          12
+        ]
+      },
+      {
+        "start": 53.8,
+        "end": 56.34,
+        "text": "Je suis Salma, responsable du perçage.",
+        "words": [
+          {
+            "start": 54.14369863013699,
+            "end": 54.204109589041096,
+            "text": " Je",
+            "probability": 0.99951171875,
+            "asr_start": 53.8,
+            "asr_end": 54.1,
+            "alignment_score": -0.00026347566745243967,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 54.28465753424658,
+            "end": 54.4054794520548,
+            "text": " suis",
+            "probability": 1.0,
+            "asr_start": 54.1,
+            "asr_end": 54.34,
+            "alignment_score": -0.01964930026588263,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 54.48602739726027,
+            "end": 54.76794520547946,
+            "text": " Salma,",
+            "probability": 0.99853515625,
+            "asr_start": 54.34,
+            "asr_end": 54.64,
+            "alignment_score": -0.025589403184130787,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.23109589041096,
+            "end": 55.73452054794521,
+            "text": " responsable",
+            "probability": 1.0,
+            "asr_start": 54.84,
+            "asr_end": 55.66,
+            "alignment_score": -0.02491262470076353,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.855342465753424,
+            "end": 55.91575342465754,
+            "text": " du",
+            "probability": 1.0,
+            "asr_start": 55.66,
+            "asr_end": 55.82,
+            "alignment_score": -0.0022265716397669166,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 55.99630136986301,
+            "end": 56.43931506849315,
+            "text": " perçage.",
+            "probability": 0.9993489583333334,
+            "asr_start": 55.82,
+            "asr_end": 56.34,
+            "alignment_score": -0.828533221917626,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.05977097618049138,
+        "no_speech_prob": 0.00014770030975341797,
+        "words_before_alignment": [
+          {
+            "start": 53.8,
+            "end": 54.1,
+            "text": " Je",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 54.1,
+            "end": 54.34,
+            "text": " suis",
+            "probability": 1.0
+          },
+          {
+            "start": 54.34,
+            "end": 54.64,
+            "text": " Salma,",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 54.84,
+            "end": 55.66,
+            "text": " responsable",
+            "probability": 1.0
+          },
+          {
+            "start": 55.66,
+            "end": 55.82,
+            "text": " du",
+            "probability": 1.0
+          },
+          {
+            "start": 55.82,
+            "end": 56.34,
+            "text": " perçage.",
+            "probability": 0.9993489583333334
+          }
+        ],
+        "original_source_ids": [
+          13
+        ]
+      },
+      {
+        "start": 56.34,
+        "end": 60.24,
+        "text": "J'avais annoncé un cycle de 80 secondes. Je corrige.",
+        "words": [
+          {
+            "start": 57.12457943925234,
+            "end": 57.32551401869159,
+            "text": " J'avais",
+            "probability": 0.81298828125,
+            "asr_start": 56.34,
+            "asr_end": 57.18,
+            "alignment_score": -0.03983356988950012,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 57.40588785046729,
+            "end": 57.66710280373832,
+            "text": " annoncé",
+            "probability": 0.997802734375,
+            "asr_start": 57.18,
+            "asr_end": 57.66,
+            "alignment_score": -0.06836148363903963,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 57.82785046728972,
+            "end": 57.888130841121495,
+            "text": " un",
+            "probability": 0.99755859375,
+            "asr_start": 57.66,
+            "asr_end": 57.8,
+            "alignment_score": -0.003784174215979874,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 57.9685046728972,
+            "end": 58.189532710280375,
+            "text": " cycle",
+            "probability": 0.9990234375,
+            "asr_start": 57.8,
+            "asr_end": 58.08,
+            "alignment_score": -0.060966832604026425,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 58.29,
+            "end": 58.33018691588785,
+            "text": " de",
+            "probability": 0.99853515625,
+            "asr_start": 58.08,
+            "asr_end": 58.26,
+            "alignment_score": -0.0018162025953643024,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 58.33018691588785,
+            "end": 58.54,
+            "text": " 80",
+            "probability": 0.99267578125,
+            "asr_start": 58.26,
+            "asr_end": 58.54,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 58.93299065420561,
+            "end": 59.25448598130841,
+            "text": " secondes.",
+            "probability": 0.984375,
+            "asr_start": 58.54,
+            "asr_end": 59.26,
+            "alignment_score": -0.0038647545006824657,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.837196261682244,
+            "end": 59.89747663551402,
+            "text": " Je",
+            "probability": 0.994140625,
+            "asr_start": 59.28,
+            "asr_end": 59.8,
+            "alignment_score": -0.01216525724157691,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 59.9577570093458,
+            "end": 60.29934579439252,
+            "text": " corrige.",
+            "probability": 0.999755859375,
+            "asr_start": 59.8,
+            "asr_end": 60.24,
+            "alignment_score": -0.06685133331588336,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 56.34,
+            "end": 56.96,
+            "text": " J",
+            "probability": 0.81298828125
+          },
+          {
+            "start": 56.96,
+            "end": 57.18,
+            "text": "'avais",
+            "probability": 0.998779296875
+          },
+          {
+            "start": 57.18,
+            "end": 57.66,
+            "text": " annoncé",
+            "probability": 0.997802734375
+          },
+          {
+            "start": 57.66,
+            "end": 57.8,
+            "text": " un",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 57.8,
+            "end": 58.08,
+            "text": " cycle",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 58.08,
+            "end": 58.26,
+            "text": " de",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 58.26,
+            "end": 58.54,
+            "text": " 80",
+            "probability": 0.99267578125
+          },
+          {
+            "start": 58.54,
+            "end": 59.26,
+            "text": " secondes.",
+            "probability": 0.984375
+          },
+          {
+            "start": 59.28,
+            "end": 59.8,
+            "text": " Je",
+            "probability": 0.994140625
+          },
+          {
+            "start": 59.8,
+            "end": 60.24,
+            "text": " corrige.",
+            "probability": 0.999755859375
+          }
+        ],
+        "original_source_ids": [
+          14
+        ]
+      },
+      {
+        "start": 60.64,
+        "end": 66.14,
+        "text": "Le cycle actuel est de 72 secondes par pièce, dont 54 secondes de valeur ajoutée.",
+        "words": [
+          {
+            "start": 60.98183673469388,
+            "end": 61.021972789115644,
+            "text": " Le",
+            "probability": 0.99755859375,
+            "asr_start": 60.64,
+            "asr_end": 60.92,
+            "alignment_score": -0.04330965876579285,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.10224489795918,
+            "end": 61.32299319727891,
+            "text": " cycle",
+            "probability": 0.9990234375,
+            "asr_start": 60.92,
+            "asr_end": 61.18,
+            "alignment_score": -0.056394531740807,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 61.48353741496599,
+            "end": 61.864829931972785,
+            "text": " actuel",
+            "probability": 0.9970703125,
+            "asr_start": 61.18,
+            "asr_end": 61.84,
+            "alignment_score": -0.006179669588163961,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.04544217687074,
+            "end": 62.12571428571428,
+            "text": " est",
+            "probability": 0.99853515625,
+            "asr_start": 61.84,
+            "asr_end": 62.02,
+            "alignment_score": -0.014710638284062346,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.185918367346936,
+            "end": 62.22605442176871,
+            "text": " de",
+            "probability": 0.9990234375,
+            "asr_start": 62.02,
+            "asr_end": 62.16,
+            "alignment_score": -0.0036665843799710274,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 62.22605442176871,
+            "end": 62.54,
+            "text": " 72",
+            "probability": 0.99658203125,
+            "asr_start": 62.16,
+            "asr_end": 62.54,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 62.54,
+            "end": 63.18,
+            "text": " secondes",
+            "probability": 0.997314453125,
+            "asr_start": 62.54,
+            "asr_end": 63.18,
+            "alignment_score": -0.24771552864694968,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 63.30972789115646,
+            "end": 63.39,
+            "text": " par",
+            "probability": 0.99267578125,
+            "asr_start": 63.18,
+            "asr_end": 63.3,
+            "alignment_score": -0.05960474815219641,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 63.45020408163265,
+            "end": 64.27299319727891,
+            "text": " pièce,",
+            "probability": 0.9951171875,
+            "asr_start": 63.3,
+            "asr_end": 63.62,
+            "alignment_score": -1.705210542678833,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 64.47367346938775,
+            "end": 64.73455782312925,
+            "text": " dont",
+            "probability": 0.98046875,
+            "asr_start": 63.82,
+            "asr_end": 64.24,
+            "alignment_score": -5.85340898963841,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 64.73455782312925,
+            "end": 64.74,
+            "text": " 54",
+            "probability": 0.9990234375,
+            "asr_start": 64.24,
+            "asr_end": 64.74,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 65.11585034013605,
+            "end": 65.41687074829932,
+            "text": " secondes",
+            "probability": 0.998291015625,
+            "asr_start": 64.74,
+            "asr_end": 65.38,
+            "alignment_score": -0.08792038267711177,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 65.49714285714285,
+            "end": 65.53727891156463,
+            "text": " de",
+            "probability": 0.9990234375,
+            "asr_start": 65.38,
+            "asr_end": 65.44,
+            "alignment_score": -0.017599422950297594,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 65.61755102040816,
+            "end": 65.818231292517,
+            "text": " valeur",
+            "probability": 0.94384765625,
+            "asr_start": 65.44,
+            "asr_end": 65.64,
+            "alignment_score": -0.0005879704937494049,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 65.89850340136054,
+            "end": 66.19952380952381,
+            "text": " ajoutée.",
+            "probability": 0.9991861979166666,
+            "asr_start": 65.64,
+            "asr_end": 66.14,
+            "alignment_score": -0.015436124809119585,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 60.64,
+            "end": 60.92,
+            "text": " Le",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 60.92,
+            "end": 61.18,
+            "text": " cycle",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 61.18,
+            "end": 61.84,
+            "text": " actuel",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 61.84,
+            "end": 62.02,
+            "text": " est",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 62.02,
+            "end": 62.16,
+            "text": " de",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 62.16,
+            "end": 62.54,
+            "text": " 72",
+            "probability": 0.99658203125
+          },
+          {
+            "start": 62.54,
+            "end": 63.18,
+            "text": " secondes",
+            "probability": 0.997314453125
+          },
+          {
+            "start": 63.18,
+            "end": 63.3,
+            "text": " par",
+            "probability": 0.99267578125
+          },
+          {
+            "start": 63.3,
+            "end": 63.62,
+            "text": " pièce,",
+            "probability": 0.9951171875
+          },
+          {
+            "start": 63.82,
+            "end": 64.24,
+            "text": " dont",
+            "probability": 0.98046875
+          },
+          {
+            "start": 64.24,
+            "end": 64.74,
+            "text": " 54",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 64.74,
+            "end": 65.38,
+            "text": " secondes",
+            "probability": 0.998291015625
+          },
+          {
+            "start": 65.38,
+            "end": 65.44,
+            "text": " de",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 65.44,
+            "end": 65.64,
+            "text": " valeur",
+            "probability": 0.94384765625
+          },
+          {
+            "start": 65.64,
+            "end": 66.14,
+            "text": " ajoutée.",
+            "probability": 0.9991861979166666
+          }
+        ],
+        "original_source_ids": [
+          15
+        ]
+      },
+      {
+        "start": 66.42,
+        "end": 70.74,
+        "text": "Avant le perçage, le stock est de 15 pièces et l'attente de 10 minutes.",
+        "words": [
+          {
+            "start": 66.8828085106383,
+            "end": 67.04348936170213,
+            "text": " Avant",
+            "probability": 0.99755859375,
+            "asr_start": 66.42,
+            "asr_end": 66.9,
+            "alignment_score": -0.0041721809655427934,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 67.10374468085107,
+            "end": 67.164,
+            "text": " le",
+            "probability": 0.99951171875,
+            "asr_start": 66.9,
+            "asr_end": 67.06,
+            "alignment_score": -0.02911361982114613,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 67.22425531914894,
+            "end": 67.70629787234043,
+            "text": " perçage,",
+            "probability": 0.97607421875,
+            "asr_start": 67.06,
+            "asr_end": 67.58,
+            "alignment_score": -0.6631533401086926,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.08791489361703,
+            "end": 68.12808510638298,
+            "text": " le",
+            "probability": 0.9990234375,
+            "asr_start": 67.78,
+            "asr_end": 68.02,
+            "alignment_score": -0.0012788051972165704,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.2084255319149,
+            "end": 68.42936170212766,
+            "text": " stock",
+            "probability": 0.9833984375,
+            "asr_start": 68.02,
+            "asr_end": 68.32,
+            "alignment_score": -0.08568979067495093,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.50970212765958,
+            "end": 68.56995744680852,
+            "text": " est",
+            "probability": 0.99658203125,
+            "asr_start": 68.32,
+            "asr_end": 68.48,
+            "alignment_score": -0.31195974462510395,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.63021276595745,
+            "end": 68.67038297872341,
+            "text": " de",
+            "probability": 0.9990234375,
+            "asr_start": 68.48,
+            "asr_end": 68.6,
+            "alignment_score": -0.008320290595293045,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 68.67038297872341,
+            "end": 68.86,
+            "text": " 15",
+            "probability": 0.998046875,
+            "asr_start": 68.6,
+            "asr_end": 68.86,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 69.09217021276595,
+            "end": 69.43361702127659,
+            "text": " pièces",
+            "probability": 0.997802734375,
+            "asr_start": 68.86,
+            "asr_end": 69.32,
+            "alignment_score": -0.4250470974172155,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 69.65455319148936,
+            "end": 69.73489361702127,
+            "text": " et",
+            "probability": 0.97314453125,
+            "asr_start": 69.32,
+            "asr_end": 69.62,
+            "alignment_score": -0.0747456147801131,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 69.81523404255319,
+            "end": 70.13659574468085,
+            "text": " l'attente",
+            "probability": 0.9921875,
+            "asr_start": 69.62,
+            "asr_end": 70.08,
+            "alignment_score": -0.009573270312102977,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.29727659574468,
+            "end": 70.33744680851063,
+            "text": " de",
+            "probability": 0.9833984375,
+            "asr_start": 70.08,
+            "asr_end": 70.26,
+            "alignment_score": -0.0055609759874641895,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 70.33744680851063,
+            "end": 70.48,
+            "text": " 10",
+            "probability": 0.9931640625,
+            "asr_start": 70.26,
+            "asr_end": 70.48,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 70.61863829787234,
+            "end": 70.91991489361702,
+            "text": " minutes.",
+            "probability": 0.99169921875,
+            "asr_start": 70.48,
+            "asr_end": 70.74,
+            "alignment_score": -0.2551950675302318,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 66.42,
+            "end": 66.9,
+            "text": " Avant",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 66.9,
+            "end": 67.06,
+            "text": " le",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 67.06,
+            "end": 67.58,
+            "text": " perçage,",
+            "probability": 0.97607421875
+          },
+          {
+            "start": 67.78,
+            "end": 68.02,
+            "text": " le",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 68.02,
+            "end": 68.32,
+            "text": " stock",
+            "probability": 0.9833984375
+          },
+          {
+            "start": 68.32,
+            "end": 68.48,
+            "text": " est",
+            "probability": 0.99658203125
+          },
+          {
+            "start": 68.48,
+            "end": 68.6,
+            "text": " de",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 68.6,
+            "end": 68.86,
+            "text": " 15",
+            "probability": 0.998046875
+          },
+          {
+            "start": 68.86,
+            "end": 69.32,
+            "text": " pièces",
+            "probability": 0.997802734375
+          },
+          {
+            "start": 69.32,
+            "end": 69.62,
+            "text": " et",
+            "probability": 0.97314453125
+          },
+          {
+            "start": 69.62,
+            "end": 69.76,
+            "text": " l",
+            "probability": 0.9921875
+          },
+          {
+            "start": 69.76,
+            "end": 70.08,
+            "text": "'attente",
+            "probability": 0.9996744791666666
+          },
+          {
+            "start": 70.08,
+            "end": 70.26,
+            "text": " de",
+            "probability": 0.9833984375
+          },
+          {
+            "start": 70.26,
+            "end": 70.48,
+            "text": " 10",
+            "probability": 0.9931640625
+          },
+          {
+            "start": 70.48,
+            "end": 70.74,
+            "text": " minutes.",
+            "probability": 0.99169921875
+          }
+        ],
+        "original_source_ids": [
+          16
+        ]
+      },
+      {
+        "start": 71.08,
+        "end": 74.72,
+        "text": "Entre perçage et emballage, nous utilisons une file FIFO.",
+        "words": [
+          {
+            "start": 71.58348258706467,
+            "end": 71.74427860696517,
+            "text": " Entre",
+            "probability": 0.99755859375,
+            "asr_start": 71.08,
+            "asr_end": 71.62,
+            "alignment_score": -0.01695475047454238,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 71.84477611940298,
+            "end": 72.24676616915423,
+            "text": " perçage",
+            "probability": 0.98876953125,
+            "asr_start": 71.62,
+            "asr_end": 72.14,
+            "alignment_score": -0.8183365845553843,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.30706467661692,
+            "end": 72.34726368159204,
+            "text": " et",
+            "probability": 0.99951171875,
+            "asr_start": 72.14,
+            "asr_end": 72.3,
+            "alignment_score": -0.0013266073074191809,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 72.42766169154228,
+            "end": 72.88995024875621,
+            "text": " emballage,",
+            "probability": 0.9982096354166666,
+            "asr_start": 72.3,
+            "asr_end": 72.76,
+            "alignment_score": -0.047631488977155335,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.23164179104477,
+            "end": 73.35223880597015,
+            "text": " nous",
+            "probability": 0.99951171875,
+            "asr_start": 72.98,
+            "asr_end": 73.22,
+            "alignment_score": -0.006255896732909605,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.41253731343284,
+            "end": 73.83462686567164,
+            "text": " utilisons",
+            "probability": 0.998046875,
+            "asr_start": 73.22,
+            "asr_end": 73.72,
+            "alignment_score": -0.16149131992683075,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 73.955223880597,
+            "end": 74.03562189054726,
+            "text": " une",
+            "probability": 0.9970703125,
+            "asr_start": 73.72,
+            "asr_end": 73.94,
+            "alignment_score": -0.010073672397993505,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.1160199004975,
+            "end": 74.3371144278607,
+            "text": " file",
+            "probability": 0.98828125,
+            "asr_start": 73.94,
+            "asr_end": 74.16,
+            "alignment_score": -0.038662123784888536,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 74.47781094527363,
+            "end": 74.73910447761193,
+            "text": " FIFO.",
+            "probability": 0.9894205729166666,
+            "asr_start": 74.16,
+            "asr_end": 74.72,
+            "alignment_score": -0.4376357765868306,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 71.08,
+            "end": 71.62,
+            "text": " Entre",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 71.62,
+            "end": 72.14,
+            "text": " perçage",
+            "probability": 0.98876953125
+          },
+          {
+            "start": 72.14,
+            "end": 72.3,
+            "text": " et",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 72.3,
+            "end": 72.76,
+            "text": " emballage,",
+            "probability": 0.9982096354166666
+          },
+          {
+            "start": 72.98,
+            "end": 73.22,
+            "text": " nous",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 73.22,
+            "end": 73.72,
+            "text": " utilisons",
+            "probability": 0.998046875
+          },
+          {
+            "start": 73.72,
+            "end": 73.94,
+            "text": " une",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 73.94,
+            "end": 74.16,
+            "text": " file",
+            "probability": 0.98828125
+          },
+          {
+            "start": 74.16,
+            "end": 74.72,
+            "text": " FIFO.",
+            "probability": 0.9894205729166666
+          }
+        ],
+        "original_source_ids": [
+          17
+        ]
+      },
+      {
+        "start": 74.82,
+        "end": 81.04,
+        "text": "Pour les supports S29, le perçage prend 110 secondes, mais cette référence est hors périmètre.",
+        "words": [
+          {
+            "start": 75.34218181818183,
+            "end": 75.44248484848485,
+            "text": " Pour",
+            "probability": 0.9990234375,
+            "asr_start": 74.82,
+            "asr_end": 75.34,
+            "alignment_score": -0.08451330498792231,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.52272727272728,
+            "end": 75.60296969696971,
+            "text": " les",
+            "probability": 0.9970703125,
+            "asr_start": 75.34,
+            "asr_end": 75.5,
+            "alignment_score": -0.09464246562371652,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 75.64309090909092,
+            "end": 75.944,
+            "text": " supports",
+            "probability": 0.99462890625,
+            "asr_start": 75.5,
+            "asr_end": 75.74,
+            "alignment_score": -0.2699627616093494,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 76.18472727272727,
+            "end": 76.20478787878788,
+            "text": " S29,",
+            "probability": 0.78369140625,
+            "asr_start": 75.74,
+            "asr_end": 76.38,
+            "alignment_score": -1.456275463104248,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 77.14763636363637,
+            "end": 77.18775757575759,
+            "text": " le",
+            "probability": 0.99951171875,
+            "asr_start": 76.82,
+            "asr_end": 77.08,
+            "alignment_score": -0.0034082902129739523,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 77.2479393939394,
+            "end": 77.62909090909092,
+            "text": " perçage",
+            "probability": 0.9993489583333334,
+            "asr_start": 77.08,
+            "asr_end": 77.54,
+            "alignment_score": -0.7864334101988268,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 77.72939393939394,
+            "end": 77.88987878787879,
+            "text": " prend",
+            "probability": 0.998046875,
+            "asr_start": 77.54,
+            "asr_end": 77.8,
+            "alignment_score": -0.17593498846981676,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 77.88987878787879,
+            "end": 78.2,
+            "text": " 110",
+            "probability": 0.99755859375,
+            "asr_start": 77.8,
+            "asr_end": 78.2,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 78.41145454545455,
+            "end": 78.77254545454547,
+            "text": " secondes,",
+            "probability": 0.99951171875,
+            "asr_start": 78.2,
+            "asr_end": 78.78,
+            "alignment_score": -0.4660303903183376,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.2138787878788,
+            "end": 79.31418181818182,
+            "text": " mais",
+            "probability": 0.99951171875,
+            "asr_start": 78.78,
+            "asr_end": 79.22,
+            "alignment_score": -0.005578419892117381,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.5348484848485,
+            "end": 79.69533333333334,
+            "text": " cette",
+            "probability": 0.99853515625,
+            "asr_start": 79.22,
+            "asr_end": 79.56,
+            "alignment_score": -0.03326965560554527,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 79.73545454545454,
+            "end": 80.11660606060606,
+            "text": " référence",
+            "probability": 0.999755859375,
+            "asr_start": 79.56,
+            "asr_end": 80.02,
+            "alignment_score": -0.000636690791402038,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.23696969696971,
+            "end": 80.31721212121212,
+            "text": " est",
+            "probability": 0.99853515625,
+            "asr_start": 80.02,
+            "asr_end": 80.24,
+            "alignment_score": -0.026748219194511574,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.39745454545455,
+            "end": 80.51781818181819,
+            "text": " hors",
+            "probability": 0.9990234375,
+            "asr_start": 80.24,
+            "asr_end": 80.44,
+            "alignment_score": -0.3230270262429258,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 80.61812121212121,
+            "end": 81.09957575757576,
+            "text": " périmètre.",
+            "probability": 0.98681640625,
+            "asr_start": 80.44,
+            "asr_end": 81.04,
+            "alignment_score": -0.005507535372291588,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 74.82,
+            "end": 75.34,
+            "text": " Pour",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 75.34,
+            "end": 75.5,
+            "text": " les",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 75.5,
+            "end": 75.74,
+            "text": " supports",
+            "probability": 0.99462890625
+          },
+          {
+            "start": 75.74,
+            "end": 76.38,
+            "text": " S29,",
+            "probability": 0.78369140625
+          },
+          {
+            "start": 76.82,
+            "end": 77.08,
+            "text": " le",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 77.08,
+            "end": 77.54,
+            "text": " perçage",
+            "probability": 0.9993489583333334
+          },
+          {
+            "start": 77.54,
+            "end": 77.8,
+            "text": " prend",
+            "probability": 0.998046875
+          },
+          {
+            "start": 77.8,
+            "end": 78.2,
+            "text": " 110",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 78.2,
+            "end": 78.78,
+            "text": " secondes,",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 78.78,
+            "end": 79.22,
+            "text": " mais",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 79.22,
+            "end": 79.56,
+            "text": " cette",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 79.56,
+            "end": 80.02,
+            "text": " référence",
+            "probability": 0.999755859375
+          },
+          {
+            "start": 80.02,
+            "end": 80.24,
+            "text": " est",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 80.24,
+            "end": 80.44,
+            "text": " hors",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 80.44,
+            "end": 81.04,
+            "text": " périmètre.",
+            "probability": 0.98681640625
+          }
+        ],
+        "original_source_ids": [
+          18
+        ]
+      },
+      {
+        "start": 81.2,
+        "end": 84.08,
+        "text": "Je suis Karim, responsable de l'emballage.",
+        "words": [
+          {
+            "start": 81.60368098159509,
+            "end": 81.6439263803681,
+            "text": " Je",
+            "probability": 0.9677734375,
+            "asr_start": 81.2,
+            "asr_end": 81.52,
+            "alignment_score": -0.0005402877723099664,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 81.7244171779141,
+            "end": 81.84515337423313,
+            "text": " suis",
+            "probability": 0.99951171875,
+            "asr_start": 81.52,
+            "asr_end": 81.74,
+            "alignment_score": -0.02608295110258041,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 81.92564417177914,
+            "end": 82.2677300613497,
+            "text": " Karim,",
+            "probability": 0.976806640625,
+            "asr_start": 81.74,
+            "asr_end": 82.16,
+            "alignment_score": -0.6297454264014959,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 82.81104294478527,
+            "end": 83.37447852760737,
+            "text": " responsable",
+            "probability": 0.998779296875,
+            "asr_start": 82.32,
+            "asr_end": 83.34,
+            "alignment_score": -0.012538247608145784,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 83.53546012269939,
+            "end": 83.57570552147239,
+            "text": " de",
+            "probability": 0.99951171875,
+            "asr_start": 83.34,
+            "asr_end": 83.5,
+            "alignment_score": -0.0018920849543064833,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 83.6561963190184,
+            "end": 84.15926380368099,
+            "text": " l'emballage.",
+            "probability": 0.9989013671875,
+            "asr_start": 83.5,
+            "asr_end": 84.08,
+            "alignment_score": -0.01068474228377454,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 81.2,
+            "end": 81.52,
+            "text": " Je",
+            "probability": 0.9677734375
+          },
+          {
+            "start": 81.52,
+            "end": 81.74,
+            "text": " suis",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 81.74,
+            "end": 82.16,
+            "text": " Karim,",
+            "probability": 0.976806640625
+          },
+          {
+            "start": 82.32,
+            "end": 83.34,
+            "text": " responsable",
+            "probability": 0.998779296875
+          },
+          {
+            "start": 83.34,
+            "end": 83.5,
+            "text": " de",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 83.5,
+            "end": 83.56,
+            "text": " l",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 83.56,
+            "end": 84.08,
+            "text": "'emballage.",
+            "probability": 0.9989013671875
+          }
+        ],
+        "original_source_ids": [
+          19
+        ]
+      },
+      {
+        "start": 84.38,
+        "end": 86.32,
+        "text": "Notre cycle est de 30 secondes.",
+        "words": [
+          {
+            "start": 84.96672413793104,
+            "end": 85.14827586206897,
+            "text": " Notre",
+            "probability": 0.98583984375,
+            "asr_start": 84.38,
+            "asr_end": 84.94,
+            "alignment_score": -0.06408293433487415,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 85.2894827586207,
+            "end": 85.53155172413794,
+            "text": " cycle",
+            "probability": 0.9970703125,
+            "asr_start": 84.94,
+            "asr_end": 85.4,
+            "alignment_score": -0.2019387861713767,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 85.69293103448277,
+            "end": 85.77362068965517,
+            "text": " est",
+            "probability": 0.99755859375,
+            "asr_start": 85.4,
+            "asr_end": 85.66,
+            "alignment_score": -0.028403027293582756,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 85.83413793103449,
+            "end": 85.8946551724138,
+            "text": " de",
+            "probability": 0.9990234375,
+            "asr_start": 85.66,
+            "asr_end": 85.82,
+            "alignment_score": -0.05728254187852144,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 85.8946551724138,
+            "end": 86.06,
+            "text": " 30",
+            "probability": 0.98828125,
+            "asr_start": 85.82,
+            "asr_end": 86.06,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 86.06,
+            "end": 86.32,
+            "text": " secondes.",
+            "probability": 0.998291015625,
+            "asr_start": 86.06,
+            "asr_end": 86.32,
+            "alignment_score": -6.110398630466079,
+            "alignment_status": "conflict"
+          }
+        ],
+        "avg_logprob": -0.10194493184139679,
+        "no_speech_prob": 0.09625244140625,
+        "words_before_alignment": [
+          {
+            "start": 84.38,
+            "end": 84.94,
+            "text": " Notre",
+            "probability": 0.98583984375
+          },
+          {
+            "start": 84.94,
+            "end": 85.4,
+            "text": " cycle",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 85.4,
+            "end": 85.66,
+            "text": " est",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 85.66,
+            "end": 85.82,
+            "text": " de",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 85.82,
+            "end": 86.06,
+            "text": " 30",
+            "probability": 0.98828125
+          },
+          {
+            "start": 86.06,
+            "end": 86.32,
+            "text": " secondes.",
+            "probability": 0.998291015625
+          }
+        ],
+        "original_source_ids": [
+          20
+        ]
+      },
+      {
+        "start": 86.34,
+        "end": 89.52,
+        "text": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+        "words": [
+          {
+            "start": 86.34,
+            "end": 86.42,
+            "text": " Le",
+            "probability": 0.0005908012390136719,
+            "asr_start": 86.34,
+            "asr_end": 86.42,
+            "alignment_score": -2.421878457069397,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " stock",
+            "probability": 0.0067596435546875,
+            "asr_start": 86.42,
+            "asr_end": 86.42,
+            "alignment_score": -5.107601642608643,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " est",
+            "probability": 0.0672607421875,
+            "asr_start": 86.42,
+            "asr_end": 86.42,
+            "alignment_score": -2.979120969772339,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 86.4014606741573,
+            "end": 86.44168539325842,
+            "text": " de",
+            "probability": 0.04241943359375,
+            "asr_start": 86.42,
+            "asr_end": 86.42,
+            "alignment_score": -4.872816801071167,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " 24",
+            "probability": 0.2320556640625,
+            "asr_start": 86.42,
+            "asr_end": 86.42,
+            "alignment_status": "unsupported"
+          },
+          {
+            "start": 86.46179775280899,
+            "end": 86.70314606741573,
+            "text": " secondes",
+            "probability": 0.947265625,
+            "asr_start": 86.42,
+            "asr_end": 86.58,
+            "alignment_score": -1.025791049702093,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 86.74337078651685,
+            "end": 86.84393258426967,
+            "text": " par",
+            "probability": 0.974609375,
+            "asr_start": 86.58,
+            "asr_end": 86.66,
+            "alignment_score": -0.09854502432669203,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 86.90426966292135,
+            "end": 87.18584269662921,
+            "text": " pièce,",
+            "probability": 0.99560546875,
+            "asr_start": 86.66,
+            "asr_end": 87.04,
+            "alignment_score": -0.008143640725756995,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 87.60820224719102,
+            "end": 88.05067415730338,
+            "text": " dont",
+            "probability": 0.98779296875,
+            "asr_start": 87.24,
+            "asr_end": 87.62,
+            "alignment_score": -0.3216011130134575,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 88.05067415730338,
+            "end": 88.05067415730338,
+            "text": " 24",
+            "probability": 0.99755859375,
+            "asr_start": 87.62,
+            "asr_end": 88.04,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 88.43280898876405,
+            "end": 88.73449438202248,
+            "text": " secondes",
+            "probability": 0.9970703125,
+            "asr_start": 88.04,
+            "asr_end": 88.72,
+            "alignment_score": -0.010677386468159966,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 88.81494382022473,
+            "end": 88.85516853932585,
+            "text": " de",
+            "probability": 0.998046875,
+            "asr_start": 88.72,
+            "asr_end": 88.78,
+            "alignment_score": -0.053507283329963684,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 88.95573033707865,
+            "end": 89.17696629213484,
+            "text": " valeur",
+            "probability": 0.88427734375,
+            "asr_start": 88.78,
+            "asr_end": 88.98,
+            "alignment_score": -0.019539186423571664,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 89.25741573033707,
+            "end": 89.57921348314606,
+            "text": " ajoutée.",
+            "probability": 0.9949544270833334,
+            "asr_start": 88.98,
+            "asr_end": 89.52,
+            "alignment_score": -0.01698438920720946,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 86.34,
+            "end": 86.42,
+            "text": " Le",
+            "probability": 0.0005908012390136719
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " stock",
+            "probability": 0.0067596435546875
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " est",
+            "probability": 0.0672607421875
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " de",
+            "probability": 0.04241943359375
+          },
+          {
+            "start": 86.42,
+            "end": 86.42,
+            "text": " 24",
+            "probability": 0.2320556640625
+          },
+          {
+            "start": 86.42,
+            "end": 86.58,
+            "text": " secondes",
+            "probability": 0.947265625
+          },
+          {
+            "start": 86.58,
+            "end": 86.66,
+            "text": " par",
+            "probability": 0.974609375
+          },
+          {
+            "start": 86.66,
+            "end": 87.04,
+            "text": " pièce,",
+            "probability": 0.99560546875
+          },
+          {
+            "start": 87.24,
+            "end": 87.62,
+            "text": " dont",
+            "probability": 0.98779296875
+          },
+          {
+            "start": 87.62,
+            "end": 88.04,
+            "text": " 24",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 88.04,
+            "end": 88.72,
+            "text": " secondes",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 88.72,
+            "end": 88.78,
+            "text": " de",
+            "probability": 0.998046875
+          },
+          {
+            "start": 88.78,
+            "end": 88.98,
+            "text": " valeur",
+            "probability": 0.88427734375
+          },
+          {
+            "start": 88.98,
+            "end": 89.52,
+            "text": " ajoutée.",
+            "probability": 0.9949544270833334
+          }
+        ],
+        "original_source_ids": [
+          21
+        ]
+      },
+      {
+        "start": 89.76,
+        "end": 94.68,
+        "text": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+        "words": [
+          {
+            "start": 90.38309433962264,
+            "end": 90.54369811320755,
+            "text": " Avant",
+            "probability": 0.98974609375,
+            "asr_start": 89.76,
+            "asr_end": 90.42,
+            "alignment_score": -0.009620716143399478,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 90.60392452830189,
+            "end": 91.10581132075473,
+            "text": " l'emballage,",
+            "probability": 0.9990234375,
+            "asr_start": 90.42,
+            "asr_end": 91.12,
+            "alignment_score": -0.6044636439532042,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 91.46716981132076,
+            "end": 91.58762264150944,
+            "text": " nous",
+            "probability": 0.99951171875,
+            "asr_start": 91.18,
+            "asr_end": 91.44,
+            "alignment_score": -0.00032775661566120107,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 91.688,
+            "end": 91.86867924528302,
+            "text": " avons",
+            "probability": 0.998046875,
+            "asr_start": 91.44,
+            "asr_end": 91.72,
+            "alignment_score": -0.0008195866685127839,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 91.86867924528302,
+            "end": 92.14,
+            "text": " 0",
+            "probability": 0.53955078125,
+            "asr_start": 91.72,
+            "asr_end": 92.14,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 92.43079245283019,
+            "end": 92.67169811320755,
+            "text": " pièce",
+            "probability": 0.93408203125,
+            "asr_start": 92.14,
+            "asr_end": 92.54,
+            "alignment_score": -0.12237665611319244,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 92.752,
+            "end": 92.81222641509434,
+            "text": " en",
+            "probability": 0.99560546875,
+            "asr_start": 92.54,
+            "asr_end": 92.72,
+            "alignment_score": -0.018898663111031055,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 92.8925283018868,
+            "end": 93.17358490566038,
+            "text": " stock",
+            "probability": 0.99658203125,
+            "asr_start": 92.72,
+            "asr_end": 93.0,
+            "alignment_score": -0.05896751657128334,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 93.41449056603774,
+            "end": 93.47471698113208,
+            "text": " et",
+            "probability": 0.98828125,
+            "asr_start": 93.0,
+            "asr_end": 93.44,
+            "alignment_score": -0.017627367633394897,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 93.47471698113208,
+            "end": 93.7,
+            "text": " 0",
+            "probability": 0.9833984375,
+            "asr_start": 93.44,
+            "asr_end": 93.7,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 93.95652830188679,
+            "end": 94.23758490566038,
+            "text": " minute",
+            "probability": 0.78466796875,
+            "asr_start": 93.7,
+            "asr_end": 94.02,
+            "alignment_score": -0.5040995766952013,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 94.31788679245284,
+            "end": 94.65916981132075,
+            "text": " d'attente.",
+            "probability": 0.99462890625,
+            "asr_start": 94.02,
+            "asr_end": 94.68,
+            "alignment_score": -0.040451477630995214,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 89.76,
+            "end": 90.42,
+            "text": " Avant",
+            "probability": 0.98974609375
+          },
+          {
+            "start": 90.42,
+            "end": 90.56,
+            "text": " l",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 90.56,
+            "end": 91.12,
+            "text": "'emballage,",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 91.18,
+            "end": 91.44,
+            "text": " nous",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 91.44,
+            "end": 91.72,
+            "text": " avons",
+            "probability": 0.998046875
+          },
+          {
+            "start": 91.72,
+            "end": 92.14,
+            "text": " 0",
+            "probability": 0.53955078125
+          },
+          {
+            "start": 92.14,
+            "end": 92.54,
+            "text": " pièce",
+            "probability": 0.93408203125
+          },
+          {
+            "start": 92.54,
+            "end": 92.72,
+            "text": " en",
+            "probability": 0.99560546875
+          },
+          {
+            "start": 92.72,
+            "end": 93.0,
+            "text": " stock",
+            "probability": 0.99658203125
+          },
+          {
+            "start": 93.0,
+            "end": 93.44,
+            "text": " et",
+            "probability": 0.98828125
+          },
+          {
+            "start": 93.44,
+            "end": 93.7,
+            "text": " 0",
+            "probability": 0.9833984375
+          },
+          {
+            "start": 93.7,
+            "end": 94.02,
+            "text": " minute",
+            "probability": 0.78466796875
+          },
+          {
+            "start": 94.02,
+            "end": 94.22,
+            "text": " d",
+            "probability": 0.99462890625
+          },
+          {
+            "start": 94.22,
+            "end": 94.68,
+            "text": "'attente.",
+            "probability": 0.9970703125
+          }
+        ],
+        "original_source_ids": [
+          22
+        ]
+      },
+      {
+        "start": 94.74,
+        "end": 97.24,
+        "text": "Ce sont des zéros réellement observés.",
+        "words": [
+          {
+            "start": 95.2851388888889,
+            "end": 95.34555555555556,
+            "text": " Ce",
+            "probability": 0.99267578125,
+            "asr_start": 94.74,
+            "asr_end": 95.22,
+            "alignment_score": -0.016937061212956905,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.40597222222223,
+            "end": 95.52680555555555,
+            "text": " sont",
+            "probability": 0.99951171875,
+            "asr_start": 95.22,
+            "asr_end": 95.42,
+            "alignment_score": -0.0027340164815541357,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.62750000000001,
+            "end": 95.70805555555556,
+            "text": " des",
+            "probability": 0.9951171875,
+            "asr_start": 95.42,
+            "asr_end": 95.6,
+            "alignment_score": -0.003686973825097084,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 95.74833333333333,
+            "end": 96.05041666666668,
+            "text": " zéros",
+            "probability": 0.97412109375,
+            "asr_start": 95.6,
+            "asr_end": 95.92,
+            "alignment_score": -0.44782719742506744,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.33236111111111,
+            "end": 96.7351388888889,
+            "text": " réellement",
+            "probability": 0.9982096354166666,
+            "asr_start": 95.92,
+            "asr_end": 96.64,
+            "alignment_score": -0.014492975712346378,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 96.85597222222223,
+            "end": 97.2788888888889,
+            "text": " observés.",
+            "probability": 0.945068359375,
+            "asr_start": 96.64,
+            "asr_end": 97.24,
+            "alignment_score": -0.037637546251062304,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 94.74,
+            "end": 95.22,
+            "text": " Ce",
+            "probability": 0.99267578125
+          },
+          {
+            "start": 95.22,
+            "end": 95.42,
+            "text": " sont",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 95.42,
+            "end": 95.6,
+            "text": " des",
+            "probability": 0.9951171875
+          },
+          {
+            "start": 95.6,
+            "end": 95.92,
+            "text": " zéros",
+            "probability": 0.97412109375
+          },
+          {
+            "start": 95.92,
+            "end": 96.64,
+            "text": " réellement",
+            "probability": 0.9982096354166666
+          },
+          {
+            "start": 96.64,
+            "end": 97.24,
+            "text": " observés.",
+            "probability": 0.945068359375
+          }
+        ],
+        "original_source_ids": [
+          23
+        ]
+      },
+      {
+        "start": 97.44,
+        "end": 102.72,
+        "text": "Après l'emballage, 20 pièces terminées attendent l'expédition pendant 35 minutes.",
+        "words": [
+          {
+            "start": 98.00268551236749,
+            "end": 98.20339222614841,
+            "text": " Après",
+            "probability": 0.9951171875,
+            "asr_start": 97.44,
+            "asr_end": 98.06,
+            "alignment_score": -0.03286029931623489,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 98.28367491166077,
+            "end": 98.76537102473497,
+            "text": " l'emballage,",
+            "probability": 0.9990234375,
+            "asr_start": 98.06,
+            "asr_end": 98.8,
+            "alignment_score": -0.04763630638190079,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 98.86,
+            "end": 99.3,
+            "text": " 20",
+            "probability": 0.990234375,
+            "asr_start": 98.86,
+            "asr_end": 99.3,
+            "alignment_status": "unsupported"
+          },
+          {
+            "start": 99.54812720848057,
+            "end": 99.78897526501767,
+            "text": " pièces",
+            "probability": 0.99267578125,
+            "asr_start": 99.3,
+            "asr_end": 99.7,
+            "alignment_score": -0.012749090150464326,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 99.86925795053003,
+            "end": 100.27067137809186,
+            "text": " terminées",
+            "probability": 0.991455078125,
+            "asr_start": 99.7,
+            "asr_end": 100.28,
+            "alignment_score": -0.20209801676295078,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 100.53159010600706,
+            "end": 100.87279151943463,
+            "text": " attendent",
+            "probability": 0.997314453125,
+            "asr_start": 100.28,
+            "asr_end": 100.8,
+            "alignment_score": -0.04806980966693825,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 100.91293286219081,
+            "end": 101.47491166077738,
+            "text": " l'expédition",
+            "probability": 0.99853515625,
+            "asr_start": 100.8,
+            "asr_end": 101.32,
+            "alignment_score": -0.07443068352718414,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.6555477031802,
+            "end": 101.9365371024735,
+            "text": " pendant",
+            "probability": 0.9990234375,
+            "asr_start": 101.32,
+            "asr_end": 101.74,
+            "alignment_score": -0.0011326327366987243,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 101.9365371024735,
+            "end": 102.2,
+            "text": " 35",
+            "probability": 0.998046875,
+            "asr_start": 101.74,
+            "asr_end": 102.2,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 102.2,
+            "end": 102.72,
+            "text": " minutes.",
+            "probability": 0.97509765625,
+            "asr_start": 102.2,
+            "asr_end": 102.72,
+            "alignment_score": -2.361819030152609,
+            "alignment_status": "conflict"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 97.44,
+            "end": 98.06,
+            "text": " Après",
+            "probability": 0.9951171875
+          },
+          {
+            "start": 98.06,
+            "end": 98.24,
+            "text": " l",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 98.24,
+            "end": 98.8,
+            "text": "'emballage,",
+            "probability": 0.9993896484375
+          },
+          {
+            "start": 98.86,
+            "end": 99.3,
+            "text": " 20",
+            "probability": 0.990234375
+          },
+          {
+            "start": 99.3,
+            "end": 99.7,
+            "text": " pièces",
+            "probability": 0.99267578125
+          },
+          {
+            "start": 99.7,
+            "end": 100.28,
+            "text": " terminées",
+            "probability": 0.991455078125
+          },
+          {
+            "start": 100.28,
+            "end": 100.8,
+            "text": " attendent",
+            "probability": 0.997314453125
+          },
+          {
+            "start": 100.8,
+            "end": 100.84,
+            "text": " l",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 100.84,
+            "end": 101.32,
+            "text": "'expédition",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 101.32,
+            "end": 101.74,
+            "text": " pendant",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 101.74,
+            "end": 102.2,
+            "text": " 35",
+            "probability": 0.998046875
+          },
+          {
+            "start": 102.2,
+            "end": 102.72,
+            "text": " minutes.",
+            "probability": 0.97509765625
+          }
+        ],
+        "original_source_ids": [
+          24
+        ]
+      },
+      {
+        "start": 103.06,
+        "end": 106.02,
+        "text": "Ces valeurs concernent bien la sortie de l'emballage.",
+        "words": [
+          {
+            "start": 103.58431137724551,
+            "end": 103.68491017964072,
+            "text": " Ces",
+            "probability": 0.99365234375,
+            "asr_start": 103.06,
+            "asr_end": 103.52,
+            "alignment_score": -0.12799812149023637,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 103.7251497005988,
+            "end": 103.98670658682634,
+            "text": " valeurs",
+            "probability": 0.998779296875,
+            "asr_start": 103.52,
+            "asr_end": 103.9,
+            "alignment_score": -0.11881234870400346,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 104.14766467065868,
+            "end": 104.57017964071856,
+            "text": " concernent",
+            "probability": 0.998779296875,
+            "asr_start": 103.9,
+            "asr_end": 104.5,
+            "alignment_score": -0.03681793236755766,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 104.73113772455089,
+            "end": 104.87197604790418,
+            "text": " bien",
+            "probability": 0.99462890625,
+            "asr_start": 104.5,
+            "asr_end": 104.78,
+            "alignment_score": -0.021533676976105198,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 105.05305389221557,
+            "end": 105.09329341317365,
+            "text": " la",
+            "probability": 0.99853515625,
+            "asr_start": 104.78,
+            "asr_end": 105.0,
+            "alignment_score": -0.0014539854601025581,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 105.17377245508982,
+            "end": 105.43532934131737,
+            "text": " sortie",
+            "probability": 0.99853515625,
+            "asr_start": 105.0,
+            "asr_end": 105.28,
+            "alignment_score": -0.001363853949442273,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 105.49568862275449,
+            "end": 105.53592814371257,
+            "text": " de",
+            "probability": 0.99853515625,
+            "asr_start": 105.28,
+            "asr_end": 105.46,
+            "alignment_score": -0.000611295661656186,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 105.5962874251497,
+            "end": 106.0791616766467,
+            "text": " l'emballage.",
+            "probability": 0.99951171875,
+            "asr_start": 105.46,
+            "asr_end": 106.02,
+            "alignment_score": -0.030393511534202843,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 103.06,
+            "end": 103.52,
+            "text": " Ces",
+            "probability": 0.99365234375
+          },
+          {
+            "start": 103.52,
+            "end": 103.9,
+            "text": " valeurs",
+            "probability": 0.998779296875
+          },
+          {
+            "start": 103.9,
+            "end": 104.5,
+            "text": " concernent",
+            "probability": 0.998779296875
+          },
+          {
+            "start": 104.5,
+            "end": 104.78,
+            "text": " bien",
+            "probability": 0.99462890625
+          },
+          {
+            "start": 104.78,
+            "end": 105.0,
+            "text": " la",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 105.0,
+            "end": 105.28,
+            "text": " sortie",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 105.28,
+            "end": 105.46,
+            "text": " de",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 105.46,
+            "end": 105.54,
+            "text": " l",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 105.54,
+            "end": 106.02,
+            "text": "'emballage.",
+            "probability": 0.9996337890625
+          }
+        ],
+        "original_source_ids": [
+          25
+        ]
+      },
+      {
+        "start": 106.24,
+        "end": 106.74,
+        "text": "Merci.",
+        "words": [
+          {
+            "start": 106.63318181818182,
+            "end": 106.87863636363637,
+            "text": " Merci.",
+            "probability": 0.8369140625,
+            "asr_start": 106.24,
+            "asr_end": 106.74,
+            "alignment_score": -2.2210511445999144,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 106.24,
+            "end": 106.74,
+            "text": " Merci.",
+            "probability": 0.8369140625
+          }
+        ],
+        "original_source_ids": [
+          26
+        ]
+      },
+      {
+        "start": 106.96,
+        "end": 113.24,
+        "text": "Nous retenons les données actuelles des S28 avec un cycle de perçage corrigé à 72 secondes.",
+        "words": [
+          {
+            "start": 107.48216216216217,
+            "end": 107.58246246246247,
+            "text": " Nous",
+            "probability": 0.99365234375,
+            "asr_start": 106.96,
+            "asr_end": 107.48,
+            "alignment_score": -0.03271525108721107,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 107.64264264264264,
+            "end": 107.9636036036036,
+            "text": " retenons",
+            "probability": 0.9998372395833334,
+            "asr_start": 107.48,
+            "asr_end": 107.9,
+            "alignment_score": -0.016194914293009788,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 108.0639039039039,
+            "end": 108.14414414414415,
+            "text": " les",
+            "probability": 0.998046875,
+            "asr_start": 107.9,
+            "asr_end": 108.04,
+            "alignment_score": -0.07678440512002756,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 108.18426426426427,
+            "end": 108.40492492492493,
+            "text": " données",
+            "probability": 0.99755859375,
+            "asr_start": 108.04,
+            "asr_end": 108.24,
+            "alignment_score": -0.005743079332335453,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 108.46510510510511,
+            "end": 108.90642642642644,
+            "text": " actuelles",
+            "probability": 0.9972330729166666,
+            "asr_start": 108.24,
+            "asr_end": 108.88,
+            "alignment_score": -0.07640454250859977,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 108.98666666666668,
+            "end": 109.06690690690691,
+            "text": " des",
+            "probability": 0.9912109375,
+            "asr_start": 108.88,
+            "asr_end": 108.98,
+            "alignment_score": -0.040331125569840275,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 109.26750750750752,
+            "end": 109.28756756756758,
+            "text": " S28",
+            "probability": 0.57452392578125,
+            "asr_start": 108.98,
+            "asr_end": 109.48,
+            "alignment_score": -0.5144820809364319,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.13009009009009,
+            "end": 110.27051051051052,
+            "text": " avec",
+            "probability": 0.84716796875,
+            "asr_start": 109.48,
+            "asr_end": 110.1,
+            "alignment_score": -0.02771403221413493,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.41093093093093,
+            "end": 110.45105105105105,
+            "text": " un",
+            "probability": 0.99853515625,
+            "asr_start": 110.1,
+            "asr_end": 110.32,
+            "alignment_score": -2.6071472465991974,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.5312912912913,
+            "end": 110.73189189189189,
+            "text": " cycle",
+            "probability": 0.9970703125,
+            "asr_start": 110.32,
+            "asr_end": 110.6,
+            "alignment_score": -0.5398112698574551,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.8321921921922,
+            "end": 110.89237237237238,
+            "text": " de",
+            "probability": 0.9990234375,
+            "asr_start": 110.6,
+            "asr_end": 110.78,
+            "alignment_score": -0.0030018434626981616,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 110.95255255255256,
+            "end": 111.37381381381383,
+            "text": " perçage",
+            "probability": 0.9873046875,
+            "asr_start": 110.78,
+            "asr_end": 111.26,
+            "alignment_score": -0.8012772174676813,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 111.49417417417418,
+            "end": 111.85525525525526,
+            "text": " corrigé",
+            "probability": 0.9952799479166666,
+            "asr_start": 111.26,
+            "asr_end": 111.84,
+            "alignment_score": -0.0038544308876485695,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 112.09597597597597,
+            "end": 112.11603603603604,
+            "text": " à",
+            "probability": 0.998046875,
+            "asr_start": 111.84,
+            "asr_end": 112.02,
+            "alignment_score": -0.007643855642527342,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 112.11603603603604,
+            "end": 112.46,
+            "text": " 72",
+            "probability": 0.99755859375,
+            "asr_start": 112.02,
+            "asr_end": 112.46,
+            "alignment_status": "conflict"
+          },
+          {
+            "start": 112.46,
+            "end": 113.24,
+            "text": " secondes.",
+            "probability": 0.9951171875,
+            "asr_start": 112.46,
+            "asr_end": 113.24,
+            "alignment_score": -0.034363381477305666,
+            "alignment_status": "conflict"
+          }
+        ],
+        "avg_logprob": -0.3233695745036222,
+        "no_speech_prob": 0.01342010498046875,
+        "words_before_alignment": [
+          {
+            "start": 106.96,
+            "end": 107.48,
+            "text": " Nous",
+            "probability": 0.99365234375
+          },
+          {
+            "start": 107.48,
+            "end": 107.9,
+            "text": " retenons",
+            "probability": 0.9998372395833334
+          },
+          {
+            "start": 107.9,
+            "end": 108.04,
+            "text": " les",
+            "probability": 0.998046875
+          },
+          {
+            "start": 108.04,
+            "end": 108.24,
+            "text": " données",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 108.24,
+            "end": 108.88,
+            "text": " actuelles",
+            "probability": 0.9972330729166666
+          },
+          {
+            "start": 108.88,
+            "end": 108.98,
+            "text": " des",
+            "probability": 0.9912109375
+          },
+          {
+            "start": 108.98,
+            "end": 109.48,
+            "text": " S28",
+            "probability": 0.57452392578125
+          },
+          {
+            "start": 109.48,
+            "end": 110.1,
+            "text": " avec",
+            "probability": 0.84716796875
+          },
+          {
+            "start": 110.1,
+            "end": 110.32,
+            "text": " un",
+            "probability": 0.99853515625
+          },
+          {
+            "start": 110.32,
+            "end": 110.6,
+            "text": " cycle",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 110.6,
+            "end": 110.78,
+            "text": " de",
+            "probability": 0.9990234375
+          },
+          {
+            "start": 110.78,
+            "end": 111.26,
+            "text": " perçage",
+            "probability": 0.9873046875
+          },
+          {
+            "start": 111.26,
+            "end": 111.84,
+            "text": " corrigé",
+            "probability": 0.9952799479166666
+          },
+          {
+            "start": 111.84,
+            "end": 112.02,
+            "text": " à",
+            "probability": 0.998046875
+          },
+          {
+            "start": 112.02,
+            "end": 112.46,
+            "text": " 72",
+            "probability": 0.99755859375
+          },
+          {
+            "start": 112.46,
+            "end": 113.24,
+            "text": " secondes.",
+            "probability": 0.9951171875
+          }
+        ],
+        "original_source_ids": [
+          27
+        ]
+      },
+      {
+        "start": 113.24,
+        "end": 117.44,
+        "text": "L'objectif futur et les données des S29 doivent rester séparées.",
+        "words": [
+          {
+            "start": 113.84349344978166,
+            "end": 114.22515283842796,
+            "text": " L'objectif",
+            "probability": 0.970703125,
+            "asr_start": 113.24,
+            "asr_end": 114.2,
+            "alignment_score": -0.0015367568218304466,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 114.3456768558952,
+            "end": 114.6871615720524,
+            "text": " futur",
+            "probability": 0.998046875,
+            "asr_start": 114.2,
+            "asr_end": 114.5,
+            "alignment_score": -0.013121770508587361,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 114.84786026200874,
+            "end": 114.92820960698691,
+            "text": " et",
+            "probability": 0.98828125,
+            "asr_start": 114.5,
+            "asr_end": 114.84,
+            "alignment_score": -0.2479974329471588,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 114.98847161572053,
+            "end": 115.08890829694323,
+            "text": " les",
+            "probability": 1.0,
+            "asr_start": 114.84,
+            "asr_end": 114.96,
+            "alignment_score": -0.12835447172013423,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 115.12908296943232,
+            "end": 115.37013100436681,
+            "text": " données",
+            "probability": 1.0,
+            "asr_start": 114.96,
+            "asr_end": 115.26,
+            "alignment_score": -0.02065945140618299,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 115.45048034934499,
+            "end": 115.53082969432315,
+            "text": " des",
+            "probability": 0.9970703125,
+            "asr_start": 115.26,
+            "asr_end": 115.42,
+            "alignment_score": -0.09304983277494709,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 115.69152838427948,
+            "end": 115.71161572052402,
+            "text": " S29",
+            "probability": 0.6483154296875,
+            "asr_start": 115.42,
+            "asr_end": 115.88,
+            "alignment_score": -0.8949066996574402,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 116.4749344978166,
+            "end": 116.69589519650656,
+            "text": " doivent",
+            "probability": 0.99951171875,
+            "asr_start": 115.88,
+            "asr_end": 116.48,
+            "alignment_score": -0.040316225983718014,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 116.77624454148472,
+            "end": 117.01729257641922,
+            "text": " rester",
+            "probability": 1.0,
+            "asr_start": 116.48,
+            "asr_end": 116.86,
+            "alignment_score": -0.010555625051589837,
+            "alignment_status": "aligned"
+          },
+          {
+            "start": 117.09764192139738,
+            "end": 117.45921397379914,
+            "text": " séparées.",
+            "probability": 0.8203125,
+            "asr_start": 116.86,
+            "asr_end": 117.44,
+            "alignment_score": -0.23397657586974674,
+            "alignment_status": "aligned"
+          }
+        ],
+        "avg_logprob": -0.3544034090909091,
+        "no_speech_prob": 0.0012941360473632812,
+        "words_before_alignment": [
+          {
+            "start": 113.24,
+            "end": 113.76,
+            "text": " L",
+            "probability": 0.970703125
+          },
+          {
+            "start": 113.76,
+            "end": 114.2,
+            "text": "'objectif",
+            "probability": 1.0
+          },
+          {
+            "start": 114.2,
+            "end": 114.5,
+            "text": " futur",
+            "probability": 0.998046875
+          },
+          {
+            "start": 114.5,
+            "end": 114.84,
+            "text": " et",
+            "probability": 0.98828125
+          },
+          {
+            "start": 114.84,
+            "end": 114.96,
+            "text": " les",
+            "probability": 1.0
+          },
+          {
+            "start": 114.96,
+            "end": 115.26,
+            "text": " données",
+            "probability": 1.0
+          },
+          {
+            "start": 115.26,
+            "end": 115.42,
+            "text": " des",
+            "probability": 0.9970703125
+          },
+          {
+            "start": 115.42,
+            "end": 115.88,
+            "text": " S29",
+            "probability": 0.6483154296875
+          },
+          {
+            "start": 115.88,
+            "end": 116.48,
+            "text": " doivent",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 116.48,
+            "end": 116.86,
+            "text": " rester",
+            "probability": 1.0
+          },
+          {
+            "start": 116.86,
+            "end": 117.44,
+            "text": " séparées.",
+            "probability": 0.8203125
+          }
+        ],
+        "original_source_ids": [
+          28
+        ]
+      },
+      {
+        "start": 117.52,
+        "end": 117.68,
+        "text": "Sous-titrage Société Radio-Canada",
+        "words": [
+          {
+            "start": 117.52,
+            "end": 117.68,
+            "text": " Sous-titrage",
+            "probability": 0.883544921875,
+            "asr_start": 117.52,
+            "asr_end": 117.68,
+            "alignment_status": "failed"
+          },
+          {
+            "start": 117.68,
+            "end": 117.68,
+            "text": " Société",
+            "probability": 0.95068359375,
+            "asr_start": 117.68,
+            "asr_end": 117.68,
+            "alignment_status": "failed"
+          },
+          {
+            "start": 117.68,
+            "end": 117.68,
+            "text": " Radio-Canada",
+            "probability": 0.99951171875,
+            "asr_start": 117.68,
+            "asr_end": 117.68,
+            "alignment_status": "failed"
+          }
+        ],
+        "avg_logprob": -0.3544034090909091,
+        "no_speech_prob": 0.0012941360473632812,
+        "words_before_alignment": [
+          {
+            "start": 117.52,
+            "end": 117.68,
+            "text": " Sous",
+            "probability": 0.883544921875
+          },
+          {
+            "start": 117.68,
+            "end": 117.68,
+            "text": "-titrage",
+            "probability": 0.9998372395833334
+          },
+          {
+            "start": 117.68,
+            "end": 117.68,
+            "text": " Société",
+            "probability": 0.95068359375
+          },
+          {
+            "start": 117.68,
+            "end": 117.68,
+            "text": " Radio",
+            "probability": 0.99951171875
+          },
+          {
+            "start": 117.68,
+            "end": 117.68,
+            "text": "-Canada",
+            "probability": 1.0
+          }
+        ],
+        "original_source_ids": [
+          29
+        ]
+      }
+    ]
+  },
+  "facts": [
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "Le cycle actuel est de 48 secondes par pièce",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 48
+    },
+    {
+      "champ": "va_s",
+      "etape": "découpe",
+      "preuve": "Le cycle actuel est de 48 secondes par pièce, dont 36 secondes de valeur ajoutée.",
+      "sources": [
+        9
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 36
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "découpe",
+      "preuve": "Avant la découpe, nous avons 1 attente de 20 minutes.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 20
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "découpe",
+      "preuve": "Avant la découpe, nous avons 30 pièces en stock",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 30
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "découpe",
+      "preuve": "La demande est de 150 pièces par jour.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 150
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "découpe",
+      "preuve": "Nous disposons de 450 minutes nettes de production par jour, poses déjà retirées.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 450
+    },
+    {
+      "champ": "acteur",
+      "etape": "découpe",
+      "preuve": "Je suis Youssef, responsable de la découpe.",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Youssef"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "découpe",
+      "preuve": "Notre fournisseur est Acier Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Acier Sud"
+    },
+    {
+      "champ": "client",
+      "etape": "découpe",
+      "preuve": "Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Meka Atlas"
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Le parcours comprend 3 étapes. Découpe, perçage, puis emballage.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "découpe -> perçage -> emballage"
+    },
+    {
+      "champ": "information",
+      "etape": "Meka Atlas",
+      "preuve": "Meka Atlas envoie sa commande chaque matin au service ordonnancement.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Meka Atlas envoie sa commande chaque matin au service ordonnancement"
+    },
+    {
+      "champ": "information",
+      "etape": "service ordonnancement",
+      "preuve": "L'ordonnancement transmet ensuite 1 programme quotidien à la découpe.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "L'ordonnancement transmet ensuite 1 programme quotidien à la découpe"
+    },
+    {
+      "champ": "retouche",
+      "etape": "découpe",
+      "preuve": "Aucune information sur une boucle de retouche.",
+      "sources": [
+        3
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "Nous souhaitons atteindre 1 cycle de 40 secondes l'année prochaine, mais la mesure actuelle reste 48 secondes.",
+      "sources": [
+        12
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 48
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "J'avais annoncé 1 cycle de 80 secondes. Je corrige.",
+      "sources": [
+        14
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 72
+    },
+    {
+      "champ": "va_s",
+      "etape": "perçage",
+      "preuve": "Le cycle actuel est de 72 secondes par pièce, dont 54 secondes de valeur ajoutée.",
+      "sources": [
+        15
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 54
+    },
+    {
+      "champ": "transfert",
+      "etape": "découpe",
+      "preuve": "Le transfert entre découpe et perçage est poussé.",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "poussé",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "acteur",
+      "etape": "perçage",
+      "preuve": "Je suis Salma, responsable du perçage.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Salma"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "Pour les supports S29, le perçage prend 110 secondes, mais cette référence est hors périmètre.",
+      "sources": [
+        18
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 110
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "emballage",
+      "preuve": "Notre cycle est de 30 secondes.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "perçage",
+      "preuve": "Avant le perçage, l'attente de 10 minutes.",
+      "sources": [
+        16
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 10
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "perçage",
+      "preuve": "Avant le perçage, le stock est de 15 pièces",
+      "sources": [
+        16
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 15
+    },
+    {
+      "champ": "transfert",
+      "etape": "perçage",
+      "preuve": "Entre perçage et emballage, nous utilisons 1 file FIFO.",
+      "sources": [
+        17
+      ],
+      "statut": "actuel",
+      "unite": "FIFO",
+      "valeur": "1 file FIFO"
+    },
+    {
+      "champ": "va_s",
+      "etape": "emballage",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 24
+    },
+    {
+      "champ": "acteur",
+      "etape": "emballage",
+      "preuve": "Je suis Karim, responsable de l'emballage.",
+      "sources": [
+        19
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Karim"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "Aucune demande par jour mentionnée.",
+      "sources": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Aucune information sur les minutes disponibles par jour.",
+      "sources": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "sortie",
+      "preuve": "Notre fournisseur est Acier Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Acier Sud"
+    },
+    {
+      "champ": "client",
+      "etape": "sortie",
+      "preuve": "Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Meka Atlas"
+    },
+    {
+      "champ": "retouche",
+      "etape": "perçage",
+      "preuve": "Pour les supports S29, le perçage prend 110 secondes, mais cette référence est hors périmètre.",
+      "sources": [
+        18
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Cette référence est hors périmètre"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "production",
+      "preuve": "Notre cycle est de 30 secondes.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "va_s",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 24
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "production",
+      "preuve": "Notre fournisseur est Acier Sud. Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Acier Sud"
+    },
+    {
+      "champ": "ordre",
+      "etape": "production",
+      "preuve": "Notre cycle est de 30 secondes.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "30 secondes"
+    },
+    {
+      "champ": "transfert",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        21
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        21
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "retouche",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        21
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "production",
+      "preuve": "Notre cycle est de 30 secondes.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "va_s",
+      "etape": "production",
+      "preuve": "Le stock est de 24 secondes par pièce, dont 24 secondes de valeur ajoutée.",
+      "sources": [
+        21
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 24
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "minute",
+      "valeur": 0
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "pièce",
+      "valeur": 0
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "avant_em",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "minute",
+      "valeur": 0
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "apres_emballage",
+      "preuve": "Après l'emballage, 20 pièces terminées attendent l'expédition pendant 35 minutes.",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "pièce",
+      "valeur": 20
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "apres_emballage",
+      "preuve": "Après l'emballage, 20 pièces terminées attendent l'expédition pendant 35 minutes.",
+      "sources": [
+        24
+      ],
+      "statut": "actuel",
+      "unite": "minute",
+      "valeur": 35
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "apres_emballage",
+      "preuve": "Après l'emballage, 20 pièces terminées attendent l'expédition pendant 35 minutes.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "pièce",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "apres_emballage",
+      "preuve": "Après l'emballage, 20 pièces terminées attendent l'expédition pendant 35 minutes.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "minute",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "avant_emballage",
+      "preuve": "Notre fournisseur est Acier Sud. Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Acier Sud"
+    },
+    {
+      "champ": "client",
+      "etape": "apres_emballage",
+      "preuve": "Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Meka Atlas"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "apres_emballage",
+      "preuve": "Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "ordre",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "retouche",
+      "etape": "avant_emballage",
+      "preuve": "Avant l'emballage, nous avons 0 pièce en stock et 0 minute d'attente.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 72
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "Ces valeurs concernent bien la sortie de l'emballage.",
+      "sources": [
+        25
+      ],
+      "statut": "actuel",
+      "unite": "non spécifiée",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "sortie",
+      "preuve": "Ces valeurs concernent bien la sortie de l'emballage.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "non spécifiée",
+      "valeur": null
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "sortie",
+      "preuve": "Ces valeurs concernent bien la sortie de l'emballage.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "non spécifiée",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Ces valeurs concernent bien la sortie de l'emballage.",
+      "sources": [
+        0
+      ],
+      "statut": "incertain",
+      "unite": "non spécifiée",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "non spécifié"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "perçage",
+      "preuve": "Notre fournisseur est Acier Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Acier Sud"
+    },
+    {
+      "champ": "client",
+      "etape": "sortie",
+      "preuve": "Notre client est Meka Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Meka Atlas"
+    },
+    {
+      "champ": "ordre",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "perçage"
+    },
+    {
+      "champ": "retouche",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "sortie",
+      "preuve": "Ces valeurs concernent bien la sortie de l'emballage.",
+      "sources": [
+        25
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "Nous retenons les données actuelles des S28 avec 1 cycle de perçage corrigé à 72 secondes.",
+      "sources": [
+        27
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 72
+    }
+  ],
+  "original_accuracy": {
+    "correct": 21,
+    "total": 30
+  }
+}

@@ -1,0 +1,3111 @@
+{
+  "emballage_zero": [
+    {
+      "champ": "cycle_s",
+      "etape": "prélèvement",
+      "preuve": "Le prélèvement prend 40 secondes par commande.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "emballage",
+      "preuve": "L'emballage prend 20 secondes par commande.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 20
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "prélèvement",
+      "preuve": "Avant le prélèvement nous avons 30 commandes en stock et 15 minutes d'attente.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "prélèvement",
+      "preuve": "Avant le prélèvement nous avons 30 commandes en stock et 15 minutes d'attente.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 15
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "emballage",
+      "preuve": "Avant l'emballage le stock est 0 commande et l'attente 0 minute.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "commandes",
+      "valeur": 0
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "emballage",
+      "preuve": "Avant l'emballage le stock est 0 commande et l'attente 0 minute.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "ordre",
+      "etape": "prélèvement",
+      "preuve": "Les étapes sont prélèvement puis emballage.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "prélèvement"
+    },
+    {
+      "champ": "ordre",
+      "etape": "emballage",
+      "preuve": "Les étapes sont prélèvement puis emballage.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "emballage"
+    }
+  ],
+  "centaines_et_net": [
+    {
+      "champ": "cycle_s",
+      "etape": "moulage",
+      "preuve": "Le moulage prend 50 secondes par pièce.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 50
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "finition",
+      "preuve": "La finition prend 60 secondes par pièce.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "moulage",
+      "preuve": "Avant moulage le stock est 180 pièces, avec 30 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 30
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "moulage",
+      "preuve": "Avant moulage le stock est 180 pièces, avec 30 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 180
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "finition",
+      "preuve": "Avant finition : stock 90 pièces et attente 45 minutes.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 90
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "Le client demande 240 pièces par jour.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 240
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Nous sommes présents 480 minutes, mais le temps net disponible est 420 minutes par jour.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 420
+    },
+    {
+      "champ": "acteur",
+      "etape": "fournisseur",
+      "preuve": "Notre fournisseur est Polymat, notre client est Batipro. Le service planning pilote la fabrication.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Polymat"
+    },
+    {
+      "champ": "acteur",
+      "etape": "client",
+      "preuve": "Notre fournisseur est Polymat, notre client est Batipro. Le service planning pilote la fabrication.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Batipro"
+    },
+    {
+      "champ": "acteur",
+      "etape": "pilotage",
+      "preuve": "Le service planning pilote la fabrication.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service planning"
+    },
+    {
+      "champ": "ordre",
+      "etape": "moulage",
+      "preuve": "Nous cartographions les étapes moulage puis finition.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "moulage"
+    },
+    {
+      "champ": "ordre",
+      "etape": "finition",
+      "preuve": "Nous cartographions les étapes moulage puis finition.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "finition"
+    },
+    {
+      "champ": "information",
+      "etape": "client",
+      "preuve": "Le client demande 240 pièces par jour.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "demande 240 pièces par jour"
+    },
+    {
+      "champ": "information",
+      "etape": "pilotage",
+      "preuve": "Le service planning pilote la fabrication.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "pilote la fabrication"
+    },
+    {
+      "champ": "retouche",
+      "etape": "moulage",
+      "preuve": "Le moulage prend 50 secondes par pièce. Avant moulage le stock est 180 pièces, avec 30 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "aucune boucle"
+    },
+    {
+      "champ": "retouche",
+      "etape": "finition",
+      "preuve": "Avant finition : stock 90 pièces et attente 45 minutes.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "aucune boucle"
+    }
+  ],
+  "correction_repetition": [
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "La découpe prend 30 secondes par pièce.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "Je corrige : le cycle actuel du montage est de 70 secondes par pièce.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "montage",
+      "preuve": "Avant montage, nous avons 20 pièces en stock",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 20
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "montage",
+      "preuve": "Avant montage, nous avons 10 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 10
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "montage",
+      "preuve": "L'objectif du mois prochain pour le montage est 50 secondes par pièce et 5 pièces en stock.",
+      "sources": [
+        6
+      ],
+      "statut": "cible",
+      "unite": "pièces",
+      "valeur": 5
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "montage",
+      "preuve": "L'objectif du mois prochain pour le montage est 50 secondes par pièce et 5 pièces en stock.",
+      "sources": [
+        6
+      ],
+      "statut": "hors_perimetre",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "montage",
+      "preuve": "Je confirme, montage : 70 secondes par pièce. Ce chiffre est répété, pas 1 deuxième opération.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    }
+  ],
+  "conflit_local": [
+    {
+      "champ": "cycle_s",
+      "etape": "lavage",
+      "preuve": "Au lavage, le cycle est de 20 secondes par pièce.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 20
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "inspection",
+      "preuve": "1 relevé donne 40 secondes de cycle par pièce.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "inspection",
+      "preuve": "1 autre relevé donne 50 secondes par pièce pour l'inspection, dans les mêmes conditions.",
+      "sources": [
+        3
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": 50
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "inspection",
+      "preuve": "5 minutes d'attente.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 5
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "inspection",
+      "preuve": "10 pièces en stock",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 10
+    },
+    {
+      "champ": "acteur",
+      "etape": "inspection",
+      "preuve": "L'inspection est sous la responsabilité de Rania.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Rania"
+    },
+    {
+      "champ": "retouche",
+      "etape": "inspection",
+      "preuve": "Nous n'avons pas résolu ce désaccord. Seul le cycle est à vérifier, le stock et l'attente sont confirmés.",
+      "sources": [
+        3
+      ],
+      "statut": "conflit",
+      "unite": "",
+      "valeur": "Désaccord sur le cycle de l'inspection (40s vs 50s) non résolu"
+    }
+  ],
+  "durees_equivalentes": [
+    {
+      "champ": "cycle_s",
+      "etape": "assemblage",
+      "preuve": "L'assemblage prend 1 minute et 30 secondes par pièce.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 90
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "assemblage",
+      "preuve": "Avant assemblage, 30 pièces attendent 1 quart d'heure.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 15
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "assemblage",
+      "preuve": "Avant assemblage, 30 pièces attendent 1 quart d'heure.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 30
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "emballage",
+      "preuve": "L'emballage prend 1 demi-minute par pièce, soit 30 secondes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "livraison",
+      "preuve": "Après emballage, 20 pièces attendent la livraison pendant 1 heure et demie.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 90
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "livraison",
+      "preuve": "Après emballage, 20 pièces attendent la livraison pendant 1 heure et demie.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 20
+    },
+    {
+      "champ": "ordre",
+      "etape": "assemblage",
+      "preuve": "Les étapes sont assemblage puis emballage.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "ordre",
+      "valeur": "assemblage -> emballage"
+    },
+    {
+      "champ": "transfert",
+      "etape": "assemblage",
+      "preuve": "Les étapes sont assemblage puis emballage.",
+      "sources": [
+        1
+      ],
+      "statut": "incertain",
+      "unite": "transfert",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "assemblage",
+      "preuve": "Avant assemblage, 30 pièces attendent 1 quart d'heure.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "message",
+      "valeur": "30 pièces attendent 1 quart d'heure"
+    },
+    {
+      "champ": "retouche",
+      "etape": "assemblage",
+      "preuve": "Oui, l'assemblage est bien à 90 secondes par pièce.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "correction",
+      "valeur": "correction de 1 minute 30 secondes à 90 secondes"
+    }
+  ],
+  "lot_et_acteurs": [
+    {
+      "champ": "cycle_s",
+      "etape": "tri",
+      "preuve": "Au tri le cycle est de 15 secondes par pièce.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 15
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "conditionnement",
+      "preuve": "Le conditionnement d'1 lot de 12 pièces prend 6 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 6
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "tri",
+      "preuve": "Avant tri le stock est de 20 pièces",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 20
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "tri",
+      "preuve": "Avant tri l'attente est de 5 minutes.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 5
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "conditionnement",
+      "preuve": "Avant conditionnement il y a 4 pièces en stock",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 4
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "conditionnement",
+      "preuve": "Avant conditionnement il y a 2 minutes d'attente.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 2
+    },
+    {
+      "champ": "acteur",
+      "etape": "tri",
+      "preuve": "Lina est responsable du tri",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Lina"
+    },
+    {
+      "champ": "acteur",
+      "etape": "conditionnement",
+      "preuve": "Karim du conditionnement",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Karim"
+    },
+    {
+      "champ": "transfert",
+      "etape": "tri",
+      "preuve": "Les étapes sont tri puis conditionnement.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "information",
+      "etape": "tri",
+      "preuve": "Lina est responsable du tri",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Lina est responsable du tri"
+    },
+    {
+      "champ": "information",
+      "etape": "conditionnement",
+      "preuve": "Karim du conditionnement",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Karim est responsable du conditionnement"
+    },
+    {
+      "champ": "retouche",
+      "etape": "conditionnement",
+      "preuve": "Le conditionnement d'1 lot de 12 pièces prend 6 minutes. Aucun temps unitaire n'a été mesuré.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Aucun temps unitaire n'a été mesuré"
+    }
+  ],
+  "flux_et_valeur_ajoutee": [
+    {
+      "champ": "cycle_s",
+      "etape": "usinage",
+      "preuve": "Son cycle est 40 secondes par pièce",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "va_s",
+      "etape": "usinage",
+      "preuve": "dont 30 secondes de valeur ajoutée",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "controle",
+      "preuve": "Le cycle du contrôle est 20 secondes par pièce",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 20
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "usinage",
+      "preuve": "Avant usinage, stock 10 pièces",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 10
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "usinage",
+      "preuve": "Avant usinage, attente 5 minutes",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 5
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "controle",
+      "preuve": "Avant contrôle, stock 3 pièces",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 3
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "controle",
+      "preuve": "Avant contrôle, attente 2 minutes",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 2
+    },
+    {
+      "champ": "transfert",
+      "etape": "usinage",
+      "preuve": "De l'usinage au contrôle les pièces avancent dans 1 file FIFO",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "FIFO",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "information",
+      "etape": "Orbis",
+      "preuve": "Orbis envoie 1 commande quotidienne à l'ordonnancement",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "commande",
+      "valeur": "1 commande quotidienne"
+    },
+    {
+      "champ": "information",
+      "etape": "ordonnancement",
+      "preuve": "L'ordonnancement transmet 1 programme quotidien au poste usinage",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "programme",
+      "valeur": "1 programme quotidien"
+    },
+    {
+      "champ": "information",
+      "etape": "Nora",
+      "preuve": "Nora, au contrôle, envoie 1 alerte défaut à Sami, à l'usinage",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "alerte",
+      "valeur": "1 alerte défaut"
+    },
+    {
+      "champ": "acteur",
+      "etape": "usinage",
+      "preuve": "L'usinage est réalisé par Sami",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Sami"
+    },
+    {
+      "champ": "acteur",
+      "etape": "controle",
+      "preuve": "Nora est responsable du contrôle",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nora"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "",
+      "preuve": "Aucun fournisseur mentionné",
+      "sources": [
+        1
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "client",
+      "etape": "",
+      "preuve": "Le client est Orbis",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Orbis"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "",
+      "preuve": "le service ordonnancement pilote la production",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "ordonnancement"
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "",
+      "preuve": "Orbis envoie 1 commande quotidienne à l'ordonnancement",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "commande",
+      "valeur": 1
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "usinage",
+      "preuve": "Aucune information sur les minutes disponibles par jour pour usinage",
+      "sources": [
+        5
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "retouche",
+      "etape": "usinage",
+      "preuve": "Nora, au contrôle, envoie 1 alerte défaut à Sami, à l'usinage",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "alerte défaut"
+    }
+  ],
+  "deux_references": [
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "Pour C17, la découpe prend 25 secondes par pièce",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 25
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "collage",
+      "preuve": "Pour C17, le collage 40 secondes par pièce",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "collage",
+      "preuve": "Avant collage, le stock est 30 pièces",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "pièces",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "collage",
+      "preuve": "Avant collage, l'attente 15 minutes",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 15
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Les étapes C17 sont découpe puis collage",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "découpe puis collage"
+    },
+    {
+      "champ": "retouche",
+      "etape": "collage",
+      "preuve": "Pour C17, nous confirmons le collage à 40 secondes par pièce, sans changement",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "confirmation sans changement"
+    }
+  ],
+  "validation_menuiserie": [
+    {
+      "champ": "cycle_s",
+      "etape": "sciage",
+      "preuve": "Le cycle est 35 secondes par étagère.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 35
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "ponçage",
+      "preuve": "Hugo est responsable du ponçage. Le cycle est 65 secondes par étagère.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 65
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "controle_dimensionnel",
+      "preuve": "Le contrôle dimensionnel prend 25 secondes par étagère.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 25
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "sciage",
+      "preuve": "Avant sciage, attente 10 minutes.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 10
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "ponçage",
+      "preuve": "Avant ponçage, attente 20 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 20
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "sciage",
+      "preuve": "Avant sciage, stock 40 étagères.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "étagères",
+      "valeur": 40
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "ponçage",
+      "preuve": "Avant ponçage, stock 18 étagères.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "étagères",
+      "valeur": 18
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "controle_dimensionnel",
+      "preuve": "Avant ce contrôle, le stock est 0.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "étagères",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sciage",
+      "preuve": "Aucune demande par jour mentionnée.",
+      "sources": [
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sciage",
+      "preuve": "Aucune durée quotidienne disponible mentionnée.",
+      "sources": [
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "sciage",
+      "preuve": "Anaïs est responsable du sciage.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Anaïs"
+    },
+    {
+      "champ": "acteur",
+      "etape": "ponçage",
+      "preuve": "Hugo est responsable du ponçage.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Hugo"
+    },
+    {
+      "champ": "acteur",
+      "etape": "controle_dimensionnel",
+      "preuve": "Aucun acteur mentionné pour le contrôle dimensionnel.",
+      "sources": [
+        4
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "sciage",
+      "preuve": "Aucune information sur le transfert entre sciage et ponçage.",
+      "sources": [
+        1
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "ponçage",
+      "preuve": "Aucune information sur le transfert entre ponçage et contrôle dimensionnel.",
+      "sources": [
+        3
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "controle_dimensionnel",
+      "preuve": "Le temps de valeur ajoutée du contrôle dimensionnel n'a pas été mesuré.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Le temps de valeur ajoutée du contrôle dimensionnel n'a pas été mesuré."
+    },
+    {
+      "champ": "retouche",
+      "etape": "controle_dimensionnel",
+      "preuve": "Aucune boucle ou retouche mentionnée.",
+      "sources": [
+        4
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    }
+  ],
+  "validation_dossiers": [
+    {
+      "champ": "cycle_s",
+      "etape": "réception",
+      "preuve": "La réception prend 1 minute et demie par dossier.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 1.5
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "instruction",
+      "preuve": "L'instruction prend 4 minutes par dossier.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 4
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "réception",
+      "preuve": "Avant réception, l'attente est 20 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 20
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "instruction",
+      "preuve": "Avant instruction, l'attente est 40 minutes.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 40
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "réception",
+      "preuve": "Avant réception, le stock est 14 dossiers.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "dossiers",
+      "valeur": 14
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "instruction",
+      "preuve": "Avant instruction, le stock est 7 dossiers.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "dossiers",
+      "valeur": 7
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "La demande client est de 36 dossiers par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "dossiers",
+      "valeur": 36
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Le temps net disponible est de 480 minutes par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 480
+    },
+    {
+      "champ": "acteur",
+      "etape": "réception",
+      "preuve": "Le fournisseur est Accueil.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Accueil"
+    },
+    {
+      "champ": "acteur",
+      "etape": "instruction",
+      "preuve": "Le client est Agence Centrale.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Agence Centrale"
+    },
+    {
+      "champ": "acteur",
+      "etape": "pilotage",
+      "preuve": "le service coordination pilote le processus.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service coordination"
+    },
+    {
+      "champ": "transfert",
+      "etape": "réception",
+      "preuve": "Le processus de dossiers clients est réception puis instruction.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "instruction",
+      "preuve": "Le processus de dossiers clients est réception puis instruction.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "information",
+      "etape": "réception",
+      "preuve": "Avant réception, l'attente est 20 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "L'attente avant réception est de 20 minutes."
+    },
+    {
+      "champ": "information",
+      "etape": "instruction",
+      "preuve": "Avant instruction, l'attente est 40 minutes.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "L'attente avant instruction est de 40 minutes."
+    },
+    {
+      "champ": "information",
+      "etape": "sortie",
+      "preuve": "Après instruction, 3 dossiers attendent leur remise au client pendant 30 minutes.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "3 dossiers attendent leur remise au client pendant 30 minutes."
+    },
+    {
+      "champ": "retouche",
+      "etape": "réception",
+      "preuve": "Après instruction, 3 dossiers attendent leur remise au client pendant 30 minutes.",
+      "sources": [
+        5
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Boucle : après instruction, 3 dossiers attendent 30 minutes avant remise au client."
+    }
+  ],
+  "validation_condition_et_objectif": [
+    {
+      "champ": "cycle_s",
+      "etape": "dosage",
+      "preuve": "Au dosage, le cycle est 20 secondes par flacon.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 20
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "etiquetage",
+      "preuve": "À l'étiquetage, 1 relevé manuel donne 50 secondes par flacon, tandis qu'1 autre relevé automatique donne 30 secondes par flacon.",
+      "sources": [
+        2
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "etiquetage",
+      "preuve": "Avant étiquetage, l'attente 8 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 8
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "etiquetage",
+      "preuve": "Avant étiquetage, le stock mesuré est 22 flacons",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "flacons",
+      "valeur": 22
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "etiquetage",
+      "preuve": "L'objectif futur est 10 secondes de cycle à l'étiquetage et aucun stock.",
+      "sources": [
+        4
+      ],
+      "statut": "cible",
+      "unite": "flacons",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "etiquetage",
+      "preuve": "L'objectif futur est 10 secondes de cycle à l'étiquetage et aucun stock.",
+      "sources": [
+        4
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "etiquetage",
+      "preuve": "Chloé est responsable de l'étiquetage.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Chloé"
+    },
+    {
+      "champ": "ordre",
+      "etape": "dosage",
+      "preuve": "Nous étudions les étapes dosage puis étiquetage.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "dosage → étiquetage"
+    },
+    {
+      "champ": "ordre",
+      "etape": "etiquetage",
+      "preuve": "Nous étudions les étapes dosage puis étiquetage.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "dosage → étiquetage"
+    },
+    {
+      "champ": "retouche",
+      "etape": "etiquetage",
+      "preuve": "Nous n'avons pas choisi le mode de fonctionnement de référence. Laisser le cycle unitaire de l'étiquetage inconnu.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "mode de fonctionnement non choisi ; cycle unitaire inconnu"
+    },
+    {
+      "champ": "information",
+      "etape": "etiquetage",
+      "preuve": "Chloé est responsable de l'étiquetage.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Chloé est responsable de l'étiquetage"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "sortie",
+      "preuve": "L'objectif futur est 10 secondes de cycle à l'étiquetage et aucun stock.",
+      "sources": [
+        4
+      ],
+      "statut": "cible",
+      "unite": "secondes",
+      "valeur": 10
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "sortie",
+      "preuve": "L'objectif futur est 10 secondes de cycle à l'étiquetage et aucun stock.",
+      "sources": [
+        4
+      ],
+      "statut": "cible",
+      "unite": "flacons",
+      "valeur": 0
+    }
+  ],
+  "validation_hors_sujet": [],
+  "holdout_boulangerie": [
+    {
+      "champ": "cycle_s",
+      "etape": "pétrissage",
+      "preuve": "le cycle unitaire mesuré est de 45 secondes par pain",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "façonnage",
+      "preuve": "le cycle unitaire mesuré est de 60 secondes par pain",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "pétrissage",
+      "preuve": "Avant pétrissage, l'attente 12 minutes",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "façonnage",
+      "preuve": "Avant façonnage, l'attente 3 minutes",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 3
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "pétrissage",
+      "preuve": "Avant pétrissage, le stock est 24 pains",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "pains",
+      "valeur": 24
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "façonnage",
+      "preuve": "Avant façonnage, le stock est 6 pains",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "pains",
+      "valeur": 6
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "La demande est 160 pains par jour",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "pains",
+      "valeur": 160
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Le temps net disponible est 360 minutes par jour",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 360
+    },
+    {
+      "champ": "acteur",
+      "etape": "pétrissage",
+      "preuve": "Amine est responsable du pétrissage",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Amine"
+    },
+    {
+      "champ": "acteur",
+      "etape": "façonnage",
+      "preuve": "Inès est responsable du façonnage",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Inès"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "sortie",
+      "preuve": "Le fournisseur est Moulin Vert",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Moulin Vert"
+    },
+    {
+      "champ": "client",
+      "etape": "sortie",
+      "preuve": "le client est Boutique Nord",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Boutique Nord"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "sortie",
+      "preuve": "le service logistique pilote la production",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service logistique"
+    },
+    {
+      "champ": "ordre",
+      "etape": "pétrissage",
+      "preuve": "Le parcours normal est pétrissage puis façonnage",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "pétrissage"
+    },
+    {
+      "champ": "ordre",
+      "etape": "façonnage",
+      "preuve": "Le parcours normal est pétrissage puis façonnage",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "façonnage"
+    },
+    {
+      "champ": "transfert",
+      "etape": "pétrissage",
+      "preuve": "Le parcours normal est pétrissage puis façonnage",
+      "sources": [
+        1
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "façonnage",
+      "preuve": "Le parcours normal est pétrissage puis façonnage",
+      "sources": [
+        1
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "pétrissage",
+      "preuve": "Amine est responsable du pétrissage",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Amine"
+    },
+    {
+      "champ": "information",
+      "etape": "façonnage",
+      "preuve": "Inès est responsable du façonnage",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Inès"
+    },
+    {
+      "champ": "retouche",
+      "etape": "pétrissage",
+      "preuve": "Aucune information sur une boucle de retouche",
+      "sources": [
+        3
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "retouche",
+      "etape": "façonnage",
+      "preuve": "Aucune information sur une boucle de retouche",
+      "sources": [
+        4
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    }
+  ],
+  "holdout_correction_et_zero": [
+    {
+      "champ": "cycle_s",
+      "etape": "réception",
+      "preuve": "A la réception, le cycle actuel est de 22 secondes par formulaire.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 22
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "réception",
+      "preuve": "Avant réception, le stock est 0 formulaire et l'attente 0 minute.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "formulaire",
+      "valeur": 0
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "le cycle actuel de vérification des formulaires est 38 secondes par formulaire.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 38
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "vérification",
+      "preuve": "Avant vérification des formulaires, le stock est 11 formulaires et l'attente 7 minutes.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "formulaire",
+      "valeur": 11
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant vérification des formulaires, le stock est 11 formulaires et l'attente 7 minutes.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minute",
+      "valeur": 7
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "Le cycle de vérification des formulaires était-il de 50 secondes ?",
+      "sources": [
+        3
+      ],
+      "statut": "historique",
+      "unite": "secondes",
+      "valeur": 50
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "Je corrige : le cycle actuel de vérification des formulaires est 38 secondes par formulaire.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 38
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "L'objectif futur est 20 secondes de cycle pour la vérification des formulaires.",
+      "sources": [
+        5
+      ],
+      "statut": "cible",
+      "unite": "secondes",
+      "valeur": 20
+    }
+  ],
+  "holdout_reunion_sans_mesures": [
+    {
+      "champ": "cycle_s",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "lavage",
+      "preuve": "L'objectif serait d'avoir 10 minutes d'attente au lavage.",
+      "sources": [
+        2
+      ],
+      "statut": "cible",
+      "unite": "minutes",
+      "valeur": 10
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "pièces",
+      "valeur": null
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "pièces",
+      "valeur": null
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "pièces",
+      "valeur": null
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "pièces",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "client",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "client",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "pilotage",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "pilotage",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "ordre",
+      "etape": "lavage",
+      "preuve": "Le parcours de fabrication comporte lavage puis séchage.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "lavage → séchage"
+    },
+    {
+      "champ": "ordre",
+      "etape": "séchage",
+      "preuve": "Le parcours de fabrication comporte lavage puis séchage.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "lavage → séchage"
+    },
+    {
+      "champ": "transfert",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "lavage",
+      "preuve": "L'objectif serait d'avoir 10 minutes d'attente au lavage.",
+      "sources": [
+        2
+      ],
+      "statut": "cible",
+      "unite": "",
+      "valeur": "Objectif : 10 minutes d'attente au lavage"
+    },
+    {
+      "champ": "retouche",
+      "etape": "lavage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "retouche",
+      "etape": "séchage",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "sortie",
+      "preuve": "Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces 2 postes.",
+      "sources": [
+        1,
+        2
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    }
+  ],
+  "b12_stress": [
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "le cycle de découpe est de 40 secondes par boîtier.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "va_s",
+      "etape": "découpe",
+      "preuve": "Sur ces 40 secondes, 30 secondes correspondent à de la valeur ajoutée.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "découpe",
+      "preuve": "Avant cette opération, nous avons 180 ébauches en stock. Elles attendent 45 minutes en moyenne.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 45
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "découpe",
+      "preuve": "Avant cette opération, nous avons 180 ébauches en stock.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "ébauches",
+      "valeur": 180
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "Le client demande 300 boîtiers par jour.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": 300
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Le temps net disponible est donc de 420 minutes par jour.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 420
+    },
+    {
+      "champ": "acteur",
+      "etape": "découpe",
+      "preuve": "Nadia est responsable du poste, avec 1 seul opérateur.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nadia"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "découpe",
+      "preuve": "Pour les B12, notre fournisseur est AcierPlus",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "AcierPlus"
+    },
+    {
+      "champ": "client",
+      "etape": "découpe",
+      "preuve": "Pour les B12, notre client est Nova Industrie.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nova Industrie"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "découpe",
+      "preuve": "Le service planification pilote la production.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service planification"
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Le parcours normal est découpe, puis perçage, puis assemblage, puis contrôle final, puis emballage.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "découpe -> perçage -> assemblage -> contrôle final -> emballage"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "j'ai noté 1 cycle d'1 minute et 15 secondes par boîtier.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 75
+    },
+    {
+      "champ": "retouche",
+      "etape": "découpe",
+      "preuve": "Le changement de série prend 12 minutes : ce n'est pas le temps de cycle.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": "12 minutes"
+    },
+    {
+      "champ": "information",
+      "etape": "découpe",
+      "preuve": "Nadia est responsable du poste, avec 1 seul opérateur.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nadia est responsable du poste"
+    },
+    {
+      "champ": "information",
+      "etape": "perçage",
+      "preuve": "j'ai noté 1 cycle d'1 minute et 15 secondes par boîtier.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "1 cycle d'1 minute et 15 secondes par boîtier"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "Aujourd'hui, le cycle de découpe est de 40 secondes par boîtier.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "va_s",
+      "etape": "découpe",
+      "preuve": "Sur ces 40 secondes, 30 secondes correspondent à de la valeur ajoutée.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "Pour le perçage, j'ai noté 1 cycle d'1 minute et 15 secondes par boîtier.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 75
+    },
+    {
+      "champ": "va_s",
+      "etape": "perçage",
+      "preuve": "Le temps à valeur ajoutée du perçage est de 50 secondes par boîtier.",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 50
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "assemblage",
+      "preuve": "Je corrige cette mesure : le cycle actuel de l'assemblage est de 80 secondes par boîtier. Les 90 secondes sont 1 ancienne valeur.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 80
+    },
+    {
+      "champ": "va_s",
+      "etape": "assemblage",
+      "preuve": "La valeur ajoutée est de 60 secondes par boîtier.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "perçage",
+      "preuve": "Juste avant ce poste, 60 boîtiers attendent pendant 1 quart d'heure, c'est-à-dire 15 minutes.",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 15
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "assemblage",
+      "preuve": "Avant l'assemblage, le stock est de 35 boîtiers",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": 35
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "assemblage",
+      "preuve": "Aucune demande par jour n'est mentionnée.",
+      "sources": [
+        10
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "assemblage",
+      "preuve": "Aucune information sur les minutes disponibles par jour n'est donnée.",
+      "sources": [
+        10
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "découpe",
+      "preuve": "Aucun acteur spécifique n'est mentionné pour le découpe.",
+      "sources": [
+        6
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "perçage",
+      "preuve": "Karim est responsable du perçage.",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Karim"
+    },
+    {
+      "champ": "acteur",
+      "etape": "assemblage",
+      "preuve": "2 opérateurs travaillent à l'assemblage, sous la responsabilité de Salma.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Salma"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "",
+      "preuve": "Notre fournisseur est AcierPlus.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "AcierPlus"
+    },
+    {
+      "champ": "client",
+      "etape": "",
+      "preuve": "Notre client est Nova Industrie.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nova Industrie"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "",
+      "preuve": "Le service planification pilote la production.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service planification"
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Le parcours normal est découpe, puis perçage, puis assemblage, puis contrôle final, puis emballage.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "découpe -> perçage -> assemblage -> contrôle final -> emballage"
+    },
+    {
+      "champ": "transfert",
+      "etape": "découpe",
+      "preuve": "Aucune information sur le transfert n'est donnée.",
+      "sources": [
+        6
+      ],
+      "statut": "incertain",
+      "unite": "",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "perçage",
+      "preuve": "Juste avant ce poste, 60 boîtiers attendent pendant 1 quart d'heure, c'est-à-dire 15 minutes.",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "60 boîtiers attendent pendant 15 minutes"
+    },
+    {
+      "champ": "retouche",
+      "etape": "assemblage",
+      "preuve": "Je corrige cette mesure : le cycle actuel de l'assemblage est de 80 secondes par boîtier. Les 90 secondes sont 1 ancienne valeur.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "correction de la mesure de cycle de l'assemblage de 90 à 80 secondes"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "perçage",
+      "preuve": "Pour le perçage, j'ai noté 1 cycle d'1 minute et 15 secondes par boîtier.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 75
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "découpe",
+      "preuve": "Aujourd'hui, le cycle de découpe est de 40 secondes par boîtier.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 40
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "assemblage",
+      "preuve": "le cycle actuel de l'assemblage est de 80 secondes par boîtier. Les 90 secondes sont 1 ancienne valeur.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 80
+    },
+    {
+      "champ": "va_s",
+      "etape": "assemblage",
+      "preuve": "la valeur ajoutée est de 60 secondes par boîtier.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "assemblage",
+      "preuve": "avant l'assemblage, le stock est de 35 boîtiers",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": 35
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "assemblage",
+      "preuve": "l'attente est de 25 minutes",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 25
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "controle_final",
+      "preuve": "ma dernière mesure donne 55 secondes par boîtier",
+      "sources": [
+        12
+      ],
+      "statut": "historique",
+      "unite": "secondes",
+      "valeur": 55
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "controle_final",
+      "preuve": "j'ai mesuré 65 secondes par boîtier au contrôle final, dans les mêmes conditions",
+      "sources": [
+        13
+      ],
+      "statut": "historique",
+      "unite": "secondes",
+      "valeur": 65
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "controle_final",
+      "preuve": "nous ne savons pas quelle mesure est correcte. Il faut donc laisser le cycle du contrôle final non renseigné jusqu'à 1 nouvelle mesure.",
+      "sources": [
+        14
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "va_s",
+      "etape": "controle_final",
+      "preuve": "nous n'avons pas mesuré son temps à valeur ajoutée",
+      "sources": [
+        14
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "emballage",
+      "preuve": "le lot de 10 boîtiers prend 5 minutes à emballer. Nous n'avons pas mesuré séparément le cycle d'1 seul boîtier : gardons donc cette mesure comme 1 durée par lot, sans remplir automatiquement le cycle unitaire.",
+      "sources": [
+        15
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "assemblage",
+      "preuve": "2 opérateurs travaillent à l'assemblage, sous la responsabilité de Salma.",
+      "sources": [
+        10
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Salma"
+    },
+    {
+      "champ": "acteur",
+      "etape": "controle_final",
+      "preuve": "Youssef est responsable du poste.",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Youssef"
+    },
+    {
+      "champ": "acteur",
+      "etape": "emballage",
+      "preuve": "Leïla est responsable.",
+      "sources": [
+        15
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Leïla"
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "controle_final",
+      "preuve": "avant le contrôle, 12 boîtiers attendent pendant 10 minutes",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": 12
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "controle_final",
+      "preuve": "avant le contrôle, 12 boîtiers attendent pendant 10 minutes",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 10
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "emballage",
+      "preuve": "le lot de 10 boîtiers prend 5 minutes à emballer",
+      "sources": [
+        15
+      ],
+      "statut": "incertain",
+      "unite": "boîtiers",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "emballage",
+      "preuve": "le lot de 10 boîtiers prend 5 minutes à emballer",
+      "sources": [
+        15
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "controle_final",
+      "preuve": "Nous ne savons pas quelle mesure est correcte. Il faut donc laisser le cycle du contrôle final non renseigné jusqu'à 1 nouvelle mesure.",
+      "sources": [
+        14
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "va_s",
+      "etape": "emballage",
+      "preuve": "Nous n'avons pas mesuré séparément le cycle d'1 seul boîtier : gardons donc cette mesure comme 1 durée par lot, sans remplir automatiquement le cycle unitaire.",
+      "sources": [
+        15
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "emballage",
+      "preuve": "L'attente avant l'emballage est également de 0 minute. Ce sont bien 2 valeurs mesurées égales à 0, pas des informations manquantes.",
+      "sources": [
+        16
+      ],
+      "statut": "conflit",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "emballage",
+      "preuve": "Avant l'emballage, il n'y a aucun stock : 0 boîtier. Ce sont bien 2 valeurs mesurées égales à 0, pas des informations manquantes.",
+      "sources": [
+        16
+      ],
+      "statut": "conflit",
+      "unite": "boîtiers",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "découpe",
+      "preuve": "Nova Industrie envoie chaque jour sa commande au service planification.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": null
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "découpe",
+      "preuve": "Nova Industrie envoie chaque jour sa commande au service planification. Ensuite, la planification transmet 1 programme quotidien à Nadia au poste de découpe.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "découpe",
+      "preuve": "Ensuite, la planification transmet 1 programme quotidien à Nadia au poste de découpe.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "Nadia",
+      "valeur": "Nadia"
+    },
+    {
+      "champ": "acteur",
+      "etape": "controle_final",
+      "preuve": "Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "Youssef",
+      "valeur": "Youssef"
+    },
+    {
+      "champ": "acteur",
+      "etape": "assemblage",
+      "preuve": "Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "Salma",
+      "valeur": "Salma"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "découpe",
+      "preuve": "Notre fournisseur est AcierPlus",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "AcierPlus",
+      "valeur": "AcierPlus"
+    },
+    {
+      "champ": "client",
+      "etape": "emballage",
+      "preuve": "Notre client est Nova Industrie",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "Nova Industrie",
+      "valeur": "Nova Industrie"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "découpe",
+      "preuve": "Le service planification pilote la production.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "service planification",
+      "valeur": "service planification"
+    },
+    {
+      "champ": "transfert",
+      "etape": "découpe",
+      "preuve": "De la découpe au perçage, le flux est poussé.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "poussé",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "perçage",
+      "preuve": "Entre le perçage et l'assemblage, nous utilisons 1 file FIFO.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "FIFO",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "transfert",
+      "etape": "assemblage",
+      "preuve": "Entre l'assemblage et le contrôle final, le flux est poussé.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "poussé",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "controle_final",
+      "preuve": "Entre le contrôle final et l'emballage, le flux est tiré.",
+      "sources": [
+        20
+      ],
+      "statut": "actuel",
+      "unite": "tiré",
+      "valeur": "tiré"
+    },
+    {
+      "champ": "information",
+      "etape": "nova_industrie",
+      "preuve": "Nova Industrie envoie chaque jour sa commande au service planification.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "jour",
+      "valeur": "chaque jour"
+    },
+    {
+      "champ": "information",
+      "etape": "découpe",
+      "preuve": "Ensuite, la planification transmet 1 programme quotidien à Nadia au poste de découpe.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "jour",
+      "valeur": "programme quotidien"
+    },
+    {
+      "champ": "information",
+      "etape": "assemblage",
+      "preuve": "En cas de défaut, Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "cas de défaut",
+      "valeur": "1 alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "controle_final",
+      "preuve": "En cas de défaut, Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "alerte",
+      "valeur": "alerte"
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "sortie",
+      "preuve": "40 boîtiers terminés attendent l'expédition pendant 1 heure et demie, soit 90 minutes.",
+      "sources": [
+        18
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": 40
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "sortie",
+      "preuve": "40 boîtiers terminés attendent l'expédition pendant 1 heure et demie, soit 90 minutes.",
+      "sources": [
+        18
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 90
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Le parcours normal est découpe, puis perçage, puis assemblage, puis contrôle final, puis emballage.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "séquence",
+      "valeur": "découpe → perçage → assemblage → contrôle final → emballage"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "assemblage",
+      "preuve": "Pour le mois prochain, nous visons 1 cycle d'assemblage de 60 secondes et 1 stock de 20 boîtiers avant ce poste. Ce sont des objectifs futurs. Aujourd'hui, on conserve bien 80 secondes de cycle et ",
+      "sources": [
+        25
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 80
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "assemblage",
+      "preuve": "Aujourd'hui, on conserve bien 80 secondes de cycle et 35 boîtiers en stock.",
+      "sources": [
+        25
+      ],
+      "statut": "actuel",
+      "unite": "boîtiers",
+      "valeur": 35
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "découpe",
+      "preuve": "Nova Industrie envoie chaque jour sa commande au service planification.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "commande",
+      "valeur": "chaque jour"
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "découpe",
+      "preuve": "Nadia au poste de découpe.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "assemblage",
+      "preuve": "Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage. Cette alerte est 1 flux d'information, pas 1 déplacement de pièces.",
+      "sources": [
+        22
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "découpe",
+      "preuve": "la planification transmet 1 programme quotidien à Nadia au poste de découpe.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "programme",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "information",
+      "etape": "controle_final",
+      "preuve": "Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage. Cette alerte est 1 flux d'information, pas 1 déplacement de pièces.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "alerte",
+      "valeur": "1 alerte par défaut",
+      "vers": "assemblage"
+    },
+    {
+      "champ": "retouche",
+      "etape": "assemblage",
+      "preuve": "Les pièces non conformes retournent à l'assemblage pour retouche, puis repassent au contrôle. Nous n'avons mesuré ni le stock ni le temps de cette boucle de retouche. Il faut signaler cette branche particulière et laisser ses mesures inconnues.",
+      "sources": [
+        24
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "ordre",
+      "etape": "découpe",
+      "preuve": "Le parcours normal est découpe, puis perçage, puis assemblage, puis contrôle final, puis emballage.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "séquence",
+      "valeur": "découpe → perçage → assemblage → contrôle final → emballage"
+    },
+    {
+      "champ": "acteur",
+      "etape": "découpe",
+      "preuve": "la planification transmet 1 programme quotidien à Nadia au poste de découpe.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "Nadia"
+    },
+    {
+      "champ": "acteur",
+      "etape": "controle_final",
+      "preuve": "Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "Youssef"
+    },
+    {
+      "champ": "acteur",
+      "etape": "assemblage",
+      "preuve": "Youssef, au contrôle final, envoie 1 alerte à Salma, à l'assemblage.",
+      "sources": [
+        22
+      ],
+      "statut": "actuel",
+      "unite": "personne",
+      "valeur": "Salma"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "découpe",
+      "preuve": "Notre fournisseur est AcierPlus et notre client est Nova Industrie.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "AcierPlus"
+    },
+    {
+      "champ": "client",
+      "etape": "découpe",
+      "preuve": "Notre client est Nova Industrie.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "Nova Industrie"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "découpe",
+      "preuve": "Le service planification pilote la production.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "service planification"
+    }
+  ]
+}

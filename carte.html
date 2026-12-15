@@ -10,6 +10,7 @@
   <script src="portail.js" defer></script>
   <script src="modele.js" defer></script>
   <script src="carte.js" defer></script>
+  <script src="verification.js" defer></script>
   <script src="atelier.js" defer></script>
 </head>
 <body>
@@ -35,6 +36,10 @@
       <div class="approval"><span id="state" class="status"></span><button data-action="valider" class="primary"><i data-icon="check"></i>Valider la carte</button></div>
     </section>
     <div id="notice" class="notice" role="status" hidden></div>
+    <section id="review-panel" class="evidence" hidden aria-label="Vérification du brouillon">
+      <audio id="review-audio" controls preload="none" hidden></audio>
+      <div id="review-items"></div>
+    </section>
     <details id="evidence" hidden class="evidence"><summary>Transcription et points à vérifier</summary><ul id="extraction-notes"></ul><pre id="transcript"></pre></details>
     <div id="issues" class="issues" role="alert" hidden></div>
     <section class="stats" aria-label="Indicateurs Lean" id="stats"></section>

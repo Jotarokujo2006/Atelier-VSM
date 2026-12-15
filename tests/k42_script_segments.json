@@ -1,0 +1,19 @@
+[
+"Amine : On commence. Aujourd’hui, nous cartographions la préparation des kits de maintenance K42. Les kits K43 sont exclus de cette étude. Le parcours normal comprend trois étapes : préparation, vérification puis fermeture.",
+"Sara : Notre fournisseur est Composants Atlas. Notre client est Maintenance Sud. Le service ordonnancement pilote le travail. La demande actuelle est de cent vingt kits par jour.",
+"Amine : Nous sommes présents huit heures par jour, mais avec les pauses et la réunion quotidienne, le temps net disponible est de quatre cent dix minutes par jour. Pour les calculs, retenez bien quatre cent dix minutes.",
+"Yasmine : Je suis responsable de la préparation. Le cycle actuel est de deux minutes par kit, dont une minute et vingt secondes de valeur ajoutée. Avant la préparation, nous avons quarante-huit kits en stock, avec trente-cinq minutes d’attente.",
+"Bilal : Pour la vérification, j’avais annoncé quatre-vingts secondes par kit.",
+"Sara : C’était l’ancienne mesure. Je corrige : le cycle actuel de la vérification est de soixante-dix secondes par kit.",
+"Bilal : Oui, je confirme les soixante-dix secondes. Je suis responsable de la vérification. Avant cette étape, seize kits attendent pendant douze minutes. Nous n’avons pas mesuré le temps à valeur ajoutée de la vérification.",
+"Nadia : Je suis responsable de la fermeture. Le cycle unitaire est de quarante-cinq secondes par kit, dont trente secondes de valeur ajoutée. Avant la fermeture, le stock est nul et l’attente est de zéro minute. Ces deux zéros ont été observés.",
+"Amine : Et le changement de série de la fermeture ?",
+"Nadia : Il prend neuf minutes. C’est un réglage entre deux séries, pas le temps de cycle d’un kit.",
+"Sara : Entre préparation et vérification, les kits avancent en flux poussé. Entre vérification et fermeture, nous utilisons une file FIFO.",
+"Amine : Après la fermeture, vingt-quatre kits terminés attendent l’expédition pendant une heure et quinze minutes.",
+"Sara : Maintenance Sud transmet une commande chaque matin à l’ordonnancement. L’ordonnancement envoie ensuite un programme quotidien à Yasmine, au poste de préparation.",
+"Bilal : Lorsqu’un kit est incomplet, la vérification envoie une alerte au poste de préparation. Le kit retourne alors en préparation avant de repasser en vérification. Nous n’avons mesuré ni le stock ni l’attente de cette boucle de retouche.",
+"Amine : Le mois prochain, nous voudrions réduire le cycle de préparation à quatre-vingt-dix secondes. C’est un objectif futur : aujourd’hui, il reste à deux minutes.",
+"Nadia : Pour les K43, la fermeture prend soixante secondes et le stock avant fermeture est de dix kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+"Amine : Très bien. Et les six personnes qui vont déjeuner à treize heures, on confirme après la réunion. Ça ne concerne pas la cartographie."
+]

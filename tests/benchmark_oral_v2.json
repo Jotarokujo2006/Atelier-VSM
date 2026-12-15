@@ -1,0 +1,980 @@
+[
+  {
+    "name": "oral_dev_cartons",
+    "split": "development",
+    "transcript": {
+      "source_file": "oral_dev_cartons.synthetic.json",
+      "synthetic": true,
+      "provenance": "Hand-authored simulated ASR; no audio and no actual ElevenLabs inference",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21.2,
+          "speaker": "SPEAKER_00",
+          "text": "Bon euh on décrit la fabrication des cartons P42. Le parcours normal est découpe puis pliage puis collage. Le fournisseur est Papier Ouest et le client est Boutique Iris. Le service ordonnancement pilote la production. On a une demande de 160 cartons par jour. Le temps net disponible est 400 minutes par jour."
+        },
+        {
+          "start": 21.8,
+          "end": 39.0,
+          "speaker": "SPEAKER_01",
+          "text": "Moi c'est Lina je suis responsable de la découpe. Le cycle de découpe est 30 secondes par carton dont 20 secondes de valeur ajoutée. Avant découpe le stock est 24 cartons et l'attente 12 minutes. Entre découpe et pliage le transfert est poussé."
+        },
+        {
+          "start": 39.6,
+          "end": 56.0,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Adam responsable du pliage. Le cycle du pliage est une minute quinze par carton dont 50 secondes de valeur ajoutée. Avant pliage le stock est 8 cartons et l'attente 6 minutes. Entre pliage et collage le transfert est FIFO."
+        },
+        {
+          "start": 56.6,
+          "end": 75.0,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Nora responsable du collage. Le cycle actuel du collage est 40 secondes par carton. La valeur ajoutée du collage n'a pas été mesurée. Avant collage le stock est zéro carton et l'attente zéro minute. Après collage 10 cartons terminés attendent l'expédition pendant 35 minutes."
+        },
+        {
+          "start": 75.6,
+          "end": 98.8,
+          "speaker": "SPEAKER_01",
+          "text": "Boutique Iris envoie une commande quotidienne à l'ordonnancement qui transmet un programme quotidien au poste découpe. Pour les produits P43 le pliage dure 180 secondes par carton. Cette référence est hors périmètre. Pour revenir au P42 le cycle du pliage est bien 75 secondes. L'objectif futur du collage est 25 secondes par carton, ce n'est pas encore mesuré."
+        }
+      ],
+      "speaker_segments": [
+        {
+          "start": 0,
+          "end": 21.2,
+          "speaker": "SPEAKER_00",
+          "text": "Bon euh on décrit la fabrication des cartons P42. Le parcours normal est découpe puis pliage puis collage. Le fournisseur est Papier Ouest et le client est Boutique Iris. Le service ordonnancement pilote la production. On a une demande de 160 cartons par jour. Le temps net disponible est 400 minutes par jour."
+        },
+        {
+          "start": 21.8,
+          "end": 39.0,
+          "speaker": "SPEAKER_01",
+          "text": "Moi c'est Lina je suis responsable de la découpe. Le cycle de découpe est 30 secondes par carton dont 20 secondes de valeur ajoutée. Avant découpe le stock est 24 cartons et l'attente 12 minutes. Entre découpe et pliage le transfert est poussé."
+        },
+        {
+          "start": 39.6,
+          "end": 56.0,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Adam responsable du pliage. Le cycle du pliage est une minute quinze par carton dont 50 secondes de valeur ajoutée. Avant pliage le stock est 8 cartons et l'attente 6 minutes. Entre pliage et collage le transfert est FIFO.",
+          "uncertain": true
+        },
+        {
+          "start": 56.6,
+          "end": 75.0,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Nora responsable du collage. Le cycle actuel du collage est 40 secondes par carton. La valeur ajoutée du collage n'a pas été mesurée. Avant collage le stock est zéro carton et l'attente zéro minute. Après collage 10 cartons terminés attendent l'expédition pendant 35 minutes."
+        },
+        {
+          "start": 75.6,
+          "end": 98.8,
+          "speaker": "SPEAKER_01",
+          "text": "Boutique Iris envoie une commande quotidienne à l'ordonnancement qui transmet un programme quotidien au poste découpe. Pour les produits P43 le pliage dure 180 secondes par carton. Cette référence est hors périmètre. Pour revenir au P42 le cycle du pliage est bien 75 secondes. L'objectif futur du collage est 25 secondes par carton, ce n'est pas encore mesuré."
+        }
+      ]
+    },
+    "expected": {
+      "Découpe": {
+        "cycle_s": 30,
+        "va_s": 20,
+        "stock_avant": 24,
+        "attente_avant_min": 12
+      },
+      "Pliage": {
+        "cycle_s": 75,
+        "va_s": 50,
+        "stock_avant": 8,
+        "attente_avant_min": 6
+      },
+      "Collage": {
+        "cycle_s": 40,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Découpe": "Lina",
+      "Pliage": "Adam",
+      "Collage": "Nora"
+    },
+    "strict": true,
+    "project": {
+      "fournisseur": "Papier Ouest",
+      "client": "Boutique Iris",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 160,
+      "minutes_disponibles_par_jour": 400
+    },
+    "output": {
+      "stock": 10,
+      "attente_min": 35
+    },
+    "transfers": {
+      "Pliage": "Poussé",
+      "Collage": "FIFO"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "découpe",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "oral_dev_fragmentation",
+    "split": "development",
+    "transcript": {
+      "source_file": "oral_dev_fragmentation.synthetic.json",
+      "synthetic": true,
+      "provenance": "Hand-authored simulated ASR; no audio and no actual ElevenLabs inference",
+      "segments": [
+        {
+          "start": 0,
+          "end": 14.0,
+          "speaker": "SPEAKER_00",
+          "text": "Bonjour on étudie les dossiers. Le parcours normal est réception puis saisie puis validation. Notre client est Agence Jade. La demande est 70 dossiers par jour. Le temps net disponible est 350 minutes par jour."
+        },
+        {
+          "start": 14.6,
+          "end": 20.2,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Salma responsable de la réception. A la réception le cycle est de"
+        },
+        {
+          "start": 20.8,
+          "end": 29.2,
+          "speaker": "SPEAKER_01",
+          "text": "45 secondes par dossier dont 25 secondes de valeur ajoutée. Avant réception le stock est 11 dossiers et l'attente 8 minutes."
+        },
+        {
+          "start": 29.8,
+          "end": 47.8,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Karim responsable de la saisie. Pour la saisie j'avais annoncé 100 secondes par dossier. Je corrige le cycle actuel de saisie est 85 secondes par dossier dont 60 secondes de valeur ajoutée. Avant saisie le stock est 5 dossiers et l'attente 4 minutes."
+        },
+        {
+          "start": 48.4,
+          "end": 66.4,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Inès responsable de la validation. A la validation le cycle est 55 secondes par dossier. La valeur ajoutée de la validation est inconnue. Avant validation aucun stock et zéro minute d'attente. Après validation 6 dossiers terminés attendent l'expédition pendant une heure quinze minutes."
+        },
+        {
+          "start": 67.0,
+          "end": 81.4,
+          "speaker": "SPEAKER_02",
+          "text": "On voudrait automatiser une partie de la saisie. Le cycle cible futur de saisie serait 50 secondes. Mais pour aujourd'hui le cycle actuel de saisie reste 85 secondes. On ne rajoute pas l'automatisation comme nouvelle étape."
+        }
+      ],
+      "speaker_segments": [
+        {
+          "start": 0,
+          "end": 14.0,
+          "speaker": "SPEAKER_00",
+          "text": "Bonjour on étudie les dossiers. Le parcours normal est réception puis saisie puis validation. Notre client est Agence Jade. La demande est 70 dossiers par jour. Le temps net disponible est 350 minutes par jour."
+        },
+        {
+          "start": 14.6,
+          "end": 20.2,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Salma responsable de la réception. A la réception le cycle est de"
+        },
+        {
+          "start": 20.8,
+          "end": 29.2,
+          "speaker": "SPEAKER_01",
+          "text": "45 secondes par dossier dont 25 secondes de valeur ajoutée. Avant réception le stock est 11 dossiers et l'attente 8 minutes.",
+          "uncertain": true
+        },
+        {
+          "start": 29.8,
+          "end": 47.8,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Karim responsable de la saisie. Pour la saisie j'avais annoncé 100 secondes par dossier. Je corrige le cycle actuel de saisie est 85 secondes par dossier dont 60 secondes de valeur ajoutée. Avant saisie le stock est 5 dossiers et l'attente 4 minutes."
+        },
+        {
+          "start": 48.4,
+          "end": 66.4,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Inès responsable de la validation. A la validation le cycle est 55 secondes par dossier. La valeur ajoutée de la validation est inconnue. Avant validation aucun stock et zéro minute d'attente. Après validation 6 dossiers terminés attendent l'expédition pendant une heure quinze minutes."
+        },
+        {
+          "start": 67.0,
+          "end": 81.4,
+          "speaker": "SPEAKER_02",
+          "text": "On voudrait automatiser une partie de la saisie. Le cycle cible futur de saisie serait 50 secondes. Mais pour aujourd'hui le cycle actuel de saisie reste 85 secondes. On ne rajoute pas l'automatisation comme nouvelle étape."
+        }
+      ]
+    },
+    "expected": {
+      "Réception": {
+        "cycle_s": 45,
+        "va_s": 25,
+        "stock_avant": 11,
+        "attente_avant_min": 8
+      },
+      "Saisie": {
+        "cycle_s": 85,
+        "va_s": 60,
+        "stock_avant": 5,
+        "attente_avant_min": 4
+      },
+      "Validation": {
+        "cycle_s": 55,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Réception": "Salma",
+      "Saisie": "Karim",
+      "Validation": "Inès"
+    },
+    "strict": true,
+    "project": {
+      "client": "Agence Jade",
+      "demande_par_jour": 70,
+      "minutes_disponibles_par_jour": 350
+    },
+    "output": {
+      "stock": 6,
+      "attente_min": 75
+    }
+  },
+  {
+    "name": "oral_validation_bouteilles",
+    "split": "validation",
+    "transcript": {
+      "source_file": "oral_validation_bouteilles.synthetic.json",
+      "synthetic": true,
+      "provenance": "Hand-authored simulated ASR; no audio and no actual ElevenLabs inference",
+      "segments": [
+        {
+          "start": 0,
+          "end": 19.6,
+          "speaker": "SPEAKER_00",
+          "text": "Oui bon on reprend les bouteilles. Le parcours normal est rinçage puis remplissage puis bouchage. Le fournisseur est Verre Nord. Notre client est Jardin Bleu. Le service planification pilote la production. La demande actuelle est 210 bouteilles par jour et le temps net disponible est 420 minutes par jour."
+        },
+        {
+          "start": 20.2,
+          "end": 36.2,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Mehdi responsable du rinçage. Le cycle du rinçage est 24 secondes par bouteille dont 16 secondes de valeur ajoutée. Avant rinçage le stock est 30 bouteilles et l'attente 10 minutes. Entre rinçage et remplissage le transfert est poussé."
+        },
+        {
+          "start": 36.8,
+          "end": 54.0,
+          "speaker": "SPEAKER_02",
+          "text": "Moi c'est Aya responsable du remplissage. Le cycle actuel du remplissage est 36 secondes par bouteille dont 28 secondes de valeur ajoutée. Avant remplissage 12 bouteilles sont en stock et l'attente est 5 minutes. Entre remplissage et bouchage nous utilisons une file FIFO."
+        },
+        {
+          "start": 54.6,
+          "end": 76.6,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Rayan responsable du bouchage. Le cycle du bouchage est 18 secondes par bouteille dont 14 secondes de valeur ajoutée. Avant bouchage le stock est zéro bouteille et l'attente zéro minute. Ces zéros sont observés. Après bouchage les produits finis attendent l'expédition avec un stock de 20 bouteilles et une attente de 45 minutes."
+        },
+        {
+          "start": 77.2,
+          "end": 93.6,
+          "speaker": "SPEAKER_01",
+          "text": "Jardin Bleu envoie une commande quotidienne à la planification. La planification transmet un programme quotidien au rinçage. On a aussi parlé d'un objectif de 300 bouteilles par jour. Ce serait pour l'année prochaine. La demande actuelle reste 210 bouteilles par jour."
+        }
+      ],
+      "speaker_segments": [
+        {
+          "start": 0,
+          "end": 19.6,
+          "speaker": "SPEAKER_00",
+          "text": "Oui bon on reprend les bouteilles. Le parcours normal est rinçage puis remplissage puis bouchage. Le fournisseur est Verre Nord. Notre client est Jardin Bleu. Le service planification pilote la production. La demande actuelle est 210 bouteilles par jour et le temps net disponible est 420 minutes par jour."
+        },
+        {
+          "start": 20.2,
+          "end": 36.2,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Mehdi responsable du rinçage. Le cycle du rinçage est 24 secondes par bouteille dont 16 secondes de valeur ajoutée. Avant rinçage le stock est 30 bouteilles et l'attente 10 minutes. Entre rinçage et remplissage le transfert est poussé."
+        },
+        {
+          "start": 36.8,
+          "end": 54.0,
+          "speaker": "SPEAKER_02",
+          "text": "Moi c'est Aya responsable du remplissage. Le cycle actuel du remplissage est 36 secondes par bouteille dont 28 secondes de valeur ajoutée. Avant remplissage 12 bouteilles sont en stock et l'attente est 5 minutes. Entre remplissage et bouchage nous utilisons une file FIFO.",
+          "uncertain": true
+        },
+        {
+          "start": 54.6,
+          "end": 76.6,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Rayan responsable du bouchage. Le cycle du bouchage est 18 secondes par bouteille dont 14 secondes de valeur ajoutée. Avant bouchage le stock est zéro bouteille et l'attente zéro minute. Ces zéros sont observés. Après bouchage les produits finis attendent l'expédition avec un stock de 20 bouteilles et une attente de 45 minutes."
+        },
+        {
+          "start": 77.2,
+          "end": 93.6,
+          "speaker": "SPEAKER_01",
+          "text": "Jardin Bleu envoie une commande quotidienne à la planification. La planification transmet un programme quotidien au rinçage. On a aussi parlé d'un objectif de 300 bouteilles par jour. Ce serait pour l'année prochaine. La demande actuelle reste 210 bouteilles par jour."
+        }
+      ]
+    },
+    "expected": {
+      "Rinçage": {
+        "cycle_s": 24,
+        "va_s": 16,
+        "stock_avant": 30,
+        "attente_avant_min": 10
+      },
+      "Remplissage": {
+        "cycle_s": 36,
+        "va_s": 28,
+        "stock_avant": 12,
+        "attente_avant_min": 5
+      },
+      "Bouchage": {
+        "cycle_s": 18,
+        "va_s": 14,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Rinçage": "Mehdi",
+      "Remplissage": "Aya",
+      "Bouchage": "Rayan"
+    },
+    "strict": true,
+    "project": {
+      "fournisseur": "Verre Nord",
+      "client": "Jardin Bleu",
+      "pilotage": "planification",
+      "demande_par_jour": 210,
+      "minutes_disponibles_par_jour": 420
+    },
+    "output": {
+      "stock": 20,
+      "attente_min": 45
+    },
+    "transfers": {
+      "Remplissage": "Poussé",
+      "Bouchage": "FIFO"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "rinçage",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "oral_validation_moteurs",
+    "split": "validation",
+    "transcript": {
+      "source_file": "oral_validation_moteurs.synthetic.json",
+      "synthetic": true,
+      "provenance": "Hand-authored simulated ASR; no audio and no actual ElevenLabs inference",
+      "segments": [
+        {
+          "start": 0,
+          "end": 17.6,
+          "speaker": "SPEAKER_00",
+          "text": "Bonjour on décrit la fabrication des moteurs M61. Le parcours normal est bobinage puis assemblage puis essai. Le fournisseur est Cuivre Atlas et le client est Mobilité Sud. La demande est 60 moteurs par jour. Le temps net disponible est 390 minutes par jour."
+        },
+        {
+          "start": 18.2,
+          "end": 31.4,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Amine responsable du bobinage. Le cycle du bobinage est de deux minutes par moteur dont 90 secondes de valeur ajoutée. Avant bobinage le stock est 16 moteurs et l'attente 22 minutes."
+        },
+        {
+          "start": 32.0,
+          "end": 50.4,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Samira responsable de l'assemblage. J'avais annoncé un cycle d'assemblage de 200 secondes par moteur. Non je rectifie le cycle actuel de l'assemblage est 175 secondes par moteur dont 140 secondes de valeur ajoutée. Avant assemblage le stock est 9 moteurs et l'attente 13 minutes."
+        },
+        {
+          "start": 51.0,
+          "end": 71.4,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Lucas responsable de l'essai. Pour l'essai le cycle est de 65 secondes par moteur. Le temps à valeur ajoutée de l'essai n'a pas été mesuré. Avant essai le stock est zéro moteur et l'attente zéro minute. Après essai 7 moteurs terminés attendent l'expédition pendant une heure et vingt minutes."
+        },
+        {
+          "start": 72.0,
+          "end": 92.0,
+          "speaker": "SPEAKER_01",
+          "text": "Attention pour les modèles M62 l'assemblage dure 260 secondes et le stock avant assemblage est de 4 moteurs. Cette autre référence est hors périmètre. Pour nos M61 l'objectif futur de l'assemblage est 150 secondes par moteur. Ce n'est pas le cycle actuel. Le cycle actuel de l'assemblage reste 175 secondes."
+        }
+      ],
+      "speaker_segments": [
+        {
+          "start": 0,
+          "end": 17.6,
+          "speaker": "SPEAKER_00",
+          "text": "Bonjour on décrit la fabrication des moteurs M61. Le parcours normal est bobinage puis assemblage puis essai. Le fournisseur est Cuivre Atlas et le client est Mobilité Sud. La demande est 60 moteurs par jour. Le temps net disponible est 390 minutes par jour."
+        },
+        {
+          "start": 18.2,
+          "end": 31.4,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Amine responsable du bobinage. Le cycle du bobinage est de deux minutes par moteur dont 90 secondes de valeur ajoutée. Avant bobinage le stock est 16 moteurs et l'attente 22 minutes."
+        },
+        {
+          "start": 32.0,
+          "end": 50.4,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Samira responsable de l'assemblage. J'avais annoncé un cycle d'assemblage de 200 secondes par moteur. Non je rectifie le cycle actuel de l'assemblage est 175 secondes par moteur dont 140 secondes de valeur ajoutée. Avant assemblage le stock est 9 moteurs et l'attente 13 minutes.",
+          "uncertain": true
+        },
+        {
+          "start": 51.0,
+          "end": 71.4,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Lucas responsable de l'essai. Pour l'essai le cycle est de 65 secondes par moteur. Le temps à valeur ajoutée de l'essai n'a pas été mesuré. Avant essai le stock est zéro moteur et l'attente zéro minute. Après essai 7 moteurs terminés attendent l'expédition pendant une heure et vingt minutes."
+        },
+        {
+          "start": 72.0,
+          "end": 92.0,
+          "speaker": "SPEAKER_01",
+          "text": "Attention pour les modèles M62 l'assemblage dure 260 secondes et le stock avant assemblage est de 4 moteurs. Cette autre référence est hors périmètre. Pour nos M61 l'objectif futur de l'assemblage est 150 secondes par moteur. Ce n'est pas le cycle actuel. Le cycle actuel de l'assemblage reste 175 secondes."
+        }
+      ]
+    },
+    "expected": {
+      "Bobinage": {
+        "cycle_s": 120,
+        "va_s": 90,
+        "stock_avant": 16,
+        "attente_avant_min": 22
+      },
+      "Assemblage": {
+        "cycle_s": 175,
+        "va_s": 140,
+        "stock_avant": 9,
+        "attente_avant_min": 13
+      },
+      "Essai": {
+        "cycle_s": 65,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Bobinage": "Amine",
+      "Assemblage": "Samira",
+      "Essai": "Lucas"
+    },
+    "strict": true,
+    "project": {
+      "fournisseur": "Cuivre Atlas",
+      "client": "Mobilité Sud",
+      "demande_par_jour": 60,
+      "minutes_disponibles_par_jour": 390
+    },
+    "output": {
+      "stock": 7,
+      "attente_min": 80
+    }
+  },
+  {
+    "name": "oral_validation_commandes",
+    "split": "validation",
+    "transcript": {
+      "source_file": "oral_validation_commandes.synthetic.json",
+      "synthetic": true,
+      "provenance": "Hand-authored simulated ASR; no audio and no actual ElevenLabs inference",
+      "segments": [
+        {
+          "start": 0,
+          "end": 17.2,
+          "speaker": "SPEAKER_00",
+          "text": "Alors euh pour les commandes le parcours normal est enregistrement puis préparation puis vérification. Le client est Comptoir Central. Le service ordonnancement pilote la production. La demande est quatre-vingts commandes par jour. Le temps net disponible est trois cent soixante minutes par jour."
+        },
+        {
+          "start": 17.8,
+          "end": 30.6,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Sarah responsable de l'enregistrement. A l'enregistrement le cycle est 35 secondes par commande dont 20 secondes de valeur ajoutée. Avant enregistrement le stock est 6 commandes et l'attente 4 minutes."
+        },
+        {
+          "start": 31.2,
+          "end": 48.4,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Hugo responsable de la préparation. A la préparation le cycle est une minute trente par commande dont 65 secondes de valeur ajoutée. Avant préparation le stock est 10 commandes et l'attente 12 minutes. Entre préparation et vérification le transfert est FIFO."
+        },
+        {
+          "start": 49.0,
+          "end": 54.6,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Lina responsable de la vérification. Le cycle de la vérification est de"
+        },
+        {
+          "start": 55.2,
+          "end": 65.2,
+          "speaker": "SPEAKER_00",
+          "text": "40 secondes par commande. La valeur ajoutée de la vérification n'a pas été mesurée. Avant vérification le stock est zéro commande et l'attente zéro minute."
+        },
+        {
+          "start": 65.8,
+          "end": 80.6,
+          "speaker": "SPEAKER_02",
+          "text": "Après vérification les commandes terminées attendent l'expédition. Le stock en sortie est 8 commandes et l'attente en sortie est 30 minutes. Comptoir Central envoie une commande quotidienne à l'ordonnancement. L'ordonnancement transmet un programme quotidien à la préparation."
+        },
+        {
+          "start": 81.2,
+          "end": 96.4,
+          "speaker": "SPEAKER_00",
+          "text": "Pour la préparation on avait évoqué 70 secondes l'an prochain, mais c'est un objectif futur. La préparation prend actuellement 90 secondes par commande. Voilà le rangement du bureau sera traité ailleurs ce n'est pas une étape du processus."
+        }
+      ],
+      "speaker_segments": [
+        {
+          "start": 0,
+          "end": 17.2,
+          "speaker": "SPEAKER_00",
+          "text": "Alors euh pour les commandes le parcours normal est enregistrement puis préparation puis vérification. Le client est Comptoir Central. Le service ordonnancement pilote la production. La demande est quatre-vingts commandes par jour. Le temps net disponible est trois cent soixante minutes par jour."
+        },
+        {
+          "start": 17.8,
+          "end": 30.6,
+          "speaker": "SPEAKER_01",
+          "text": "Je suis Sarah responsable de l'enregistrement. A l'enregistrement le cycle est 35 secondes par commande dont 20 secondes de valeur ajoutée. Avant enregistrement le stock est 6 commandes et l'attente 4 minutes."
+        },
+        {
+          "start": 31.2,
+          "end": 48.4,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Hugo responsable de la préparation. A la préparation le cycle est une minute trente par commande dont 65 secondes de valeur ajoutée. Avant préparation le stock est 10 commandes et l'attente 12 minutes. Entre préparation et vérification le transfert est FIFO.",
+          "uncertain": true
+        },
+        {
+          "start": 49.0,
+          "end": 54.6,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Lina responsable de la vérification. Le cycle de la vérification est de"
+        },
+        {
+          "start": 55.2,
+          "end": 65.2,
+          "speaker": "SPEAKER_00",
+          "text": "40 secondes par commande. La valeur ajoutée de la vérification n'a pas été mesurée. Avant vérification le stock est zéro commande et l'attente zéro minute."
+        },
+        {
+          "start": 65.8,
+          "end": 80.6,
+          "speaker": "SPEAKER_02",
+          "text": "Après vérification les commandes terminées attendent l'expédition. Le stock en sortie est 8 commandes et l'attente en sortie est 30 minutes. Comptoir Central envoie une commande quotidienne à l'ordonnancement. L'ordonnancement transmet un programme quotidien à la préparation."
+        },
+        {
+          "start": 81.2,
+          "end": 96.4,
+          "speaker": "SPEAKER_00",
+          "text": "Pour la préparation on avait évoqué 70 secondes l'an prochain, mais c'est un objectif futur. La préparation prend actuellement 90 secondes par commande. Voilà le rangement du bureau sera traité ailleurs ce n'est pas une étape du processus."
+        }
+      ]
+    },
+    "expected": {
+      "Enregistrement": {
+        "cycle_s": 35,
+        "va_s": 20,
+        "stock_avant": 6,
+        "attente_avant_min": 4
+      },
+      "Préparation": {
+        "cycle_s": 90,
+        "va_s": 65,
+        "stock_avant": 10,
+        "attente_avant_min": 12
+      },
+      "Vérification": {
+        "cycle_s": 40,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Enregistrement": "Sarah",
+      "Préparation": "Hugo",
+      "Vérification": "Lina"
+    },
+    "strict": true,
+    "project": {
+      "client": "Comptoir Central",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 80,
+      "minutes_disponibles_par_jour": 360
+    },
+    "output": {
+      "stock": 8,
+      "attente_min": 30
+    },
+    "transfers": {
+      "Vérification": "FIFO"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "préparation",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "oral_validation_panneaux",
+    "split": "validation",
+    "transcript": {
+      "source_file": "oral_validation_panneaux.synthetic.json",
+      "synthetic": true,
+      "provenance": "Hand-authored simulated ASR; no audio and no actual ElevenLabs inference",
+      "segments": [
+        {
+          "start": 0,
+          "end": 18.8,
+          "speaker": "SPEAKER_00",
+          "text": "On reprend les panneaux S24. Nous cartographions la référence S24. Le parcours normal est découpe puis perçage puis finition. Le fournisseur est Bois Clair et le client est Atelier Delta. La demande est 100 panneaux par jour et le temps net disponible est 400 minutes par jour."
+        },
+        {
+          "start": 19.4,
+          "end": 33.0,
+          "speaker": "SPEAKER_01",
+          "text": "Moi c'est Nora responsable de la découpe. Pour la découpe le cycle est 55 secondes par panneau dont 40 secondes de valeur ajoutée. Avant découpe le stock est 20 panneaux et l'attente 15 minutes."
+        },
+        {
+          "start": 33.6,
+          "end": 49.6,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Karim responsable du perçage. Le cycle du perçage est 80 secondes par panneau dont 60 secondes de valeur ajoutée. Avant perçage le stock est 7 panneaux et l'attente 6 minutes. Entre perçage et finition le transfert est tiré."
+        },
+        {
+          "start": 50.2,
+          "end": 67.0,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Inès responsable de la finition. Pour la finition le cycle actuel est 45 secondes par panneau. On n'a pas encore mesuré le temps à valeur ajoutée de la finition. Avant finition le stock est zéro panneau et l'attente zéro minute."
+        },
+        {
+          "start": 67.6,
+          "end": 85.6,
+          "speaker": "SPEAKER_01",
+          "text": "Après finition 14 panneaux terminés attendent l'expédition pendant 50 minutes. Les 14 sont après finition pas avant finition. Pour les produits S25 le perçage dure 130 secondes par panneau. Cette référence est hors périmètre. On confirme pour S24 un cycle de perçage de 80 secondes."
+        }
+      ],
+      "speaker_segments": [
+        {
+          "start": 0,
+          "end": 18.8,
+          "speaker": "SPEAKER_00",
+          "text": "On reprend les panneaux S24. Nous cartographions la référence S24. Le parcours normal est découpe puis perçage puis finition. Le fournisseur est Bois Clair et le client est Atelier Delta. La demande est 100 panneaux par jour et le temps net disponible est 400 minutes par jour."
+        },
+        {
+          "start": 19.4,
+          "end": 33.0,
+          "speaker": "SPEAKER_01",
+          "text": "Moi c'est Nora responsable de la découpe. Pour la découpe le cycle est 55 secondes par panneau dont 40 secondes de valeur ajoutée. Avant découpe le stock est 20 panneaux et l'attente 15 minutes."
+        },
+        {
+          "start": 33.6,
+          "end": 49.6,
+          "speaker": "SPEAKER_02",
+          "text": "Je suis Karim responsable du perçage. Le cycle du perçage est 80 secondes par panneau dont 60 secondes de valeur ajoutée. Avant perçage le stock est 7 panneaux et l'attente 6 minutes. Entre perçage et finition le transfert est tiré.",
+          "uncertain": true
+        },
+        {
+          "start": 50.2,
+          "end": 67.0,
+          "speaker": "SPEAKER_00",
+          "text": "Je suis Inès responsable de la finition. Pour la finition le cycle actuel est 45 secondes par panneau. On n'a pas encore mesuré le temps à valeur ajoutée de la finition. Avant finition le stock est zéro panneau et l'attente zéro minute."
+        },
+        {
+          "start": 67.6,
+          "end": 85.6,
+          "speaker": "SPEAKER_01",
+          "text": "Après finition 14 panneaux terminés attendent l'expédition pendant 50 minutes. Les 14 sont après finition pas avant finition. Pour les produits S25 le perçage dure 130 secondes par panneau. Cette référence est hors périmètre. On confirme pour S24 un cycle de perçage de 80 secondes."
+        }
+      ]
+    },
+    "expected": {
+      "Découpe": {
+        "cycle_s": 55,
+        "va_s": 40,
+        "stock_avant": 20,
+        "attente_avant_min": 15
+      },
+      "Perçage": {
+        "cycle_s": 80,
+        "va_s": 60,
+        "stock_avant": 7,
+        "attente_avant_min": 6
+      },
+      "Finition": {
+        "cycle_s": 45,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Découpe": "Nora",
+      "Perçage": "Karim",
+      "Finition": "Inès"
+    },
+    "strict": true,
+    "project": {
+      "fournisseur": "Bois Clair",
+      "client": "Atelier Delta",
+      "demande_par_jour": 100,
+      "minutes_disponibles_par_jour": 400
+    },
+    "output": {
+      "stock": 14,
+      "attente_min": 50
+    },
+    "transfers": {
+      "Finition": "Tiré"
+    },
+    "transfer_convention": "incoming"
+  },
+  {
+    "name": "oral_validation_coffrets_long",
+    "split": "validation",
+    "transcript": {
+      "source_file": "coffrets.synthetic.json",
+      "synthetic": true,
+      "provenance": "Simulated transcript only; no real audio recognition",
+      "segments": [
+        {
+          "text": "Bonjour à tous. Aujourd'hui nous cartographions la référence A32 des coffrets électriques. Les coffrets A33 ne font pas partie de cette étude. On veut décrire la situation actuelle pas les améliorations prévues. Le parcours normal comprend quatre étapes : préparation puis câblage puis contrôle électrique puis fermeture. La réunion achats et la réception administrative ne sont pas des opérations supplémentaires de ce parcours.",
+          "start": 0,
+          "end": 25.2,
+          "speaker": "SPEAKER_00"
+        },
+        {
+          "text": "Je suis Nadia du service ordonnancement. Le fournisseur est Composants Horizon et le client est Soléa Industrie. Le service ordonnancement pilote la production. La demande actuelle est de quatre-vingt-seize coffrets par jour. Le commercial évoque 120 coffrets par jour le trimestre prochain mais c'est une demande future non confirmée. Le temps net disponible est 420 minutes par jour. Les pauses sont déjà retirées de ces 420 minutes.",
+          "start": 26.0,
+          "end": 52.8,
+          "speaker": "SPEAKER_01"
+        },
+        {
+          "text": "Je suis Amine responsable de la préparation. Nous constituons les kits avec les composants disponibles au magasin. Le cycle actuel de préparation est de deux minutes par coffret dont une minute trente de valeur ajoutée. Avant préparation nous avons 36 kits en stock et 45 minutes d'attente. La semaine dernière nous avions 50 kits avant préparation. C'était une ancienne mesure. Le stock actuel avant préparation est 36 kits. Entre préparation et câblage le transfert est poussé.",
+          "start": 53.6,
+          "end": 84.0,
+          "speaker": "SPEAKER_02"
+        },
+        {
+          "text": "Pour le rangement du poste on n'a pas fini les travaux. L'objectif futur de préparation est une minute quarante-cinq de cycle par coffret. Ce temps n'est pas encore observé. Le cycle actuel de préparation reste deux minutes par coffret. Le rangement est une action d'amélioration pas une étape supplémentaire. On peut passer au câblage.",
+          "start": 84.8,
+          "end": 106.4,
+          "speaker": "SPEAKER_02"
+        },
+        {
+          "text": "Je suis Samira responsable du câblage. J'avais annoncé un cycle de câblage de trois minutes vingt. Je corrige : le cycle actuel de câblage est de trois minutes dix par coffret soit 190 secondes. La valeur ajoutée du câblage est de deux minutes trente par coffret soit 150 secondes. Avant câblage il y a 18 kits en stock et 25 minutes d'attente. Entre câblage et contrôle électrique le transfert est FIFO.",
+          "start": 107.2,
+          "end": 135.6,
+          "speaker": "SPEAKER_03"
+        },
+        {
+          "text": "Pour les produits A33 le câblage dure quatre minutes vingt par coffret et le stock avant câblage est de sept kits. Ces mesures concernent uniquement A33 et sont hors périmètre. Pour revenir aux A32 le cycle actuel du câblage reste 190 secondes par coffret. Nous n'avons pas deux valeurs concurrentes la seconde mesure remplace bien l'annonce initiale.",
+          "start": 136.4,
+          "end": 159.2,
+          "speaker": "SPEAKER_03"
+        },
+        {
+          "text": "Je suis Lucas responsable du contrôle électrique. Le cycle du contrôle électrique est 50 secondes par coffret. La valeur ajoutée du contrôle électrique n'a pas été mesurée donc elle est inconnue. Avant contrôle électrique le stock est zéro coffret et l'attente zéro minute. Ces deux zéros ont été observés ce ne sont pas des informations manquantes. Entre contrôle électrique et fermeture le transfert est poussé.",
+          "start": 160.0,
+          "end": 186.0,
+          "speaker": "SPEAKER_04"
+        },
+        {
+          "text": "Je suis également Lucas responsable de la fermeture. La fermeture est une opération distincte du contrôle électrique même si j'interviens aux deux postes. Le cycle de fermeture est de 40 secondes par coffret dont 30 secondes de valeur ajoutée. Avant fermeture le stock est de 6 coffrets et l'attente de 8 minutes. Après fermeture 24 coffrets terminés attendent l'expédition pendant une heure quinze minutes.",
+          "start": 186.8,
+          "end": 212.4,
+          "speaker": "SPEAKER_04"
+        },
+        {
+          "text": "Pour préciser les échanges d'information Soléa Industrie envoie une commande quotidienne à l'ordonnancement. L'ordonnancement transmet un programme quotidien à la préparation. Le contrôle électrique transmet un bilan quotidien des défauts à l'ordonnancement. Ces messages ne sont pas des déplacements physiques de coffrets. Nous n'avons pas établi de mode particulier pour le transfert final vers le client.",
+          "start": 213.2,
+          "end": 235.6,
+          "speaker": "SPEAKER_01"
+        },
+        {
+          "text": "Pour conclure nous gardons les mesures actuelles des A32 et nous laissons les objectifs dans les actions d'amélioration. Nous allons étudier l'achat d'une visseuse et le rangement des outils mais nous ne les ajoutons pas au parcours. Les opérateurs ont vérifié leurs relevés pendant la réunion. On conserve la valeur ajoutée du contrôle électrique inconnue tant qu'elle n'a pas été mesurée. Merci à tous.",
+          "start": 236.4,
+          "end": 262.0,
+          "speaker": "SPEAKER_00"
+        }
+      ],
+      "speaker_segments": [
+        {
+          "text": "Bonjour à tous. Aujourd'hui nous cartographions la référence A32 des coffrets électriques. Les coffrets A33 ne font pas partie de cette étude. On veut décrire la situation actuelle pas les améliorations prévues. Le parcours normal comprend quatre étapes : préparation puis câblage puis contrôle électrique puis fermeture. La réunion achats et la réception administrative ne sont pas des opérations supplémentaires de ce parcours.",
+          "start": 0,
+          "end": 25.2,
+          "speaker": "SPEAKER_00"
+        },
+        {
+          "text": "Je suis Nadia du service ordonnancement. Le fournisseur est Composants Horizon et le client est Soléa Industrie. Le service ordonnancement pilote la production. La demande actuelle est de quatre-vingt-seize coffrets par jour. Le commercial évoque 120 coffrets par jour le trimestre prochain mais c'est une demande future non confirmée. Le temps net disponible est 420 minutes par jour. Les pauses sont déjà retirées de ces 420 minutes.",
+          "start": 26.0,
+          "end": 52.8,
+          "speaker": "SPEAKER_01"
+        },
+        {
+          "text": "Je suis Amine responsable de la préparation. Nous constituons les kits avec les composants disponibles au magasin. Le cycle actuel de préparation est de deux minutes par coffret dont une minute trente de valeur ajoutée. Avant préparation nous avons 36 kits en stock et 45 minutes d'attente. La semaine dernière nous avions 50 kits avant préparation. C'était une ancienne mesure. Le stock actuel avant préparation est 36 kits. Entre préparation et câblage le transfert est poussé.",
+          "start": 53.6,
+          "end": 84.0,
+          "speaker": "SPEAKER_02"
+        },
+        {
+          "text": "Pour le rangement du poste on n'a pas fini les travaux. L'objectif futur de préparation est une minute quarante-cinq de cycle par coffret. Ce temps n'est pas encore observé. Le cycle actuel de préparation reste deux minutes par coffret. Le rangement est une action d'amélioration pas une étape supplémentaire. On peut passer au câblage.",
+          "start": 84.8,
+          "end": 106.4,
+          "speaker": "SPEAKER_02"
+        },
+        {
+          "text": "Je suis Samira responsable du câblage. J'avais annoncé un cycle de câblage de trois minutes vingt. Je corrige : le cycle actuel de câblage est de trois minutes dix par coffret soit 190 secondes. La valeur ajoutée du câblage est de deux minutes trente par coffret soit 150 secondes. Avant câblage il y a 18 kits en stock et 25 minutes d'attente. Entre câblage et contrôle électrique le transfert est FIFO.",
+          "start": 107.2,
+          "end": 135.6,
+          "speaker": "SPEAKER_03"
+        },
+        {
+          "text": "Pour les produits A33 le câblage dure quatre minutes vingt par coffret et le stock avant câblage est de sept kits. Ces mesures concernent uniquement A33 et sont hors périmètre. Pour revenir aux A32 le cycle actuel du câblage reste 190 secondes par coffret. Nous n'avons pas deux valeurs concurrentes la seconde mesure remplace bien l'annonce initiale.",
+          "start": 136.4,
+          "end": 159.2,
+          "speaker": "SPEAKER_03"
+        },
+        {
+          "text": "Je suis Lucas responsable du contrôle électrique. Le cycle du contrôle électrique est 50 secondes par coffret. La valeur ajoutée du contrôle électrique n'a pas été mesurée donc elle est inconnue. Avant contrôle électrique le stock est zéro coffret et l'attente zéro minute. Ces deux zéros ont été observés ce ne sont pas des informations manquantes. Entre contrôle électrique et fermeture le transfert est poussé.",
+          "start": 160.0,
+          "end": 186.0,
+          "speaker": "SPEAKER_04"
+        },
+        {
+          "text": "Je suis également Lucas responsable de la fermeture. La fermeture est une opération distincte du contrôle électrique même si j'interviens aux deux postes. Le cycle de fermeture est de 40 secondes par coffret dont 30 secondes de valeur ajoutée. Avant fermeture le stock est de 6 coffrets et l'attente de 8 minutes. Après fermeture 24 coffrets terminés attendent l'expédition pendant une heure quinze minutes.",
+          "start": 186.8,
+          "end": 212.4,
+          "speaker": "SPEAKER_04"
+        },
+        {
+          "text": "Pour préciser les échanges d'information Soléa Industrie envoie une commande quotidienne à l'ordonnancement. L'ordonnancement transmet un programme quotidien à la préparation. Le contrôle électrique transmet un bilan quotidien des défauts à l'ordonnancement. Ces messages ne sont pas des déplacements physiques de coffrets. Nous n'avons pas établi de mode particulier pour le transfert final vers le client.",
+          "start": 213.2,
+          "end": 235.6,
+          "speaker": "SPEAKER_01"
+        },
+        {
+          "text": "Pour conclure nous gardons les mesures actuelles des A32 et nous laissons les objectifs dans les actions d'amélioration. Nous allons étudier l'achat d'une visseuse et le rangement des outils mais nous ne les ajoutons pas au parcours. Les opérateurs ont vérifié leurs relevés pendant la réunion. On conserve la valeur ajoutée du contrôle électrique inconnue tant qu'elle n'a pas été mesurée. Merci à tous.",
+          "start": 236.4,
+          "end": 262.0,
+          "speaker": "SPEAKER_00"
+        }
+      ]
+    },
+    "expected": {
+      "Préparation": {
+        "cycle_s": 120,
+        "va_s": 90,
+        "stock_avant": 36,
+        "attente_avant_min": 45
+      },
+      "Câblage": {
+        "cycle_s": 190,
+        "va_s": 150,
+        "stock_avant": 18,
+        "attente_avant_min": 25
+      },
+      "Contrôle électrique": {
+        "cycle_s": 50,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      },
+      "Fermeture": {
+        "cycle_s": 40,
+        "va_s": 30,
+        "stock_avant": 6,
+        "attente_avant_min": 8
+      }
+    },
+    "actors": {
+      "Préparation": "Amine",
+      "Câblage": "Samira",
+      "Contrôle électrique": "Lucas",
+      "Fermeture": "Lucas"
+    },
+    "project": {
+      "fournisseur": "Composants Horizon",
+      "client": "Soléa Industrie",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 96,
+      "minutes_disponibles_par_jour": 420
+    },
+    "output": {
+      "stock": 24,
+      "attente_min": 75
+    },
+    "transfers": {
+      "Câblage": "Poussé",
+      "Contrôle électrique": "FIFO",
+      "Fermeture": "Poussé"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "préparation",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      },
+      {
+        "de": "contrôle électrique",
+        "vers": "pilotage",
+        "keywords": [
+          "bilan",
+          "quotid"
+        ]
+      }
+    ],
+    "strict": true,
+    "transfer_convention": "incoming"
+  }
+]

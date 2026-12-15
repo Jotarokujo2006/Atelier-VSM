@@ -1,0 +1,121 @@
+[
+  {
+    "name": "b12_stress",
+    "segments": [
+      "Bonjour. Nous allons cartographier la fabrication des boîtiers standard, référence B12. Attention, nous fabriquons aussi des boîtiers renforcés B24, mais ils ne font pas partie de cette étude.",
+      "Pour les B12, notre fournisseur est AcierPlus et notre client est Nova Industrie. Le service planification pilote la production. Le parcours normal est découpe, puis perçage, puis assemblage, puis contrôle final, puis emballage.",
+      "Le client demande trois cents boîtiers par jour. Concernant le temps disponible, nous avons quatre cent cinquante minutes de présence, dont trente minutes de pauses. Le temps net disponible est donc de quatre cent vingt minutes par jour. Il ne faut pas utiliser les quatre cent cinquante minutes pour calculer le takt.",
+      "Commençons par la découpe. Nadia est responsable du poste, avec un seul opérateur. Avant cette opération, nous avons cent quatre-vingts ébauches en stock. Elles attendent quarante-cinq minutes en moyenne.",
+      "Le cycle de découpe est toujours de cinquante secondes ?",
+      "Non, cinquante secondes, c'était avant le remplacement de la lame. Aujourd'hui, le cycle de découpe est de quarante secondes par boîtier. Sur ces quarante secondes, trente secondes correspondent à de la valeur ajoutée. Le changement de série prend douze minutes : ce n'est pas le temps de cycle.",
+      "Pour le perçage, j'ai noté un cycle d'une minute et quinze secondes par boîtier.",
+      "Oui, soit soixante-quinze secondes par boîtier. Karim est responsable du perçage. Juste avant ce poste, soixante boîtiers attendent pendant un quart d'heure, c'est-à-dire quinze minutes. Le temps à valeur ajoutée du perçage est de cinquante secondes par boîtier.",
+      "Passons à l'assemblage. J'avais relevé quatre-vingt-dix secondes par boîtier.",
+      "Je corrige cette mesure : le cycle actuel de l'assemblage est de quatre-vingts secondes par boîtier. Les quatre-vingt-dix secondes sont une ancienne valeur. Deux opérateurs travaillent à l'assemblage, sous la responsabilité de Salma. Avant l'assemblage, le stock est de trente-cinq boîtiers et l'attente est de vingt-cinq minutes. La valeur ajoutée est de soixante secondes par boîtier.",
+      "D'accord. Je répète pour vérifier : assemblage, quatre-vingts secondes de cycle et soixante secondes de valeur ajoutée. Il ne faut pas créer une deuxième opération parce que je répète ces chiffres.",
+      "Au contrôle final, Youssef est responsable du poste. Avant le contrôle, douze boîtiers attendent pendant dix minutes. Pour le cycle, ma dernière mesure donne cinquante-cinq secondes par boîtier.",
+      "De mon côté, j'ai mesuré soixante-cinq secondes par boîtier au contrôle final, dans les mêmes conditions.",
+      "Nous ne savons pas quelle mesure est correcte. Il faut donc laisser le cycle du contrôle final non renseigné jusqu'à une nouvelle mesure. Nous n'avons pas non plus mesuré son temps à valeur ajoutée.",
+      "Pour l'emballage, Leïla est responsable. Le lot de dix boîtiers prend cinq minutes à emballer. Nous n'avons pas mesuré séparément le cycle d'un seul boîtier : gardons donc cette mesure comme une durée par lot, sans remplir automatiquement le cycle unitaire.",
+      "Avant l'emballage, il n'y a aucun stock : zéro boîtier. L'attente avant l'emballage est également de zéro minute. Ce sont bien deux valeurs mesurées égales à zéro, pas des informations manquantes.",
+      "Et après l'emballage ?",
+      "Quarante boîtiers terminés attendent l'expédition pendant une heure et demie, soit quatre-vingt-dix minutes.",
+      "Comment les postes se transmettent-ils les pièces ?",
+      "De la découpe au perçage, le flux est poussé. Entre le perçage et l'assemblage, nous utilisons une file FIFO. Entre l'assemblage et le contrôle final, le flux est poussé. Entre le contrôle final et l'emballage, le flux est tiré.",
+      "Et les informations ?",
+      "Nova Industrie envoie chaque jour sa commande au service planification. Ensuite, la planification transmet un programme quotidien à Nadia au poste de découpe. En cas de défaut, Youssef, au contrôle final, envoie une alerte à Salma, à l'assemblage. Cette alerte est un flux d'information, pas un déplacement de pièces.",
+      "Certaines pièces défectueuses reviennent-elles en assemblage ?",
+      "Oui. Après le contrôle final, les pièces conformes vont à l'emballage. Les pièces non conformes retournent à l'assemblage pour retouche, puis repassent au contrôle. Nous n'avons mesuré ni le stock ni le temps de cette boucle de retouche. Il faut signaler cette branche particulière et laisser ses mesures inconnues.",
+      "Pour le mois prochain, nous visons un cycle d'assemblage de soixante secondes et un stock de vingt boîtiers avant ce poste. Ce sont des objectifs futurs. Aujourd'hui, on conserve bien quatre-vingts secondes de cycle et trente-cinq boîtiers en stock.",
+      "Dernière précision : pour les B24, l'assemblage prend cent vingt secondes et le stock avant assemblage est de quatre-vingts boîtiers. Ces chiffres concernent une autre référence. Ils ne doivent pas remplacer les données des B12.",
+      "Très bien. Pour le déjeuner, nous avons réservé une table pour douze personnes à treize heures trente. Cela n'a aucun rapport avec les données de production. La réunion est terminée."
+    ],
+    "expected": {
+      "Découpe": {
+        "cycle_s": 40,
+        "va_s": 30,
+        "stock_avant": 180,
+        "attente_avant_min": 45
+      },
+      "Perçage": {
+        "cycle_s": 75,
+        "va_s": 50,
+        "stock_avant": 60,
+        "attente_avant_min": 15
+      },
+      "Assemblage": {
+        "cycle_s": 80,
+        "va_s": 60,
+        "stock_avant": 35,
+        "attente_avant_min": 25
+      },
+      "Contrôle final": {
+        "cycle_s": null,
+        "va_s": null,
+        "stock_avant": 12,
+        "attente_avant_min": 10
+      },
+      "Emballage": {
+        "cycle_s": null,
+        "va_s": null,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Découpe": "Nadia",
+      "Perçage": "Karim",
+      "Assemblage": "Salma",
+      "Contrôle final": "Youssef",
+      "Emballage": "Leïla"
+    },
+    "project": {
+      "fournisseur": "AcierPlus",
+      "client": "Nova Industrie",
+      "pilotage": "planification",
+      "demande_par_jour": 300,
+      "minutes_disponibles_par_jour": 420
+    },
+    "output": {
+      "stock": 40,
+      "attente_min": 90
+    },
+    "transfers": {
+      "Perçage": "Poussé",
+      "Assemblage": "FIFO",
+      "Contrôle final": "Poussé",
+      "Emballage": "Tiré"
+    },
+    "strict": true,
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "découpe",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      },
+      {
+        "de": "contrôle final",
+        "vers": "assemblage",
+        "keywords": [
+          "alerte"
+        ]
+      }
+    ],
+    "review_expected": [
+      "retouche",
+      "conflit"
+    ],
+    "transfer_convention": "incoming"
+  }
+]

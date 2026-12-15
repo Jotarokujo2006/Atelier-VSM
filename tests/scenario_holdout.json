@@ -1,0 +1,38 @@
+[
+  {
+    "name": "holdout_boulangerie",
+    "segments": [
+      "Nous étudions le pain complet. Le parcours normal est pétrissage puis façonnage. Le fournisseur est Moulin Vert, le client est Boutique Nord et le service logistique pilote la production.",
+      "La demande est cent soixante pains par jour. Le temps net disponible est trois cent soixante minutes par jour.",
+      "Au pétrissage, le cycle unitaire mesuré est de quarante-cinq secondes par pain. Amine est responsable du pétrissage. Avant pétrissage, le stock est vingt-quatre pains et l'attente douze minutes.",
+      "Au façonnage, le cycle unitaire mesuré est de soixante secondes par pain. Inès est responsable du façonnage. Avant façonnage, le stock est six pains et l'attente trois minutes."
+    ],
+    "expected": {"Pétrissage": {"cycle_s": 45, "stock_avant": 24, "attente_avant_min": 12}, "Façonnage": {"cycle_s": 60, "stock_avant": 6, "attente_avant_min": 3}},
+    "actors": {"Pétrissage": "Amine", "Façonnage": "Inès"},
+    "project": {"fournisseur": "Moulin Vert", "client": "Boutique Nord", "pilotage": "logistique", "demande_par_jour": 160, "minutes_disponibles_par_jour": 360},
+    "strict": true
+  },
+  {
+    "name": "holdout_correction_et_zero",
+    "segments": [
+      "Nous étudions les étapes réception puis vérification des formulaires.",
+      "A la réception, le cycle actuel est de vingt-deux secondes par formulaire. Avant réception, le stock est zéro formulaire et l'attente zéro minute.",
+      "Le cycle de vérification des formulaires était-il de cinquante secondes ?",
+      "Non. Je corrige : le cycle actuel de vérification des formulaires est trente-huit secondes par formulaire. Avant vérification des formulaires, le stock est onze formulaires et l'attente sept minutes.",
+      "L'objectif futur est vingt secondes de cycle pour la vérification des formulaires. Ce n'est pas encore observé."
+    ],
+    "expected": {"Réception": {"cycle_s": 22, "stock_avant": 0, "attente_avant_min": 0}, "Vérification des formulaires": {"cycle_s": 38, "stock_avant": 11, "attente_avant_min": 7}},
+    "actors": {},
+    "strict": true
+  },
+  {
+    "name": "holdout_reunion_sans_mesures",
+    "segments": [
+      "Le parcours de fabrication comporte lavage puis séchage. Aujourd'hui nous n'avons aucune mesure de cycle, de stock ou d'attente pour ces deux postes.",
+      "L'objectif serait d'avoir dix minutes d'attente au lavage. Nous devons encore mesurer la situation actuelle."
+    ],
+    "expected": {"Lavage": {}, "Séchage": {}},
+    "actors": {},
+    "strict": true
+  }
+]

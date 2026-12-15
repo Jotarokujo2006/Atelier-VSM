@@ -1,0 +1,31 @@
+Bon euh aujourd’hui on regarde les pochettes imprimées, la référence M19. On fait impression et après pliage, voilà, dans cet ordre.
+
+Alors le fournisseur c’est Papier Bleu. Le client, Librairie Ouest. Et c’est le service planning qui pilote tout ça.
+
+La demande actuelle c’est 210 pochettes par jour. Le temps net disponible est de
+
+390
+
+minutes par jour, net hein, les pauses sont déjà enlevées.
+
+Camille est responsable de l’impression. Le cycle actuel de l’impression est de 36 secondes par pochette, dont 24 secondes de valeur ajoutée.
+
+Avant impression on a 54 pochettes en stock. Elles attendent 18 minutes.
+
+Le pliage c’est Julien qui en est responsable. On avait mesuré 50 secondes par pochette.
+
+Non je corrige, le cycle actuel du pliage est de
+
+42 secondes
+
+par pochette. Oui 42, je confirme, pas 50. La valeur ajoutée du pliage c’est 30 secondes.
+
+Avant pliage le stock est de neuf pochettes. Et l’attente, quatre minutes.
+
+Entre impression et pliage les pochettes avancent en FIFO. Après le pliage on a 15 pochettes terminées qui attendent l’expédition pendant 25 minutes.
+
+Librairie Ouest transmet une commande chaque jour au planning. Le planning envoie un programme quotidien au poste impression.
+
+Le mois prochain on voudrait ramener le cycle du pliage à 30 secondes. Mais c’est un objectif futur, pas la mesure actuelle.
+
+Et pour les M20, le pliage prend 60 secondes. Ça c’est une autre référence, hors périmètre de notre étude M19.

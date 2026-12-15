@@ -16,138 +16,139 @@ const Api = {
   }
 };
 
-if (document.querySelector("#workspace")) {
+if (document.querySelector('#workspace')) {
   const get = id => document.getElementById(id);
-  const labels = {admin:"Administrateur", analyste:"Analyste", lecteur:"Lecteur", attente:"En attente",
-    transcription:"Transcription en cours", brouillon:"À vérifier", valide:"Validée", erreur:"Échec du traitement",
-    rapide:"Rapide", equilibree:"Équilibrée", precision:"Haute précision"};
-  let connected = false, timer, pending;
-  function notice(message) {
-    get("message").textContent = message;
-    get("message").hidden = !message;
-  }
+  const labels = {admin:'Administrateur',analyste:'Analyste',lecteur:'Lecteur',attente:'En attente',transcription:'Transcription',extraction:'Extraction',brouillon:'À vérifier',valide:'Validée',erreur:'En erreur',rapide:'Rapide',equilibree:'Équilibrée',precision:'Haute précision'};
+  const active = ['attente','transcription','extraction'];
+  const titles = {overview:'Vue d’ensemble',projects:'Cartographies',new:'Nouvelle analyse',settings:'Paramètres',help:'Référence des données'};
+  let connected=false, timer, pending, jobs=[], view='overview', user=null;
+  let prefs={quality:'equilibree',speakers:'auto',vocabulary:'',repair_gaps:true};
+  function el(tag,text='',className='') { const n=document.createElement(tag); n.textContent=text; n.className=className; return n; }
+  function notice(message) { get('message').textContent=message; get('message').hidden=!message; }
+  function failed(error) { if(error.status===401 && connected) signedOut(); notice(error.message); }
   function signedOut() {
-    connected = false;
-    clearTimeout(timer);
-    get("identity").textContent = "";
-    get("projects").replaceChildren();
-    get("workspace").hidden = get("logout").hidden = get("settings-open").hidden = true;
-    get("settings-pane").hidden = get("register-pane").hidden = true;
-    get("login-pane").hidden = false;
-    get("login").elements.login.focus();
+    connected=false; clearTimeout(timer); jobs=[]; pending=null;
+    for(const id of ['sidebar','topbar','workspace','settings-pane','help-pane','register-pane','portal-footer','demo-banner']) get(id).hidden=true;
+    get('login-pane').hidden=false; get('projects').replaceChildren(); get('login').elements.login.focus();
   }
-  function failed(error) {
-    if (error.status === 401 && connected) signedOut();
-    notice(error.message);
+  async function navigate(next) {
+    if(!connected) return;
+    if(next==='new' && user.role==='lecteur') { notice('Un compte Analyste est nécessaire pour analyser une réunion.'); return; }
+    view=next;
+    get('workspace').hidden=!['overview','projects','new'].includes(next);
+    get('overview-pane').hidden=next!=='overview'; get('projects-pane').hidden=!['overview','projects'].includes(next);
+    get('upload-pane').hidden=next!=='new'; get('settings-pane').hidden=next!=='settings'; get('help-pane').hidden=next!=='help';
+    get('breadcrumb').textContent=titles[next];
+    for(const button of document.querySelectorAll('.sidebar [data-nav]')) { if(button.dataset.nav===next) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current'); }
+    get('page-title').textContent=titles[next];
+    get('page-description').textContent=next==='new'?'Transcription et extraction des données VSM.':next==='projects'?'Liste des projets accessibles.':'Projets et traitements';
+    get('projects-title').textContent=next==='projects'?'Toutes les cartographies':'Cartographies récentes'; get('all-projects').hidden=next==='projects';
+    for(const button of document.querySelectorAll('.new-analysis')) button.hidden=next==='new' || user.role==='lecteur';
+    render();
+    window.scrollTo(0, 0);
+    if(next==='settings' && user.role==='admin') await loadTeam();
+  }
+  function render() {
+    get('stat-total').textContent=jobs.length; get('nav-count').textContent=jobs.length;
+    get('stat-review').textContent=jobs.filter(j=>j.state==='brouillon').length;
+    get('stat-approved').textContent=jobs.filter(j=>j.state==='valide').length;
+    get('stat-active').textContent=jobs.filter(j=>active.includes(j.state)).length;
+    const search=get('project-search').value.toLocaleLowerCase('fr'); const status=get('project-status').value;
+    let rows=jobs.filter(j=>(j.title+' '+j.name).toLocaleLowerCase('fr').includes(search) && (!status || (status==='active'?active.includes(j.state):j.state===status)));
+    if(view==='overview') rows=rows.slice(0,5);
+    const root=get('projects');root.replaceChildren();
+    if(!rows.length) root.append(el('div',jobs.length?'Aucune cartographie ne correspond à ces filtres.':'Aucune cartographie.','empty-projects'));
+    for(const job of rows) {
+      const row=el('div','','project-row'), info=el('div','','project-file'), icon=el('span','▤','file-icon'), text=el('div');
+      text.append(el('strong',job.title || job.name.replace(/\.[^.]+$/,'')),el('small',labels[job.quality]+' · '+job.name));info.append(icon,text);
+      const date=el('span',new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(job.created*1000)),'project-date');
+      const badge=el('span',labels[job.state],'job-badge '+job.state);row.append(info,date,badge);
+      if(['valide','brouillon'].includes(job.state)) { const a=el('a',job.state==='brouillon'?'Vérifier ↗':'Ouvrir ↗','project-open'); a.href='/carte/'+job.id;row.append(a); }
+      else if(job.state==='erreur') { const retry=el('button','Relancer','project-open'); retry.onclick=async()=>{try{retry.disabled=true;await Api.post('/api/jobs/'+job.id+'/retry');pending=job.id;await list();}catch(e){failed(e);retry.disabled=false;}};row.append(retry);if(job.error){const error=el('small',job.error);error.className='job-error';row.append(error);} }
+      else {const open=el('button','Suivre →','project-open');open.onclick=()=>{pending=job.id;get('upload-progress').hidden=false;navigate('new').catch(failed);renderProgress(job);};row.append(open);}
+      if(active.includes(job.state) || job.state==='erreur') {
+        const holder=el('div','','project-progress');
+        const bar=el('progress','','analysis-progress');
+        bar.max=100;bar.value=job.progress??5;bar.setAttribute('aria-label','Avancement de '+(job.title||job.name));
+        const percent=el('span',(job.progress??5)+' % · '+(job.progress_label||labels[job.state]));
+        holder.append(bar,percent);row.append(holder);
+      }
+      root.append(row);
+    }
+    if(pending) { const current=jobs.find(j=>j.id===pending); if(current) renderProgress(current); }
+  }
+  function renderProgress(job) {
+    get('upload-progress').hidden=false;get('progress-label').textContent=job.progress_label||labels[job.state];
+    const percent=['brouillon','valide'].includes(job.state)?100:Math.max(0,Math.min(99,job.progress??5));
+    get('analysis-progress').value=percent;get('analysis-progress').textContent=percent+' %';get('progress-percent').textContent=percent+' %';
+    get('progress-open').hidden=!['brouillon','valide'].includes(job.state);get('progress-open').href='/carte/'+job.id;
+    get('upload-progress').classList.toggle('progress-failed',job.state==='erreur');
+    const stage={attente:0,transcription:1,extraction:2,brouillon:3,valide:3}[job.state]??0;
+    [...get('upload-progress').querySelectorAll('li')].forEach((li,i)=>li.classList.toggle('reached',i<=stage));
+    const seconds=Math.max(0,Math.floor(Date.now()/1000)-job.created);
+    get('progress-detail').textContent=job.state==='erreur'?job.error:'Depuis l’envoi : '+Math.floor(seconds/60)+' min '+seconds%60+' s. ';
   }
   async function list() {
     clearTimeout(timer);
-    try {
-      const jobs = await Api.request("/api/jobs");
-      if (!connected) return;
-      const current = jobs.find(j => j.id === pending);
-      if (current?.state === "brouillon") { location.assign("/carte/" + current.id); return; }
-      const root = get("projects");
-      root.replaceChildren();
-      if (!jobs.length) root.textContent = "Aucune cartographie accessible pour le moment.";
-      for (const job of jobs) {
-        const row = document.createElement("div"), info = document.createElement("div");
-        row.className = "project-row";
-        const name = document.createElement("strong"), status = document.createElement("small");
-        name.textContent = job.name;
-        status.textContent = labels[job.state] + " · " + labels[job.quality] + (job.error ? " · " + job.error : "");
-        info.append(name, status); row.append(info);
-        if (["valide","brouillon"].includes(job.state)) {
-          const a = document.createElement("a"); a.href = "/carte/" + job.id; a.textContent = "Ouvrir"; row.append(a);
-        } else if (job.state === "erreur") {
-          const retry = document.createElement("button"); retry.textContent = "Réessayer"; retry.className = "bordered";
-          retry.onclick = async () => {
-            try { retry.disabled = true; await Api.post("/api/jobs/" + job.id + "/retry"); pending = job.id; await list(); }
-            catch (error) { failed(error); } finally { retry.disabled = false; }
-          };
-          row.append(retry);
-        }
-        root.append(row);
-      }
-    } catch (error) { failed(error); }
-    if (connected) { clearTimeout(timer); timer = setTimeout(list, 4000); }
+    try { jobs=await Api.request('/api/jobs');if(!connected)return;render(); }
+    catch(e){failed(e);}
+    if(connected) timer=setTimeout(list,jobs.some(j=>active.includes(j.state))?4000:25000);
   }
-  async function open(user) {
-    connected = true;
-    get("login-pane").hidden = get("register-pane").hidden = get("settings-pane").hidden = true;
-    get("workspace").hidden = get("logout").hidden = get("settings-open").hidden = false;
-    get("identity").textContent = user.login + " · " + labels[user.role];
-    get("upload-pane").hidden = user.role === "lecteur";
-    get("account-pane").hidden = user.role !== "admin";
+  function fillPreferences() {
+    const form=get('preferences');for(const key of ['quality','speakers','vocabulary']) form.elements[key].value=prefs[key];form.elements.repair_gaps.checked=prefs.repair_gaps;
+    get('upload').elements.quality.value=prefs.quality;get('upload').elements.speakers.value=prefs.speakers;
+    get('summary-quality').textContent=labels[prefs.quality];
+    get('summary-speakers').textContent=prefs.speakers==='auto'?'Détection automatique':prefs.speakers;
+    get('summary-vocabulary').textContent=prefs.vocabulary.trim()?'Configuré ('+prefs.vocabulary.length+' caractères)':'Non configuré';
+  }
+  async function loadTeam() { const team=await Api.request('/api/users');get('team-list').replaceChildren(...team.map(u=>{const row=el('div','','team-row');row.append(el('strong',u.login),el('small',labels[u.role]));return row;})); }
+  async function open(account) {
+    user=account;connected=true;get('login-pane').hidden=get('register-pane').hidden=true;
+    for(const id of ['sidebar','topbar','portal-footer'])get(id).hidden=false;
+    get('demo-banner').hidden=!user.demo;get('identity').textContent=user.login;
+    get('account-name').textContent=get('profile-login').textContent=user.login;get('account-role').textContent=get('profile-role').textContent=labels[user.role];get('account-avatar').textContent=user.login[0].toUpperCase();
+    get('new-nav').hidden=user.role==='lecteur';get('account-pane').hidden=get('admin-settings-link').hidden=user.role!=='admin';
+    await navigate('overview');
+    try {prefs=await Api.request('/api/preferences');fillPreferences();}catch(e){failed(e);}
     await list();
   }
-  function handle(id, callback) {
-    const form = get(id);
-    form.onsubmit = async event => {
-      event.preventDefault();
-      const submit = form.querySelector("button");
-      submit.disabled = true;
-      try { notice(""); await callback(new FormData(form)); }
-      catch (error) { failed(error); }
-      finally { submit.disabled = false; }
-    };
+  function handle(id,callback) { const form=get(id);form.onsubmit=async event=>{event.preventDefault();const submit=form.querySelector('button');submit.disabled=true;try{notice('');await callback(new FormData(form));}catch(e){failed(e);}finally{submit.disabled=false;}}; }
+  handle('login',async data=>{await Api.post('/api/login',Object.fromEntries(data));get('login').reset();await open(await Api.request('/api/me'));});
+  function sendAudio(url,file) {
+    return new Promise((resolve,reject)=>{
+      const xhr=new XMLHttpRequest();xhr.open('POST',url);xhr.setRequestHeader('X-Atelier-Request','1');
+      xhr.upload.onprogress=event=>{
+        get('upload-progress').hidden=false;get('progress-open').hidden=true;
+        if(event.lengthComputable) {
+          const sent=Math.round(100*event.loaded/event.total);
+          get('analysis-progress').value=sent*.05;get('progress-percent').textContent=Math.floor(sent*.05)+' %';
+          get('progress-label').textContent='Envoi du fichier : '+sent+' %';
+        } else get('progress-label').textContent='Envoi du fichier';
+      };
+      xhr.onload=()=>{try{const data=JSON.parse(xhr.responseText);if(xhr.status>=200&&xhr.status<300)resolve(data);else{const error=new Error(data.error||'Envoi impossible.');error.status=xhr.status;reject(error);}}catch(e){reject(e);}};
+      xhr.onerror=()=>reject(Error('Connexion interrompue pendant l’envoi.'));
+      xhr.send(file);
+    });
   }
-  handle("login", async data => {
-    const user = await Api.post("/api/login", Object.fromEntries(data));
-    get("login").reset(); await open(user);
+  handle('upload',async data=>{
+    const file=data.get('file');if(!file.size||file.size>200*1024*1024)throw Error('Fichier limité à 200 Mo.');
+    get('upload-progress').hidden=false;get('upload-progress').classList.remove('progress-failed');get('analysis-progress').value=0;get('progress-percent').textContent='0 %';get('progress-open').hidden=true;get('progress-label').textContent='Envoi du fichier';get('progress-detail').textContent='';
+    const query=new URLSearchParams({name:file.name,title:data.get('title'),quality:data.get('quality'),speakers:data.get('speakers')});
+    try{
+      const job=await sendAudio('/api/jobs?'+query,file);pending=job.id;
+      get('upload').reset();fillPreferences();notice('Fichier reçu.');await list();
+    }catch(error){get('progress-label').textContent='Envoi interrompu';get('upload-progress').classList.add('progress-failed');throw error;}
   });
-  handle("upload", async data => {
-    const file = data.get("file");
-    if (!file.size || file.size > 200 * 1024 * 1024) throw Error("Choisir un fichier entre 1 octet et 200 Mio.");
-    notice("Envoi de l’enregistrement…");
-    const query = new URLSearchParams({name:file.name, quality:data.get("quality")});
-    const job = await Api.request("/api/jobs?" + query, {method:"POST",body:file});
-    pending = job.id; get("upload").reset(); notice("Enregistrement reçu. Le brouillon s’ouvrira dès qu’il sera prêt."); await list();
-  });
-  handle("account", async data => {
-    await Api.post("/api/users", Object.fromEntries(data)); get("account").reset(); notice("Compte créé.");
-  });
-  get("register-open").onclick = () => {
-    get("login").reset();
-    notice("");
-    get("login-pane").hidden = true;
-    get("register-pane").hidden = false;
-    get("register").elements.login.focus();
-  };
-  get("login-open").onclick = () => { get("register").reset(); notice(""); signedOut(); };
-  handle("register", async data => {
-    const {login, password, confirmation} = Object.fromEntries(data);
-    if (password !== confirmation) throw Error("Les mots de passe diffèrent.");
-    await Api.post("/api/register", {login, password});
-    get("register").reset();
-    signedOut();
-    get("login").elements.login.value = login;
-    get("login").elements.password.focus();
-    notice("Compte créé. Tu peux te connecter.");
-  });
-  get("settings-open").onclick = () => {
-    notice("");
-    get("workspace").hidden = true;
-    get("settings-pane").hidden = false;
-    get("settings-back").focus();
-  };
-  get("settings-back").onclick = () => {
-    get("password-change").reset();
-    get("account").reset();
-    notice("");
-    get("settings-pane").hidden = true;
-    get("workspace").hidden = false;
-    get("settings-open").focus();
-  };
-  handle("password-change", async data => {
-    const {current, password, confirmation} = Object.fromEntries(data);
-    if (password !== confirmation) throw Error("Les mots de passe diffèrent.");
-    await Api.post("/api/password", {current, password});
-    get("password-change").reset();
-    notice("Mot de passe modifié.");
-  });
-  get("logout").onclick = async () => {
-    try { await Api.post("/api/logout"); location.replace("/"); } catch (error) { failed(error); }
-  };
-  Api.request("/api/me").then(open).catch(error => { signedOut(); if (error.status !== 401) failed(error); });
+  handle('preferences',async data=>{const value={quality:data.get('quality'),speakers:data.get('speakers'),vocabulary:data.get('vocabulary').trim(),repair_gaps:data.has('repair_gaps')};prefs=await Api.post('/api/preferences',value);fillPreferences();get('preferences-status').textContent='Préférences enregistrées.';});
+  get('preferences').oninput=()=>{get('preferences-status').textContent='Modifications non enregistrées.';};
+  handle('account',async data=>{await Api.post('/api/users',Object.fromEntries(data));get('account').reset();await loadTeam();notice('Compte créé.');});
+  handle('register',async data=>{const value=Object.fromEntries(data);if(value.password!==value.confirmation)throw Error('Les mots de passe diffèrent.');await Api.post('/api/register',{login:value.login,password:value.password});get('register').reset();signedOut();get('login').elements.login.value=value.login;notice('Compte créé.');});
+  handle('password-change',async data=>{const value=Object.fromEntries(data);if(value.password!==value.confirmation)throw Error('Les mots de passe diffèrent.');await Api.post('/api/password',{current:value.current,password:value.password});get('password-change').reset();notice('Mot de passe modifié.');});
+  get('register-open').onclick=()=>{get('login-pane').hidden=true;get('register-pane').hidden=false;notice('');};
+  get('login-open').onclick=()=>{get('register').reset();signedOut();notice('');};
+  get('settings-back').onclick=()=>navigate('overview').catch(failed);
+  get('logout').onclick=async()=>{try{await Api.post('/api/logout');location.replace('/');}catch(e){failed(e);}};
+  document.querySelectorAll('[data-nav]').forEach(button=>button.onclick=()=>navigate(button.dataset.nav).catch(failed));
+  get('project-search').oninput=render;get('project-status').onchange=render;
+  Api.request('/api/me').then(open).catch(e=>{signedOut();if(e.status!==401)failed(e);});
 }

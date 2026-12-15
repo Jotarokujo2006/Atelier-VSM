@@ -23,7 +23,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from wsgiref.simple_server import make_server
 
-from extraction_vsm import extract
+from extraction_vsm import extract, release_gpu
+from verification_vsm import build_review, apply_decisions
+from progression import follow_audio_log
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("VSM_DATA", ROOT / "instance")).resolve()
@@ -31,7 +33,7 @@ ORIGIN = os.environ.get("VSM_ORIGIN", "http://127.0.0.1:8000").rstrip("/")
 ROLES = {"admin", "analyste", "lecteur"}
 QUALITIES = {"rapide": ("small", 1), "equilibree": ("medium", 3), "precision": ("large-v3", 5)}
 FORMATS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".webm", ".aac", ".mp4"}
-ASSETS = {"portail.css", "portail.js", "atelier.css", "atelier.js", "modele.js", "carte.js"}
+ASSETS = {"portail.css", "portail.js", "atelier.css", "atelier.js", "modele.js", "carte.js", "verification.js"}
 UPLOAD_LIMIT = 200 * 1024 * 1024
 wake = threading.Event()
 
@@ -68,6 +70,41 @@ def initialize():
                 created INTEGER NOT NULL, revision INTEGER NOT NULL DEFAULT 0,
                 project TEXT, transcript TEXT, notes TEXT NOT NULL DEFAULT '[]', error TEXT);
         """)
+        if 'verification' not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
+            db.execute("ALTER TABLE jobs ADD COLUMN verification TEXT NOT NULL DEFAULT '{}'")
+        db.execute("CREATE TABLE IF NOT EXISTS preferences(user_id INTEGER PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL)")
+        for column, definition in [('title', "TEXT NOT NULL DEFAULT ''"), ('options', "TEXT NOT NULL DEFAULT '{}'")]:
+            if column not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
+                db.execute(f'ALTER TABLE jobs ADD COLUMN {column} {definition}')
+        if 'progress' not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
+            db.execute('ALTER TABLE jobs ADD COLUMN progress INTEGER NOT NULL DEFAULT 5')
+            db.execute("UPDATE jobs SET progress=100 WHERE state IN ('brouillon','valide')")
+        if 'progress_label' not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
+            db.execute("ALTER TABLE jobs ADD COLUMN progress_label TEXT NOT NULL DEFAULT 'En attente'")
+
+
+def set_progress(job_id, percent, label):
+    value = max(5, min(99, int(percent)))
+    with database() as db:
+        db.execute("UPDATE jobs SET progress=?,progress_label=? WHERE id=? AND state IN ('attente','transcription','extraction') AND progress<=?",
+                   (value, label, job_id, value))
+
+
+def preferences(user_id):
+    with database() as db:
+        row = db.execute('SELECT data FROM preferences WHERE user_id=?', (user_id,)).fetchone()
+    defaults = {'quality': 'equilibree', 'speakers': 'auto', 'vocabulary': '', 'repair_gaps': True}
+    return {**defaults, **(json.loads(row['data']) if row else {})}
+
+
+def validate_preferences(data):
+    if not isinstance(data, dict) or set(data) != {'quality', 'speakers', 'vocabulary', 'repair_gaps'}:
+        raise Problem(400, 'Préférences invalides.')
+    if not isinstance(data['quality'], str) or not isinstance(data['speakers'], str) or data['quality'] not in QUALITIES or data['speakers'] not in {'auto', '1', '2', '3', '4', '5', '6'}:
+        raise Problem(400, 'Qualité ou nombre de voix invalide.')
+    if not isinstance(data['vocabulary'], str) or len(data['vocabulary']) > 1000 or type(data['repair_gaps']) is not bool:
+        raise Problem(400, 'Vocabulaire limité à 1 000 caractères ; option de récupération invalide.')
+    return data
 
 
 def hash_password(password, salt):
@@ -202,6 +239,14 @@ def upload(environ, user):
     params = parse_qs(environ.get("QUERY_STRING", ""))
     name = params.get("name", [""])[0].replace("\\", "/").rsplit("/", 1)[-1]
     quality = params.get("quality", [""])[0]
+    options = preferences(user['id'])
+    if not quality:
+        quality = options['quality']
+    speakers = params.get('speakers', [options['speakers']])[0]
+    options = validate_preferences({**options, 'speakers': speakers, 'quality': quality})
+    title = params.get('title', [''])[0].strip()
+    if len(title) > 160:
+        raise Problem(400, 'Le nom du projet est limité à 160 caractères.')
     ext = Path(name).suffix.lower()
     if ext not in FORMATS or len(name) > 240 or quality not in QUALITIES:
         raise Problem(400, "Choisir un fichier audio compatible et une qualité.")
@@ -218,8 +263,8 @@ def upload(environ, user):
                 stream.write(block)
                 remaining -= len(block)
         with database() as db:
-            db.execute("INSERT INTO jobs(id,owner,name,quality,state,created) VALUES (?,?,?,?,?,?)",
-                       (job_id, user["id"], name, quality, "attente", int(time.time())))
+            db.execute("INSERT INTO jobs(id,owner,name,quality,state,created,title,options) VALUES (?,?,?,?,?,?,?,?)",
+                       (job_id, user["id"], name, quality, "attente", int(time.time()), title, json.dumps(options)))
     except Exception:
         shutil.rmtree(folder, ignore_errors=True)
         raise
@@ -228,15 +273,34 @@ def upload(environ, user):
 
 
 def transcribe(job, source, work):
+    release_gpu()
     model, beam = QUALITIES[job["quality"]]
     executable = os.environ.get("VSM_AUDIO_PYTHON", sys.executable)
     command = [executable, str(ROOT / "audio/transcribe.py"), str(source),
                "--model", model, "--beam-size", str(beam), "--output-dir", str(work),
-               "--cache-dir", str(work / "cache"), "--whisper-device", os.environ.get("VSM_WHISPER_DEVICE", "cpu"),
+               "--cache-dir", str(DATA / "audio-cache"), "--whisper-device", os.environ.get("VSM_WHISPER_DEVICE", "auto"),
                "--diarization-device", os.environ.get("VSM_DIARIZATION_DEVICE", "auto")]
+    options = json.loads(job['options']) if 'options' in job.keys() else {}
+    if options.get('speakers', 'auto') != 'auto':
+        command.extend(['--num-speakers', options['speakers']])
+    if options.get('vocabulary'):
+        command.extend(['--initial-prompt', options['vocabulary']])
+    if options.get('repair_gaps') is False:
+        command.append('--no-repair-gaps')
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-    with (work / "traitement.log").open("wb") as log:
-        run = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env, timeout=6 * 3600)
+    stop = threading.Event()
+    monitor = None
+    if 'id' in job.keys():
+        monitor = threading.Thread(target=follow_audio_log, args=(work / 'traitement.log', stop,
+            lambda value, label: set_progress(job['id'], value, label)), daemon=True)
+        monitor.start()
+    try:
+        with (work / "traitement.log").open("wb") as log:
+            run = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env, timeout=6 * 3600)
+    finally:
+        stop.set()
+        if monitor:
+            monitor.join(timeout=2)
     if run.returncode:
         with (work / "traitement.log").open("rb") as log:
             log.seek(max(0, log.seek(0, os.SEEK_END) - 8192))
@@ -248,7 +312,7 @@ def transcribe(job, source, work):
         if "out of memory" in detail:
             raise RuntimeError("Mémoire insuffisante. Créer un traitement avec une qualité plus légère.")
         raise RuntimeError("Transcription impossible. Vérifier le fichier, les dépendances audio, l’accès aux modèles et HF_TOKEN.")
-    return json.loads((work / "source.json").read_text(encoding="utf-8"))
+    return json.loads((work / (source.stem + ".json")).read_text(encoding="utf-8"))
 
 
 def process_one(engine=transcribe):
@@ -257,32 +321,62 @@ def process_one(engine=transcribe):
         job = db.execute("SELECT * FROM jobs WHERE state='attente' ORDER BY created,rowid LIMIT 1").fetchone()
         if not job:
             return False
-        db.execute("UPDATE jobs SET state='transcription' WHERE id=?", (job["id"],))
+        db.execute("UPDATE jobs SET state='transcription',progress=6,progress_label='Préparation audio' WHERE id=?", (job["id"],))
     folder = DATA / job["id"]
+    started = time.perf_counter()
     try:
         source = folder / ("source" + Path(job["name"]).suffix.lower())
-        with tempfile.TemporaryDirectory(dir=folder) as temp:
-            transcript = engine(job, source, Path(temp))
+        work = folder / "processing"
+        work.mkdir(exist_ok=True)
+        saved = folder / "transcript.json"
+        transcript = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else engine(job, source, work)
+        (folder / "transcript.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2), encoding="utf-8")
         transcript["source_file"] = job["name"]
+        audio_seconds = time.perf_counter() - started
+        with database() as db:
+            db.execute("UPDATE jobs SET state='extraction',progress=45,progress_label='Extraction des données' WHERE id=?", (job["id"],))
         try:
-            project, notes = extract(transcript)
+            project, notes = extract(transcript, diagnostics=folder / "extraction.json",
+                progress=lambda fraction, label: set_progress(job['id'], 45 + int(50 * fraction), label))
+        except RuntimeError:
+            diagnostic = folder / 'extraction.json'
+            if not diagnostic.exists():
+                raise
+            partial = json.loads(diagnostic.read_text(encoding='utf-8'))
+            if 'project' not in partial:
+                raise
+            project, notes = partial['project'], partial.get('notes', [])
+            notes.append('Analyse partielle : vérifier le brouillon et compléter les données manquantes.')
         except ValueError as exc:
             project = {"version": 1, "nom": Path(job["name"]).stem, "etapes": []}
             notes = [str(exc), "Compléter les étapes à partir de la transcription."]
         notes.extend(transcript.get("quality_warnings") or [])
+        set_progress(job['id'], 97, 'Vérification des données et des sources')
+        if job['title']:
+            project['nom'] = job['title']
+        diagnostic = folder / 'extraction.json'
+        report = json.loads(diagnostic.read_text(encoding='utf-8')) if diagnostic.exists() else {}
+        review = report.get('verification') or build_review(project, report.get('grounded', []), report.get('source_segments', transcript.get('segments', [])), notes)
+        if report.get('mode') in {'llm_partial', 'llm_error'}:
+            review['issues'].append({'id': 'analyse-partielle', 'target': {'scope': 'structure'},
+                'label': 'Analyse partielle : vérifier la couverture de la réunion', 'kind': 'structure', 'sources': [], 'status': 'pending'})
+        duration = time.perf_counter() - started
+        (folder / "timings.json").write_text(json.dumps({"audio_seconds": round(audio_seconds, 3),
+            "extraction_seconds": round(duration - audio_seconds, 3), "total_seconds": round(duration, 3),
+            "audio_stages": transcript.get("timings_seconds", {})}, indent=2), encoding="utf-8")
+        notes.append(f"Durées : audio {audio_seconds:.0f} s ; extraction {duration - audio_seconds:.0f} s ; total {duration:.0f} s.")
         lines = []
         for segment in transcript.get("speaker_segments") or transcript.get("segments", []):
             speaker = segment.get("speaker") or "Intervenant"
             flag = " [incertain]" if segment.get("overlap") or segment.get("uncertain") else ""
             lines.append(f"[{segment['start']:.1f} s] {speaker}{flag} · {segment['text']}")
         with database() as db:
-            db.execute("UPDATE jobs SET state='brouillon',project=?,notes=?,transcript=? WHERE id=?",
-                       (json.dumps(project), json.dumps(notes), "\n".join(lines), job["id"]))
-        shutil.rmtree(folder, ignore_errors=True)
+            db.execute("UPDATE jobs SET state='brouillon',progress=100,progress_label='Brouillon disponible',project=?,notes=?,transcript=?,verification=? WHERE id=?",
+                       (json.dumps(project), json.dumps(notes), "\n".join(lines), json.dumps(review), job["id"]))
     except Exception as exc:
         message = str(exc) if isinstance(exc, RuntimeError) else "Traitement interrompu. Vérifier l’installation audio et réessayer."
         with database() as db:
-            db.execute("UPDATE jobs SET state='erreur',error=? WHERE id=?", (message, job["id"]))
+            db.execute("UPDATE jobs SET state='erreur',progress_label='Traitement interrompu',error=? WHERE id=?", (message, job["id"]))
     return True
 
 
@@ -366,7 +460,14 @@ def route(e):
             return 303, [("Location","/")], b""
         raise Problem(401, "Veuillez vous connecter.")
     if path == "/api/me" and method == "GET":
-        return json_response(dict(user))
+        return json_response({**dict(user), 'demo': os.environ.get('VSM_DEMO') == '1'})
+    if path == '/api/preferences':
+        if method == 'GET':
+            return json_response(preferences(user['id']))
+        data = validate_preferences(body(e))
+        with database() as db:
+            db.execute('INSERT INTO preferences(user_id,data) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data', (user['id'], json.dumps(data)))
+        return json_response(data)
     if path == "/api/password" and method == "POST":
         return change_password(e, user, digest)
     if path == "/api/logout" and method == "POST":
@@ -377,34 +478,70 @@ def route(e):
         data = body(e)
         create_user(data.get("login"), data.get("password"), data.get("role"))
         return json_response({}, 201)
+    if path == '/api/users' and method == 'GET' and user['role'] == 'admin':
+        with database() as db:
+            users = db.execute('SELECT login,role FROM users ORDER BY login').fetchall()
+        return json_response([dict(u) for u in users])
     if path == "/api/users":
         raise Problem(403, "Compte administrateur requis.")
     if path == "/api/jobs":
         if method == "POST":
             return upload(e, user)
         with database() as db:
-            rows = db.execute("""SELECT id,name,quality,state,error,created FROM jobs
+            rows = db.execute("""SELECT id,name,title,quality,state,error,created,progress,progress_label FROM jobs
                 WHERE ?='admin' OR (owner=? AND ?='analyste') OR state='valide' ORDER BY created DESC,rowid DESC""",
                 (user["role"], user["id"], user["role"])).fetchall()
         return json_response([dict(row) for row in rows])
-    match = re.fullmatch(r"/(carte|api/jobs)/([a-f0-9]{32})(/retry)?", path)
+    match = re.fullmatch(r"/(carte|api/jobs)/([a-f0-9]{32})(/retry|/audio)?", path)
     if not match:
         raise Problem(404, "Page introuvable.")
     job = visible_job(user, match[2])
     editable = can_edit(user, job)
+    if editable and job['project'] and not json.loads(job['verification']).get('version'):
+        job = dict(job)
+        diagnostic = DATA / job['id'] / 'extraction.json'
+        report = json.loads(diagnostic.read_text(encoding='utf-8')) if diagnostic.exists() else {}
+        review = build_review(json.loads(job['project']), report.get('grounded', []), report.get('source_segments', []), json.loads(job['notes']))
+        job['verification'] = json.dumps(review)
+        with database() as db:
+            db.execute("UPDATE jobs SET verification=? WHERE id=? AND verification='{}'", (job['verification'], job['id']))
     if match[1] == "carte" and not match[3] and method == "GET" and job["project"]:
         return file_response("carte.html")
     if match[1] != "api/jobs":
         raise Problem(404, "Carte indisponible.")
+    if match[3] == '/audio':
+        if method != 'GET' or not editable:
+            raise Problem(403, 'Écoute réservée aux personnes qui vérifient le brouillon.')
+        source = DATA / job['id'] / ('source' + Path(job['name']).suffix.lower())
+        if not source.exists():
+            raise Problem(404, 'Enregistrement indisponible pour cet ancien traitement.')
+        content = source.read_bytes()
+        size = len(content)
+        headers = [('Content-Type', mimetypes.guess_type(str(source))[0] or 'application/octet-stream'), ('Accept-Ranges', 'bytes')]
+        requested = e.get('HTTP_RANGE')
+        if requested:
+            interval = re.fullmatch(r'bytes=(\d*)-(\d*)', requested)
+            if not interval or not any(interval.groups()):
+                raise Problem(416, 'Plage audio invalide.')
+            start = int(interval[1]) if interval[1] else max(0, size - int(interval[2]))
+            end = min(size - 1, int(interval[2])) if interval[1] and interval[2] else size - 1
+            if start > end or start >= size:
+                raise Problem(416, 'Plage audio invalide.')
+            headers.append(('Content-Range', f'bytes {start}-{end}/{size}'))
+            return 206, headers, content[start:end+1]
+        return 200, headers, content
     if method == "GET" and not match[3]:
         return json_response({"state":job["state"], "editable":editable, "revision":job["revision"],
+            'progress': job['progress'], 'progress_label': job['progress_label'],
             "project":json.loads(job["project"]) if job["project"] else None,
-            "transcript":job["transcript"] if editable else "", "notes":json.loads(job["notes"]) if editable else []})
+            "transcript":job["transcript"] if editable else "", "notes":json.loads(job["notes"]) if editable else [],
+            "verification": json.loads(job['verification']) if editable else {},
+            "audio_url": '/api/jobs/' + job['id'] + '/audio' if editable and (DATA / job['id'] / ('source' + Path(job['name']).suffix.lower())).exists() else None})
     if not editable or method != "POST":
         raise Problem(403, "Modification non autorisée.")
     if match[3]:
         with database() as db:
-            count = db.execute("UPDATE jobs SET state='attente', error=NULL WHERE id=? AND state='erreur'", (job["id"],)).rowcount
+            count = db.execute("UPDATE jobs SET state='attente',progress=5,progress_label='En attente',error=NULL WHERE id=? AND state='erreur'", (job["id"],)).rowcount
         if not count:
             raise Problem(409, "Ce traitement ne peut pas être relancé.")
         wake.set()
@@ -414,13 +551,17 @@ def route(e):
     if type(approved) is not bool or type(data.get("revision")) is not int:
         raise Problem(400, "Version ou statut invalide.")
     check_project(data.get("project"), approved)
+    try:
+        review = apply_decisions(json.loads(job['verification']), data.get('decisions', []), data['project'], user['id'], approved)
+    except ValueError as exc:
+        raise Problem(400, str(exc)) from exc
     with database() as db:
-        result = db.execute("""UPDATE jobs SET project=?, revision=revision+1, state=?
+        result = db.execute("""UPDATE jobs SET project=?, revision=revision+1, state=?, verification=?, title=?
             WHERE id=? AND revision=? AND state IN ('brouillon','valide')""",
-            (json.dumps(data["project"]), "valide" if approved else "brouillon", job["id"], data["revision"]))
+            (json.dumps(data["project"]), "valide" if approved else "brouillon", json.dumps(review), data['project']['nom'][:160], job["id"], data["revision"]))
         if result.rowcount != 1:
             raise Problem(409, "Une autre version a été enregistrée. Exporte ton JSON puis recharge la page.")
-    return json_response({"revision":data["revision"]+1})
+    return json_response({"revision":data["revision"]+1, 'verification': review})
 
 
 def application(environ, start):
@@ -458,7 +599,7 @@ def main():
     address = urlsplit(ORIGIN)
     with make_server("127.0.0.1", address.port or 8000, application) as server:
         with database() as db:
-            db.execute("UPDATE jobs SET state='attente' WHERE state='transcription'")
+            db.execute("UPDATE jobs SET state='attente',progress=5,progress_label='Reprise en attente' WHERE state IN ('transcription','extraction')")
         threading.Thread(target=worker, daemon=True).start()
         print(f"Atelier VSM · {ORIGIN}", flush=True)
         server.serve_forever()

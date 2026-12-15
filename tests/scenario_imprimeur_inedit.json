@@ -1,0 +1,66 @@
+[
+  {
+    "name": "imprimeur_m19_inedit",
+    "segments": [
+      "Nous cartographions la référence M19, des pochettes imprimées. Les étapes sont impression puis pliage. Notre fournisseur est Papier Bleu. Notre client est Librairie Ouest. Le service planning pilote la production.",
+      "La demande actuelle est de deux cent dix pochettes par jour. Le temps net disponible est de trois cent quatre-vingt-dix minutes par jour.",
+      "Camille est responsable de l’impression. Le cycle actuel est de trente-six secondes par pochette, dont vingt-quatre secondes de valeur ajoutée. Avant impression, le stock est cinquante-quatre pochettes et l’attente dix-huit minutes.",
+      "Au pliage, Julien est responsable. Nous avions mesuré cinquante secondes par pochette. Je corrige : le cycle actuel du pliage est quarante-deux secondes par pochette. La valeur ajoutée du pliage est de trente secondes. Avant pliage, le stock est neuf pochettes et l’attente quatre minutes.",
+      "Entre impression et pliage, les pochettes avancent en FIFO. Après le pliage, quinze pochettes terminées attendent l’expédition pendant vingt-cinq minutes.",
+      "Librairie Ouest transmet une commande quotidienne au planning. Le planning envoie un programme quotidien au poste impression.",
+      "Le mois prochain, nous voudrions ramener le cycle du pliage à trente secondes. C’est un objectif futur. Pour les M20, le pliage prend soixante secondes. Cette autre référence est hors périmètre."
+    ],
+    "expected": {
+      "Impression": {
+        "cycle_s": 36,
+        "va_s": 24,
+        "stock_avant": 54,
+        "attente_avant_min": 18
+      },
+      "Pliage": {
+        "cycle_s": 42,
+        "va_s": 30,
+        "stock_avant": 9,
+        "attente_avant_min": 4
+      }
+    },
+    "actors": {
+      "Impression": "Camille",
+      "Pliage": "Julien"
+    },
+    "project": {
+      "fournisseur": "Papier Bleu",
+      "client": "Librairie Ouest",
+      "pilotage": "planning",
+      "demande_par_jour": 210,
+      "minutes_disponibles_par_jour": 390
+    },
+    "output": {
+      "stock": 15,
+      "attente_min": 25
+    },
+    "transfers": {
+      "Pliage": "FIFO"
+    },
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "impression",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      }
+    ],
+    "strict": true,
+    "transfer_convention": "incoming"
+  }
+]

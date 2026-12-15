@@ -47,18 +47,99 @@ Les données privées sont stockées dans `instance/` ou le chemin défini par `
 
 L’extraction locale rapproche les fragments voisins et affiche leurs passages horodatés dans **Transcription et points à vérifier**. Par exemple, après « Montage : cycle 4 minutes », « Non, je corrige : 3 minutes » donne un cycle de 180 secondes. Deux valeurs incompatibles sans correction explicite laissent le champ vide. Une question, un objectif ou une mesure par lot reconnus restent dans les points à vérifier. Ces règles fonctionnent sans Ollama.
 
-Pour interpréter des formulations plus libres, installer Ollama et démarrer un modèle local, par exemple :
+Le modèle local configuré est `qwen3:4b-instruct`. Sur cette installation, le lanceur démarre automatiquement Ollama puis le site :
 
 ```powershell
-ollama pull qwen2.5:7b
-$env:VSM_OLLAMA_MODEL = "qwen2.5:7b"
-.\.venv\Scripts\python.exe serveur.py run
+powershell -ExecutionPolicy Bypass -File .\start-vsm.ps1
 ```
 
-La transcription est envoyée à Ollama sur cette machine, via le port 11434. Les propositions accompagnées de leurs sources restent à vérifier. En cas d’erreur d’Ollama ou de transcription dépassant 12 000 caractères, l’application revient aux règles locales et le signale dans le brouillon.
+Le moteur et ses modèles sont dans `../.runtime-ollama/`. Aucune clé API payante n'est nécessaire. Le premier téléchargement nécessite Internet. La transcription et l'extraction se font ensuite sur la machine serveur. Les utilisateurs du site n'installent aucun logiciel.
+
+Le moteur par défaut est `structured-v2` dans `extraction_structuree.py`. Il demande un objet JSON par champ, puis vérifie les nombres, unités, citations et statuts avant de construire la carte. `nombres_fr.py` normalise les nombres français. Des mesures explicitement étiquetées peuvent compléter les omissions du modèle, à partir du texte source et des postes reconnus. Un conflit non résolu laisse le champ concerné vide. Les boucles de retouche sont signalées ; la carte actuelle reste linéaire.
+
+Les blocs font environ 1 400 caractères avec deux fragments de recouvrement et un contexte de 4 096 tokens. Une RTX 3050 Ti de 4 Go peut déporter une partie du calcul sur le CPU. Le modèle reste chargé dix minutes et est déchargé avant la transcription pour libérer la VRAM. Les réponses identiques sont réutilisées depuis `instance/structured-cache/` ; `VSM_STRUCTURED_CACHE` remplace ce dossier. Effacer ce cache après un changement de poids du modèle. L'échec de tous les blocs fait échouer explicitement le traitement et conserve l'audio pour une nouvelle tentative. Un échec partiel laisse également le traitement en erreur, avec les diagnostics et le fichier audio conservés pour relance.
+
+`extraction_config.json` sélectionne le modèle ; `VSM_OLLAMA_MODEL` le remplace pour un lancement. Une valeur vide utilise les anciennes règles sans LLM. `VSM_EXTRACTION_ENGINE=legacy` sélectionne explicitement l'ancien moteur ; ses paramètres de seconde lecture et son cache `llm-cache` ne concernent pas le moteur structuré.
+
+Pour chaque nouveau traitement, `instance/<id>/transcript.json`, `extraction.json` et `processing/traitement.log` sont conservés pour diagnostic. Le fichier audio importé est supprimé après succès. Ces diagnostics peuvent contenir des informations de réunion et restent locaux au serveur. Ils doivent être supprimés lorsqu'ils ne sont plus nécessaires.
+
+Relancer uniquement l'extraction d'une transcription conservée :
+
+```powershell
+.\.venv\Scripts\python.exe reextract.py instance/<id>/transcript.json --output instance/<id>/nouveau-vsm.json
+```
+
+Le JSON obtenu peut être importé dans l'éditeur. Cette commande ne remplace pas le brouillon existant.
+
+Évaluer le modèle local sur les réunions annotées :
+
+```powershell
+.\.venv\Scripts\python.exe evaluate_extraction.py --cases tests/scenario_development.json --output instance/evaluation-development
+.\.venv\Scripts\python.exe evaluate_extraction.py --cases tests/scenario_validation.json --output instance/evaluation-validation
+.\.venv\Scripts\python.exe evaluate_extraction.py --cases tests/scenario_holdout.json --output instance/evaluation-holdout
+.\.venv\Scripts\python.exe evaluate_extraction.py --cases tests/stress_meeting.json --output instance/evaluation-stress
+```
+
+Chaque fichier contient le texte et les valeurs attendues annotées manuellement. Le moteur d'extraction ne lit jamais ces valeurs attendues. Le mode strict contrôle aussi les champs non mentionnés, l'ordre, les doublons et les flux d'information. Une erreur fait sortir la commande avec le code 1. Les diagnostics conservent les réponses brutes et les faits retenus. `--replay chemin/diagnostics` rejoue ces réponses pour vérifier une correction sans relancer le modèle ; ce rejeu ne constitue pas une nouvelle inférence.
+
+Les exemples de validation utilisés pour corriger le moteur deviennent des tests de régression. Ces petits jeux synthétiques ne garantissent pas la fiabilité sur toutes les réunions ; les tests texte ne mesurent pas la transcription audio. Vérifier le brouillon et ses sources avant publication.
+
+Le [rapport d'évaluation](tests/EVALUATION.md) décrit les résultats et leurs limites. `tests/model_responses.json` conserve les réponses synthétiques du modèle ; les tests automatiques les rejouent sans Ollama pour vérifier les corrections contre les annotations.
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
 Les tests utilisent une base temporaire. Ils contrôlent les permissions et la publication et utilisent un résultat de reconnaissance déjà calculé pour tester le passage du script audio au convertisseur sans télécharger les modèles.
+
+### Optimisations locales
+
+La transcription haute précision conserve large-v3, beam 5, VAD, diarisation et alignement français. Le périphérique Whisper est détecté automatiquement ; un échec GPU provoque une nouvelle tentative CPU. Les bibliothèques CUDA du moteur Ollama local sont détectées automatiquement. VSM_WHISPER_DEVICE=cpu force le CPU.
+
+Le script setup-gpu.ps1 installe facultativement Torch et TorchAudio CUDA 12.8 dans .gpu-packages, sans remplacer les paquets CPU de .venv. Le marqueur ready.json n'est créé qu'après vérification de CUDA, Pyannote et de l'alignement. VSM_GPU_PACKAGES=0 désactive ce complément. Les modèles audio sont exécutés successivement et le processus audio se ferme avant le chargement du LLM. La diarisation utilise des lots de 2 sur GPU et 8 sur CPU (VSM_SPEAKER_BATCH permet de les ajuster). La diarisation et le réseau acoustique d’alignement utilisent la précision mixte FP16 sur GPU ; les scores CTC sont reconvertis en FP32. Les erreurs numériques ne sont pas une garantie de résultats identiques bit à bit au CPU.
+
+Les résultats intermédiaires audio sont conservés dans instance/audio-cache et réutilisés pour un même enregistrement et les mêmes réglages. Les temps audio, extraction et total sont conservés dans instance/<id>/timings.json et affichés dans les notes du brouillon. Le cache contient les données des enregistrements et reste privé au serveur.
+
+Mesurer toute la chaîne haute précision sans réutiliser les résultats d'un précédent audio :
+
+```powershell
+.\.venv\Scripts\python.exe benchmark_pipeline.py "chemin\reunion.mp3" --output instance/benchmark-nouveau
+```
+
+Le dossier de sortie doit être nouveau. Il contient les temps, le journal audio et les faits sourcés. Les modèles déjà installés restent réutilisés.
+
+### Citations fragmentées et faits regroupés
+
+Les citations sont vérifiées sur leurs mots et nombres, en neutralisant ponctuation, espaces, accents et écriture en chiffres ou lettres des nombres reconnus. Une citation découpée peut être rattachée aux deux fragments voisins de ses références initiales ; les passages retrouvés conservent leurs vrais horodatages. Les nombres différents et les citations inventées restent rejetés. Il n'y a pas de rapprochement approximatif de phrases.
+
+Les objets contenant plusieurs champs explicitement étiquetés (par exemple fournisseur et client, attente et stock) sont séparés avant validation et conversion. Une fréquence hebdomadaire sans preuve dans la source est rejetée. Un test de régression utilise la transcription fragmentée du script de réunion pour vérifier cycles, stocks, attentes, demande et temps disponible.
+
+### Revue audio du 7 décembre
+
+Voir [la revue des corrections audio et extraction](tests/REVUE_EXTRACTION_AUDIO.md). Le moteur privilégie les segments Whisper originaux pour le texte VSM, conserve les étiquettes de voix séparément et subdivise les sorties LLM tronquées. Les réponses sont limitées à 1 500 tokens ; les blocs trop longs sont mémorisés pour éviter une nouvelle tentative identique.
+
+### Vérification humaine du brouillon
+
+La carte est une proposition à vérifier. Les conflits et les champs manquants apparaissent dans une liste dédiée : citations de la transcription, horodatages, valeurs proposées, saisie manuelle et choix « Laisser non renseigné ». Les données absentes peuvent être laissées non renseignées en une seule action ; les conflits restent ouverts jusqu'à une décision explicite.
+
+Le brouillon peut être enregistré à tout moment. La validation finale exige une réponse aux points signalés, y compris au serveur. Les choix sont conservés avec leur auteur et leur date. Modifier une valeur déjà vérifiée rouvre sa question. La réécoute de l'enregistrement est réservée aux personnes qui peuvent modifier ce projet ; les nouveaux traitements conservent donc le fichier source. Un ancien traitement dont l'audio a été supprimé reste consultable par ses citations.
+
+L'extraction fournit d'abord le contexte des postes et responsables aux blocs du LLM, puis contrôle chaque mesure et son périmètre. Une durée seule ne peut pas devenir une étape. Les données en sortie restent séparées des données en entrée. Le champ `transfert` d'une étape décrit la liaison qui **entre** dans cette étape, conformément au dessin et à l'éditeur.
+
+Les erreurs de blocs LLM disposant d'un résultat partiel permettent d'ouvrir un brouillon à vérifier au lieu de perdre toutes les données. Un échec total sans résultat exploitable reste relançable. Aucune valeur manquante n'est remplacée par zéro.
+
+Les vérifications et limites sont décrites dans [tests/VERIFICATION_HUMAINE.md](tests/VERIFICATION_HUMAINE.md). Après modification du code :
+
+```powershell
+.\.venv\Scripts\python.exe serveur.py run
+```
+
+### Espace de travail et préférences
+
+La page d’accueil affiche les comptes réels des projets accessibles, la recherche, les filtres par statut et les analyses récentes. La navigation comprend l’accueil, les cartographies, l’analyse, les paramètres et le guide de démarrage.
+
+Les préférences sont privées au compte : qualité par défaut, nombre de voix, récupération des passages de parole omis et vocabulaire métier (1 000 caractères maximum). Elles sont enregistrées dans SQLite et copiées dans chaque nouveau traitement ; leur modification ne change pas les analyses déjà lancées. Le vocabulaire est transmis au paramètre `initial_prompt` de Whisper et entre dans sa clé de cache. Le nombre de voix est transmis à Pyannote. Ces réglages ne garantissent pas la justesse des noms propres.
+
+Un titre peut être donné à un projet avant l’envoi. Les étapes du traitement affichées correspondent à l’état enregistré par le serveur ; aucun pourcentage de progression ni délai de fin n’est inventé. Sur grand écran, la carte et les points à vérifier sont présentés côte à côte.
+
+Après mise à jour, redémarrer avec `.\.venv\Scripts\python.exe serveur.py run`. L’initialisation ajoute les tables et colonnes nécessaires sans effacer les comptes ou les projets.

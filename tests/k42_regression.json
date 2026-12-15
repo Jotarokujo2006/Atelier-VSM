@@ -1,0 +1,1429 @@
+{
+  "case": {
+    "name": "k42_audio_inedit",
+    "expected": {
+      "Préparation": {
+        "cycle_s": 120,
+        "va_s": 80,
+        "stock_avant": 48,
+        "attente_avant_min": 35
+      },
+      "Vérification": {
+        "cycle_s": 70,
+        "va_s": null,
+        "stock_avant": 16,
+        "attente_avant_min": 12
+      },
+      "Fermeture": {
+        "cycle_s": 45,
+        "va_s": 30,
+        "stock_avant": 0,
+        "attente_avant_min": 0
+      }
+    },
+    "actors": {
+      "Préparation": "Yasmine",
+      "Vérification": "Bilal",
+      "Fermeture": "Nadia"
+    },
+    "project": {
+      "fournisseur": "Composants Atlas",
+      "client": "Maintenance Sud",
+      "pilotage": "ordonnancement",
+      "demande_par_jour": 120,
+      "minutes_disponibles_par_jour": 410
+    },
+    "output": {
+      "stock": 24,
+      "attente_min": 75
+    },
+    "transfers": {
+      "Vérification": "Poussé",
+      "Fermeture": "FIFO"
+    },
+    "strict": true,
+    "flows": [
+      {
+        "de": "client",
+        "vers": "pilotage",
+        "keywords": [
+          "commande",
+          "quotid"
+        ]
+      },
+      {
+        "de": "pilotage",
+        "vers": "préparation",
+        "keywords": [
+          "programme",
+          "quotid"
+        ]
+      },
+      {
+        "de": "vérification",
+        "vers": "préparation",
+        "keywords": [
+          "alerte"
+        ]
+      }
+    ],
+    "review_expected": [
+      "retouche"
+    ],
+    "segments": [
+      "Amine : On commence. Aujourd’hui, nous cartographions la préparation des kits de maintenance K42. Les kits K43 sont exclus de cette étude. Le parcours normal comprend trois étapes : préparation, vérification puis fermeture.",
+      "Sara : Notre fournisseur est Composants Atlas. Notre client est Maintenance Sud. Le service ordonnancement pilote le travail. La demande actuelle est de cent vingt kits par jour.",
+      "Amine : Nous sommes présents huit heures par jour, mais avec les pauses et la réunion quotidienne, le temps net disponible est de quatre cent dix minutes par jour. Pour les calculs, retenez bien quatre cent dix minutes.",
+      "Yasmine : Je suis responsable de la préparation. Le cycle actuel est de deux minutes par kit, dont une minute et vingt secondes de valeur ajoutée. Avant la préparation, nous avons quarante-huit kits en stock, avec trente-cinq minutes d’attente.",
+      "Bilal : Pour la vérification, j’avais annoncé quatre-vingts secondes par kit.",
+      "Sara : C’était l’ancienne mesure. Je corrige : le cycle actuel de la vérification est de soixante-dix secondes par kit.",
+      "Bilal : Oui, je confirme les soixante-dix secondes. Je suis responsable de la vérification. Avant cette étape, seize kits attendent pendant douze minutes. Nous n’avons pas mesuré le temps à valeur ajoutée de la vérification.",
+      "Nadia : Je suis responsable de la fermeture. Le cycle unitaire est de quarante-cinq secondes par kit, dont trente secondes de valeur ajoutée. Avant la fermeture, le stock est nul et l’attente est de zéro minute. Ces deux zéros ont été observés.",
+      "Amine : Et le changement de série de la fermeture ?",
+      "Nadia : Il prend neuf minutes. C’est un réglage entre deux séries, pas le temps de cycle d’un kit.",
+      "Sara : Entre préparation et vérification, les kits avancent en flux poussé. Entre vérification et fermeture, nous utilisons une file FIFO.",
+      "Amine : Après la fermeture, vingt-quatre kits terminés attendent l’expédition pendant une heure et quinze minutes.",
+      "Sara : Maintenance Sud transmet une commande chaque matin à l’ordonnancement. L’ordonnancement envoie ensuite un programme quotidien à Yasmine, au poste de préparation.",
+      "Bilal : Lorsqu’un kit est incomplet, la vérification envoie une alerte au poste de préparation. Le kit retourne alors en préparation avant de repasser en vérification. Nous n’avons mesuré ni le stock ni l’attente de cette boucle de retouche.",
+      "Amine : Le mois prochain, nous voudrions réduire le cycle de préparation à quatre-vingt-dix secondes. C’est un objectif futur : aujourd’hui, il reste à deux minutes.",
+      "Nadia : Pour les K43, la fermeture prend soixante secondes et le stock avant fermeture est de dix kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+      "Amine : Très bien. Et les six personnes qui vont déjeuner à treize heures, on confirme après la réunion. Ça ne concerne pas la cartographie."
+    ],
+    "transfer_convention": "incoming"
+  },
+  "facts": [
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Le cycle actuel est de 2 minutes par kit, dont 1 minute et 20 secondes de valeur ajoutée.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 120
+    },
+    {
+      "champ": "va_s",
+      "etape": "préparation",
+      "preuve": "Le cycle actuel est de 2 minutes par kit, dont 1 minute et 20 secondes de valeur ajoutée.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 80
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 35
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "préparation",
+      "preuve": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 48
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige : le cycle actuel de la vérification est de 70 secondes par kit.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 16
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "sortie",
+      "preuve": "La demande actuelle est de 120 kits par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "sortie",
+      "preuve": "Nous sommes présents 8 heures par jour, mais avec les pauses et la réunion quotidienne, le temps net disponible est de 410 minutes par jour. Pour les calculs, retenez bien 410 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 410
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "Je suis responsable de la préparation.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Yasmine"
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Bilal"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "sortie",
+      "preuve": "Notre fournisseur est Composants Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Composants Atlas"
+    },
+    {
+      "champ": "client",
+      "etape": "sortie",
+      "preuve": "Notre client est Maintenance Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "sortie",
+      "preuve": "Le service ordonnancement pilote le travail.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service ordonnancement"
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le parcours normal comprend 3 étapes : préparation, vérification puis fermeture.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "retouche",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige : le cycle actuel de la vérification est de 70 secondes par kit.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "correction de 80 secondes à 70 secondes"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "le cycle actuel de la vérification est de 70 secondes par kit",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "La demande actuelle est de 120 kits par jour",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "jours",
+      "valeur": 1
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Bilal"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fermeture",
+      "preuve": "Je suis responsable de la fermeture",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nadia"
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "Entre préparation et vérification, les kits avancent en flux poussé",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "vérification",
+      "preuve": "Entre vérification et fermeture, nous utilisons 1 file FIFO",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "retour en préparation"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "va_s",
+      "etape": "fermeture",
+      "preuve": "dont 30 secondes de valeur ajoutée",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "l'attente est de 0 minute",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le parcours normal comprend 3 étapes : préparation, vérification puis fermeture",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "sortie",
+      "preuve": "Après la fermeture, 24 kits terminés attendent l'expédition pendant 1 heure et 15 minutes",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 75
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "préparation",
+      "preuve": "Notre fournisseur est Composants Atlas",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Composants Atlas"
+    },
+    {
+      "champ": "client",
+      "etape": "préparation",
+      "preuve": "Notre client est Maintenance Sud",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "préparation",
+      "preuve": "Le service ordonnancement pilote le travail",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "ordonnancement"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Amine : Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes. C'est 1 objectif futur : aujourd'hui, il reste à 2 minutes.",
+      "sources": [
+        15
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 120
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de ",
+      "sources": [
+        16
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits.",
+      "sources": [
+        16
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 10
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "Sara : Notre client est Maintenance Sud. La demande actuelle est de 120 kits par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "Amine : Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes.",
+      "sources": [
+        15
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Bilal : Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        14
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "Sara : Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement. L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "unité non spécifiée",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "vérification",
+      "preuve": "Bilal : Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation. Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "unité non spécifiée",
+      "valeur": "Tiré"
+    },
+    {
+      "champ": "information",
+      "etape": "maintenance_sud",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "jour",
+      "valeur": "1 commande chaque matin"
+    },
+    {
+      "champ": "information",
+      "etape": "ordonnancement",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "jour",
+      "valeur": "1 programme quotidien"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "kit",
+      "valeur": "1 alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "unité non spécifiée",
+      "valeur": "retour en préparation"
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "Yasmine"
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "vérification"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fournisseur",
+      "preuve": "Notre fournisseur est Composants Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "Composants Atlas"
+    },
+    {
+      "champ": "acteur",
+      "etape": "client",
+      "preuve": "Notre client est Maintenance Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "acteur",
+      "etape": "pilotage",
+      "preuve": "Le service ordonnancement pilote le travail.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "ordonnancement"
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le parcours normal comprend 3 étapes : préparation, vérification puis fermeture.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "séquence",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "ordre",
+      "etape": "fermeture",
+      "preuve": "Le parcours normal comprend 3 étapes : préparation, vérification puis fermeture.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "séquence",
+      "valeur": "fermeture"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits.",
+      "sources": [
+        16
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits.",
+      "sources": [
+        16
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 60
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Amine : Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes. C'est 1 objectif futur : aujourd'hui, il reste à 2 minutes.",
+      "sources": [
+        15
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": 120
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "fermeture",
+      "preuve": "Sara : Notre client est Maintenance Sud. La demande actuelle est de 120 kits par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "incertain",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "retouche",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits.",
+      "sources": [
+        16
+      ],
+      "statut": "incertain",
+      "unite": "unité non spécifiée",
+      "valeur": null
+    },
+    {
+      "champ": "information",
+      "etape": "fournisseur",
+      "preuve": "Notre fournisseur est Composants Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "Composants Atlas"
+    },
+    {
+      "champ": "information",
+      "etape": "pilotage",
+      "preuve": "Le service ordonnancement pilote le travail.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "ordonnancement"
+    },
+    {
+      "champ": "information",
+      "etape": "client",
+      "preuve": "Notre client est Maintenance Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "nom",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "kit",
+      "valeur": "1 alerte"
+    },
+    {
+      "champ": "information",
+      "etape": "ordonnancement",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "jour",
+      "valeur": "1 programme quotidien"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "jour",
+      "valeur": "1 commande chaque matin"
+    }
+  ],
+  "fresh_facts": [
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Le cycle actuel est de 2 minutes par kit, dont 1 minute et 20 secondes de valeur ajoutée.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 120
+    },
+    {
+      "champ": "va_s",
+      "etape": "préparation",
+      "preuve": "Le cycle actuel est de 2 minutes par kit, dont 1 minute et 20 secondes de valeur ajoutée.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 80
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 35
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "préparation",
+      "preuve": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 48
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "La demande actuelle est de 120 kits par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "Aujourd'hui, nous sommes présents 8 heures par jour, mais avec les pauses et la réunion quotidienne, le temps net disponible est de 410 minutes par jour. Pour les calculs, retenez bien 410 minutes.",
+      "sources": [
+        3
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 410
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige : le cycle actuel de la vérification est de 70 secondes par kit.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 16
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "Je suis responsable de la préparation.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Yasmine"
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Bilal"
+    },
+    {
+      "champ": "fournisseur",
+      "etape": "préparation",
+      "preuve": "Notre fournisseur est Composants Atlas.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Composants Atlas"
+    },
+    {
+      "champ": "client",
+      "etape": "préparation",
+      "preuve": "Notre client est Maintenance Sud.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "pilotage",
+      "etape": "préparation",
+      "preuve": "Le service ordonnancement pilote le travail.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "service ordonnancement"
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "Le parcours normal comprend 3 étapes : préparation, vérification puis fermeture.",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "retouche",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige : le cycle actuel de la vérification est de 70 secondes par kit.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "correction de la mesure de cycle de vérification de 80 à 70 secondes"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes.",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "16 kits attendent 12 minutes avant la vérification"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "Avant la préparation, nous avons 48 kits en stock, avec 35 minutes d'attente.",
+      "sources": [
+        4
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "48 kits en stock avec 35 minutes d'attente avant la préparation"
+    },
+    {
+      "champ": "retouche",
+      "etape": "vérification",
+      "preuve": "C'était l'ancienne mesure. Je corrige : le cycle actuel de la vérification est de 70 secondes par kit.",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "correction de la mesure de cycle de vérification de 80 à 70 secondes"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "le cycle actuel de la vérification est de 70 secondes par kit",
+      "sources": [
+        6
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 70
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "vérification",
+      "preuve": "Avant cette étape, 16 kits attendent pendant 12 minutes",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 12
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Avant la fermeture, le stock est nul",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 0
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "La demande actuelle est de 120 kits par jour",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": 120
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "jours",
+      "valeur": 1
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Je suis responsable de la vérification",
+      "sources": [
+        7
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Bilal"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fermeture",
+      "preuve": "Je suis responsable de la fermeture",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Nadia"
+    },
+    {
+      "champ": "acteur",
+      "etape": "pilotage",
+      "preuve": "Le service ordonnancement pilote le travail",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "ordonnancement"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fournisseur",
+      "preuve": "Notre fournisseur est Composants Atlas",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Composants Atlas"
+    },
+    {
+      "champ": "acteur",
+      "etape": "client",
+      "preuve": "Notre client est Maintenance Sud",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "Maintenance Sud"
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "Entre préparation et vérification, les kits avancent en flux poussé",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "poussé"
+    },
+    {
+      "champ": "transfert",
+      "etape": "vérification",
+      "preuve": "Entre vérification et fermeture, nous utilisons 1 file FIFO",
+      "sources": [
+        11
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "FIFO"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "alerte"
+    },
+    {
+      "champ": "information",
+      "etape": "préparation",
+      "preuve": "Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement. L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "commande quotidienne"
+    },
+    {
+      "champ": "retouche",
+      "etape": "vérification",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "retour en préparation"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Le cycle unitaire est de 45 secondes par kit, dont 30 secondes de valeur ajoutée",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 45
+    },
+    {
+      "champ": "va_s",
+      "etape": "fermeture",
+      "preuve": "dont 30 secondes de valeur ajoutée",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "secondes",
+      "valeur": 30
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "fermeture",
+      "preuve": "l'attente est de 0 minute",
+      "sources": [
+        8
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 0
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "sortie",
+      "preuve": "Après la fermeture, 24 kits terminés attendent l'expédition pendant 1 heure et 15 minutes",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "minutes",
+      "valeur": 75
+    },
+    {
+      "champ": "ordre",
+      "etape": "préparation",
+      "preuve": "le parcours normal comprend 3 étapes : préparation, vérification puis fermeture",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "ordre",
+      "etape": "fermeture",
+      "preuve": "le parcours normal comprend 3 étapes : préparation, vérification puis fermeture",
+      "sources": [
+        1
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "préparation → vérification → fermeture"
+    },
+    {
+      "champ": "ordre",
+      "etape": "sortie",
+      "preuve": "Après la fermeture, 24 kits terminés attendent l'expédition",
+      "sources": [
+        12
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "sortie"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Le kit retourne alors en préparation avant de repasser en vérification",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "",
+      "valeur": "retour en préparation"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "préparation",
+      "preuve": "Amine : Le mois prochain, nous voudrions réduire le cycle de préparation à 90 secondes. C'est 1 objectif futur : aujourd'hui, il reste à 2 minutes.",
+      "sources": [
+        15
+      ],
+      "statut": "conflit",
+      "unite": "secondes",
+      "valeur": "120"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "vérification",
+      "preuve": "Bilal : Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation. Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        14
+      ],
+      "statut": "incertain",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        16
+      ],
+      "statut": "hors_perimetre",
+      "unite": "secondes",
+      "valeur": null
+    },
+    {
+      "champ": "attente_avant_min",
+      "etape": "préparation",
+      "preuve": "Sara : Maintenance Sud transmet 1 commande chaque matin à l'ordonnancement. L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "stock_avant",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        16
+      ],
+      "statut": "hors_perimetre",
+      "unite": "kits",
+      "valeur": null
+    },
+    {
+      "champ": "demande_par_jour",
+      "etape": "préparation",
+      "preuve": "Sara : Notre client est Maintenance Sud. La demande actuelle est de 120 kits par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "actuel",
+      "unite": "kits",
+      "valeur": "120"
+    },
+    {
+      "champ": "minutes_disponibles_par_jour",
+      "etape": "préparation",
+      "preuve": "Sara : Notre client est Maintenance Sud. La demande actuelle est de 120 kits par jour.",
+      "sources": [
+        2
+      ],
+      "statut": "incertain",
+      "unite": "minutes",
+      "valeur": null
+    },
+    {
+      "champ": "acteur",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "actuel",
+      "unite": "Yasmine",
+      "valeur": "Yasmine"
+    },
+    {
+      "champ": "acteur",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "vérification",
+      "valeur": "vérification"
+    },
+    {
+      "champ": "acteur",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits.",
+      "sources": [
+        16
+      ],
+      "statut": "hors_perimetre",
+      "unite": "fermeture",
+      "valeur": "fermeture"
+    },
+    {
+      "champ": "transfert",
+      "etape": "préparation",
+      "preuve": "L'ordonnancement envoie ensuite 1 programme quotidien à Yasmine, au poste de préparation.",
+      "sources": [
+        13
+      ],
+      "statut": "incertain",
+      "unite": "poste",
+      "valeur": "Poussé"
+    },
+    {
+      "champ": "information",
+      "etape": "vérification",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "poste",
+      "valeur": "alerte"
+    },
+    {
+      "champ": "retouche",
+      "etape": "préparation",
+      "preuve": "Lorsqu'1 kit est incomplet, la vérification envoie 1 alerte au poste de préparation. Le kit retourne alors en préparation avant de repasser en vérification.",
+      "sources": [
+        14
+      ],
+      "statut": "actuel",
+      "unite": "cycle",
+      "valeur": "retour en préparation avant de repasser en vérification"
+    },
+    {
+      "champ": "cycle_s",
+      "etape": "fermeture",
+      "preuve": "Nadia : Pour les K43, la fermeture prend 60 secondes et le stock avant fermeture est de 10 kits. Ces chiffres concernent uniquement les K43, pas les K42.",
+      "sources": [
+        16
+      ],
+      "statut": "hors_perimetre",
+      "unite": "secondes",
+      "valeur": null
+    }
+  ]
+}
