@@ -143,3 +143,15 @@ Les préférences sont privées au compte : qualité par défaut, nombre de voix
 Un titre peut être donné à un projet avant l’envoi. Les étapes du traitement affichées correspondent à l’état enregistré par le serveur ; aucun pourcentage de progression ni délai de fin n’est inventé. Sur grand écran, la carte et les points à vérifier sont présentés côte à côte.
 
 Après mise à jour, redémarrer avec `.\.venv\Scripts\python.exe serveur.py run`. L’initialisation ajoute les tables et colonnes nécessaires sans effacer les comptes ou les projets.
+
+### Mode expérimental de lecture de la réunion entière
+
+Sous PowerShell, définir le mode dans le même terminal avant de démarrer le serveur.
+
+```powershell
+$env:VSM_EXTRACTION_ENGINE = 'global'
+```
+
+Le mode global appelle le modèle Ollama local une fois pour toute la transcription. Il conserve le format de carte, le contrôle des citations et les calculs existants. Pour revenir au traitement par blocs, sélectionner `structured`. Le mode local global refuse les transcriptions de plus de 16 000 caractères.
+
+Un service compatible Chat Completions peut aussi être configuré avec `VSM_EXTRACTION_ENGINE=api`. Renseigner `VSM_API_URL` avec la racine HTTPS de l’API (avant `/chat/completions`), `VSM_API_MODEL` et `VSM_API_KEY` dans l’environnement. Ce mode envoie la transcription au fournisseur configuré.

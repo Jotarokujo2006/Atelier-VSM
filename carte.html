@@ -40,7 +40,8 @@
       <audio id="review-audio" controls preload="none" hidden></audio>
       <div id="review-items"></div>
     </section>
-    <details id="evidence" hidden class="evidence"><summary>Transcription et points à vérifier</summary><ul id="extraction-notes"></ul><pre id="transcript"></pre></details>
+    <details id="analysis-summary" hidden class="evidence"><summary>Résumé de l’analyse</summary><p id="analysis-summary-text"></p></details>
+    <details id="evidence" hidden class="evidence"><summary>Transcription horodatée</summary><pre id="transcript"></pre><details><summary>Notes de traitement</summary><ul id="extraction-notes"></ul></details></details>
     <div id="issues" class="issues" role="alert" hidden></div>
     <section class="stats" aria-label="Indicateurs Lean" id="stats"></section>
     <section class="work">
@@ -84,6 +85,11 @@
       <button data-action="print" class="bordered"><i data-icon="print"></i> Imprimer / PDF</button>
     </div>
     <div class="dialog-actions"><button data-close class="bordered">Fermer</button></div>
+  </dialog>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="dialog-head"><h2 id="source-title">Justificatifs</h2><button type="button" aria-label="Fermer" data-close>×</button></div>
+    <p id="source-value"></p><div id="source-quotes"></div>
+    <div class="dialog-actions"><button type="button" id="source-transcript" class="bordered">Voir la transcription</button><button type="button" id="source-edit" class="primary">Modifier les données</button></div>
   </dialog>
   <dialog id="confirm-dialog" aria-labelledby="confirm-title">
     <div class="dialog-head"><h2 id="confirm-title">Confirmer</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>

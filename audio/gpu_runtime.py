@@ -80,6 +80,7 @@ def recognize(samples, args, timings, measure):
                 segments, info = model.transcribe(samples, task="transcribe",
                     language=None if args.language == "auto" else args.language,
                     beam_size=args.beam_size, word_timestamps=True, vad_filter=not args.no_vad,
+                    condition_on_previous_text=not args.no_vad,
                     **({'initial_prompt': args.initial_prompt} if getattr(args, 'initial_prompt', '') else {}))
                 duration = getattr(info, 'duration', 0) or 0
                 last = [-1]

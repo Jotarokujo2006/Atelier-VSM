@@ -32,7 +32,7 @@ DATA = Path(os.environ.get("VSM_DATA", ROOT / "instance")).resolve()
 ORIGIN = os.environ.get("VSM_ORIGIN", "http://127.0.0.1:8000").rstrip("/")
 ROLES = {"admin", "analyste", "lecteur"}
 QUALITIES = {"rapide": ("small", 1), "equilibree": ("medium", 3), "precision": ("large-v3", 5)}
-FORMATS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".webm", ".aac", ".mp4"}
+FORMATS = {".wav", ".mpeg", ".mp3", ".m4a", ".ogg", ".flac", ".webm", ".aac", ".mp4"}
 ASSETS = {"portail.css", "portail.js", "atelier.css", "atelier.js", "modele.js", "carte.js", "verification.js"}
 UPLOAD_LIMIT = 200 * 1024 * 1024
 wake = threading.Event()
@@ -244,6 +244,8 @@ def upload(environ, user):
         quality = options['quality']
     speakers = params.get('speakers', [options['speakers']])[0]
     options = validate_preferences({**options, 'speakers': speakers, 'quality': quality})
+    if params.get('allow_guesses', ['0'])[0] == '1':
+        options['allow_guesses'] = True
     title = params.get('title', [''])[0].strip()
     if len(title) > 160:
         raise Problem(400, 'Le nom du projet est limité à 160 caractères.')
@@ -281,6 +283,8 @@ def transcribe(job, source, work):
                "--cache-dir", str(DATA / "audio-cache"), "--whisper-device", os.environ.get("VSM_WHISPER_DEVICE", "auto"),
                "--diarization-device", os.environ.get("VSM_DIARIZATION_DEVICE", "auto")]
     options = json.loads(job['options']) if 'options' in job.keys() else {}
+    if job["quality"] == "precision":
+        command.append("--no-vad")
     if options.get('speakers', 'auto') != 'auto':
         command.extend(['--num-speakers', options['speakers']])
     if options.get('vocabulary'):
@@ -336,7 +340,7 @@ def process_one(engine=transcribe):
         with database() as db:
             db.execute("UPDATE jobs SET state='extraction',progress=45,progress_label='Extraction des données' WHERE id=?", (job["id"],))
         try:
-            project, notes = extract(transcript, diagnostics=folder / "extraction.json",
+            project, notes = extract(transcript, allow_guesses=json.loads(job['options'] or '{}').get('allow_guesses') is True, diagnostics=folder / "extraction.json",
                 progress=lambda fraction, label: set_progress(job['id'], 45 + int(50 * fraction), label))
         except RuntimeError:
             diagnostic = folder / 'extraction.json'

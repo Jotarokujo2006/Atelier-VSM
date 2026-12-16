@@ -244,7 +244,7 @@ def main(argv=None):
             if args.whisper_device != "cpu":
                 asr_options.extend([args.whisper_device, "int8_float16"])
             if args.no_vad:
-                asr_options.append("no_vad")
+                asr_options.append("no_vad_independent_v2")
             asr_path = cached_path("transcription", asr_options)
             diar_options = ["community-1-fp32-v3", args.num_speakers, args.diarization_device]
             if args.diarization_profile is not None:

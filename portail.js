@@ -133,7 +133,7 @@ if (document.querySelector('#workspace')) {
   handle('upload',async data=>{
     const file=data.get('file');if(!file.size||file.size>200*1024*1024)throw Error('Fichier limité à 200 Mo.');
     get('upload-progress').hidden=false;get('upload-progress').classList.remove('progress-failed');get('analysis-progress').value=0;get('progress-percent').textContent='0 %';get('progress-open').hidden=true;get('progress-label').textContent='Envoi du fichier';get('progress-detail').textContent='';
-    const query=new URLSearchParams({name:file.name,title:data.get('title'),quality:data.get('quality'),speakers:data.get('speakers')});
+    const query=new URLSearchParams({name:file.name,title:data.get('title'),quality:data.get('quality'),speakers:data.get('speakers'),allow_guesses:data.has('allow_guesses')?'1':'0'});
     try{
       const job=await sendAudio('/api/jobs?'+query,file);pending=job.id;
       get('upload').reset();fillPreferences();notice('Fichier reçu.');await list();

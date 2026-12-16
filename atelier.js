@@ -50,6 +50,64 @@
     Verification.render($("#review-items"), review, p, {audio: reviewAudio, notice: annonce,
       changed: () => { signaler(); rafraichir(); }});
   }
+  const sourceLabels = {
+    cycle_s: "Cycle", va_s: "Valeur ajoutée", stock_avant: "Stock avant", attente_avant_min: "Attente avant",
+    acteur: "Responsable", transfert: "Transfert", fournisseur: "Fournisseur", client: "Client", pilotage: "Pilotage",
+    demande_par_jour: "Demande quotidienne", minutes_disponibles_par_jour: "Temps disponible",
+    stock: "Stock en sortie", attente_min: "Attente en sortie"
+  };
+  function updateSummary() {
+    if (!jobId || !editable) return;
+    const steps = p.etapes.map(e => e.nom).filter(Boolean).join(" → ");
+    const approximate = p.flux_information.filter(f => f.libelle.startsWith("Approximatif")).length;
+    const pending = Verification.pending(review, p).length;
+    $("#analysis-summary-text").textContent = [steps || "Aucune étape renseignée",
+      p.demande_par_jour == null ? "" : p.demande_par_jour + " de demande par jour",
+      p.minutes_disponibles_par_jour == null ? "" : p.minutes_disponibles_par_jour + " min disponibles par jour",
+      p.flux_information.length + " flux d’information" + (approximate ? " dont " + approximate + " approximatif(s)" : ""),
+      pending + " point(s) à vérifier"].filter(Boolean).join(" · ");
+    $("#analysis-summary").hidden = false;
+  }
+  function showSources(type, id, field) {
+    const flow = type === "flux" ? p.flux_information[Number(id)] : null;
+    const entity = type === "etape" ? p.etapes.find(e => e.id === id) : type === "sortie" ? p.sortie : p;
+    const name = flow ? "Flux F" + (Number(id) + 1) : type === "etape" ? entity?.nom : sourceLabels[field || id];
+    const dialog = $("#source-dialog"), quotes = $("#source-quotes");
+    $("#source-title").textContent = name || "Justificatifs";
+    $("#source-value").textContent = flow?.libelle || (field && entity?.[field] != null ? String(entity[field]) : "");
+    quotes.replaceChildren();
+    const entries = (review.evidence || []).filter(({target: t}) => {
+      if (type === "flux") return flow && t.scope === "flux" && t.flow &&
+        ["de", "vers", "libelle"].every(key => t.flow[key] === flow[key]);
+      return t.scope === type && (type !== "etape" || t.id === id) &&
+        (!(field || type === "projet") || t.champ === (field || id));
+    });
+    for (const entry of entries) {
+      const current = flow ? flow.libelle : entity?.[entry.target.champ];
+      for (const source of entry.sources || []) {
+        if (!source.quote) continue;
+        const caption = [sourceLabels[entry.target.champ], source.start != null ? Number(source.start).toFixed(1) + " s" : "",
+          source.value != null && source.value !== current ? "Valeur extraite différente de la valeur affichée" : "",
+          {historique: "Ancienne mesure", cible: "Objectif", incertain: "À vérifier", conflit: "En conflit"}[source.status]]
+          .filter(Boolean).join(" · ");
+        quotes.append(el("p", {class: "hint"}, caption), el("blockquote", {}, source.quote));
+      }
+    }
+    if (!quotes.childElementCount) quotes.append(el("p", {}, "Aucune citation associée à cette donnée. Consulte la transcription pour la vérifier."));
+    $("#source-edit").onclick = () => {
+      dialog.close();
+      if (type === "sortie") { vue = "donnees"; onglet = "projet"; afficher(); }
+      else ouvrirEditeur(type, id);
+    };
+    dialog.showModal();
+  }
+  $("#source-transcript").onclick = () => {
+    $("#source-dialog").close();
+    const evidence = $("#evidence");
+    evidence.open = true;
+    evidence.scrollIntoView({block: "start"});
+    evidence.querySelector("summary").focus();
+  };
   async function persist(approved) {
     if (!jobId) return true;
     const panel = $(".page"), bar = $(".appbar");
@@ -78,6 +136,7 @@
     if (message) timer = setTimeout(() => { notes.hidden = true; }, 6500);
   }
   function signaler() {
+    updateSummary();
     modifie = true; valide = false; $("#print-area").replaceChildren();
     Verification.invalidate(review, p);
     showReview();
@@ -141,7 +200,7 @@
       editer(focusKey);
     }
   }
-  function rafraichir() { entete(); afficher(); }
+  function rafraichir() { entete(); afficher(); updateSummary(); }
   function champ(parent, cible, cle, label, options = {}) {
     const wrap = el("label", {class: "field"}, label);
     let input;
@@ -171,6 +230,14 @@
       }
     });
     wrap.append(input); parent.append(wrap);
+    if (jobId && editable && sourceLabels[cle]) {
+      const type = cible === p ? "projet" : cible === p.sortie ? "sortie" : cible.id ? "etape" : "";
+      if (type) {
+        const source = el("button", {type: "button", class: "bordered", "aria-label": "Justificatif · " + label}, "Justificatif");
+        source.onclick = () => showSources(type, type === "etape" ? cible.id : cle, cle);
+        const group = el("div", {class: "field"}); wrap.replaceWith(group); group.append(wrap, source);
+      }
+    }
     return input;
   }
   function champs(parent, classe = "") { const div = el("div", {class: "fields " + classe}); parent.append(div); return div; }
@@ -220,6 +287,11 @@
       const row = el("div", {class: "flow-row", "data-row": i});
       row.append(el("strong", {class: "flow-id"}, "F" + (i + 1)));
       champ(row, f, "de", "Émetteur", {choices: options}); champ(row, f, "vers", "Destinataire", {choices: options}); champ(row, f, "libelle", "Information transmise");
+      if (jobId && editable) {
+        const source = el("button", {type: "button", class: "bordered"}, "Justificatif F" + (i + 1));
+        source.onclick = () => showSources("flux", i);
+        row.append(source);
+      }
       const del = iconButton("Supprimer le flux F" + (i + 1), "supprimer-flux", "trash"); del.dataset.row = i; row.append(del); editeur.append(row);
     });
     if (!p.flux_information.length) editeur.append(el("p", {class: "empty"}, "Aucun flux d’information renseigné."));
@@ -378,12 +450,16 @@
     if (t.dataset.view) { vue = t.dataset.view; afficher(); return; }
     if (t.dataset.tab) { onglet = t.dataset.tab; afficher(); return; }
     if (t.hasAttribute("data-step")) { selection = t.dataset.step; editer(); return; }
-    if (t.dataset.type) { ouvrirEditeur(t.dataset.type, t.dataset.id); return; }
+    if (t.dataset.type) {
+      if (jobId) showSources(t.dataset.type, t.dataset.id);
+      else ouvrirEditeur(t.dataset.type, t.dataset.id);
+      return;
+    }
     if (t.dataset.action) action(t.dataset.action, t);
   });
   $("#map-scroll").addEventListener("keydown", e => {
     const g = e.target.closest("[data-type]");
-    if (editable && g && ["Enter", " "].includes(e.key)) { e.preventDefault(); ouvrirEditeur(g.dataset.type, g.dataset.id); }
+    if (editable && g && ["Enter", " "].includes(e.key)) { e.preventDefault(); if (jobId) showSources(g.dataset.type, g.dataset.id); else ouvrirEditeur(g.dataset.type, g.dataset.id); }
   });
   window.addEventListener("beforeprint", preparerImpression);
   window.addEventListener("beforeunload", event => { if (modifie) { event.preventDefault(); event.returnValue = ""; } });

@@ -458,8 +458,14 @@ def extract_legacy(transcript, model=None, diagnostics=None):
     return project, warnings + notes
 
 
-def extract(transcript, model=None, diagnostics=None, progress=None):
+def extract(transcript, model=None, diagnostics=None, progress=None, *, allow_guesses=False):
     selected = configured_model() if model is None else model
+    engine = os.environ.get("VSM_EXTRACTION_ENGINE", "structured")
+    if engine in {"global", "api"}:
+        from extraction_globale import extract as extract_meeting
+        meeting_model = os.environ.get("VSM_API_MODEL", "") if engine == "api" else selected
+        return extract_meeting(transcript, meeting_model, engine, diagnostics, progress,
+                               allow_guesses=allow_guesses)
     if not selected or os.environ.get("VSM_EXTRACTION_ENGINE") == "legacy":
         if progress:
             progress(0, 'Extraction des données')
@@ -468,4 +474,4 @@ def extract(transcript, model=None, diagnostics=None, progress=None):
             progress(1, 'Extraction terminée')
         return result
     from extraction_structuree import extract as structured_extract
-    return structured_extract(transcript, selected, diagnostics=diagnostics, progress=progress)
+    return structured_extract(transcript, selected, diagnostics=diagnostics, progress=progress, allow_guesses=allow_guesses)

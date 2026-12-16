@@ -1,3 +1,4 @@
+from difflib import SequenceMatcher
 import hashlib
 import json
 import math
@@ -206,6 +207,25 @@ def numeric_value(fact):
     return value
 
 
+def daily_quantity(clause, value):
+    text = clean(clause)
+    if not re.search(r"demande|besoin|client|commande|cela fait|ca fait|soit|represente|ce qui donne", text):
+        return False
+    if re.search(r"defect|rebut|non conforme|retouche|dechet|panne", text):
+        return False
+    for start, end, number in count_measures(clause):
+        if number != value:
+            continue
+        tail = re.split(r"\d|[,;]", text[end:], 1)[0]
+        if re.search(r"\b(?:mois|semaine|an|trimestre|mensuel\w*|hebdomadaire\w*)\b", tail):
+            continue
+        if re.search(r"(?:par |chaque |/ *)jour\b|/j\b|quotidien|journalier", tail):
+            return True
+        if re.search(r"quotidien|journalier|par jour|chaque jour", text[:start]) and not re.search(r"mois|semaine|annuel", text):
+            return True
+    return False
+
+
 def metric_clauses(field, value, evidence):
     time_field = field in {"cycle_s", "va_s", "attente_avant_min", "minutes_disponibles_par_jour"}
     seconds = value * 60 if field in {"attente_avant_min", "minutes_disponibles_par_jour"} else value
@@ -236,6 +256,7 @@ def metric_clauses(field, value, evidence):
         matches = [c for c in matches if re.search(r"net|disponible|ouvre", clean(c))
                    and not (re.search(r"presence|pauses?", clean(c)) and not re.search(r"\bnet\b|nettes", clean(c)))]
     elif field == "demande_par_jour":
+        matches = [c for c in matches if daily_quantity(c, value)]
         matches = [c for c in matches if not re.search(r"envoie|transmet|adresse", clean(c))
                    or re.search(r"demande|besoin|\b(?:pieces?|flacons?|dossiers?|unites?)\b", clean(c))]
     return matches
@@ -268,7 +289,7 @@ def context_status(fact, clause, reference):
     scope_text = clean(fact.get("_scope_context", clause))
     if fact["champ"] == "cycle_s" and "manuel" in scope_text and "automatique" in scope_text and not re.search(r"actuellement|mode retenu|mode choisi", text):
         return "incertain"
-    if re.search(r"objectif|cible|on vise|nous visons|mois prochain|voudrait|souhait", text):
+    if re.search(r"objectif|cible|an prochain|annee prochaine|nous voulons|on vise|nous visons|mois prochain|voudrait|souhait", text):
         return "cible"
     if re.search(r"ancienne? (?:valeur|mesure)|auparavant|autrefois|\bhier\b|c'etait avant|j'avais (?:releve|annonce)", text):
         return "historique"
@@ -410,7 +431,7 @@ def explicit_measures(rows, names, reference):
     return result
 
 
-def build_project(transcript, facts):
+def build_project(transcript, facts, *, allow_guesses=False):
     rows = transcript.get("speaker_segments") or transcript.get("segments") or []
     reference, project, notes = primary_reference(rows), empty_project(transcript), []
     all_text = clean(" ".join(r["text"] for r in rows))
@@ -421,9 +442,16 @@ def build_project(transcript, facts):
     for i, row in enumerate(rows, 1):
         for clause in clauses(row["text"]):
             role = re.search(r"(?:service\s+)?(ordonnancement|planification)\b", clean(clause))
-            if role and re.search(r"service|programme|planning|planifie|pilote", clean(clause)):
+            if role and re.search(r"service|programme|planning|planifie|pilote|envoie|transmet|adresse", clean(clause)):
                 normalized_facts.append({"champ": "pilotage", "etape": "", "valeur": role[1],
                                          "unite": "", "statut": "actuel", "sources": [i], "preuve": clause})
+            if re.search(r"\b(?:cela|ca|ce qui) (?:fait|donne|represente)|\bsoit\b", clean(clause)):
+                context = clean(" ".join(r["text"] for r in rows[max(0, i-3):i]))
+                if re.search(r"demande|besoin|commande client", context) and not re.search(r"capacite|produisons|stock|objectif", context):
+                    for _, _, quantity in count_measures(clause):
+                        if daily_quantity(clause, quantity):
+                            normalized_facts.append(dict(champ="demande_par_jour", etape="", valeur=quantity,
+                                unite="unites par jour", statut="actuel", sources=[i], preuve=clause))
     for original in facts:
         if isinstance(original, dict):
             original = dict(original)
@@ -465,6 +493,14 @@ def build_project(transcript, facts):
             key = step_key(original.get("etape", ""))
             if key and mentioned(key, all_text) and key not in {"sortie", "livraison", "expedition"}:
                 known_names[key] = original["etape"]
+    for row in rows:
+        for clause in clauses(row["text"]):
+            label = re.match(r"^(?:(?:non )?je (?:corrige|rectifie)\s*[:,]?\s*|(?:oui )?stock avant (?:la |le |l')?)?([\w-]+(?: [\w-]+)??)\s*[:,]?\s+(?:cycle\b|(?=\d))", clean(clause))
+            if not label or not re.search(r"\bcycle\b|stock avant", clean(clause)):
+                continue
+            name = step_key(label[1])
+            if name and not re.search(r"\b(?:stock|avant|temps|cycle|un|une|du|de|est|le|la|avec|pour|son|ce|et|mon|notre|votre|leur|ceci|nous|il|au|en|sur|a|par|poste|premiere|deuxieme|etape)\b|\d", name):
+                known_names.setdefault(name, name)
     for original in normalized_facts + explicit_measures(rows, known_names, reference):
         try:
             field = original["champ"]
@@ -541,6 +577,18 @@ def build_project(transcript, facts):
         except (ValueError, KeyError, TypeError) as exc:
             notes.append(f"Fait à vérifier ({original.get('champ', '?')}) : {exc}")
 
+    for index, correction in enumerate(grounded):
+        if correction["champ"] != "cycle_s" or correction["status"] != "actuel" or not re.search(r"je corrige|je rectifie", clean(correction["clause"])):
+            continue
+        corrected = step_key(correction.get("etape", ""))
+        for previous in grounded[:index]:
+            old = step_key(previous.get("etape", ""))
+            if (previous["champ"] == "cycle_s" and len(old) >= 5 and corrected != old
+                    and corrected.endswith(old) and len(corrected) - len(old) <= 2
+                    and old not in declared_names and 0 < min(correction["sources"]) - max(previous["sources"]) <= 2):
+                previous["status"] = "historique"
+                previous["etape"] = correction["etape"]
+                notes.append(f"Correction rapprochée de {old} : {corrected}, à vérifier.")
     names, order = {}, []
     for f in grounded:
         if f["champ"] != "ordre" or f["status"] != "actuel":
@@ -564,6 +612,11 @@ def build_project(transcript, facts):
                 notes.append(f"Étape absente du relevé : {name}")
     role_keys = {re.sub(r"^(?:le )?service\s+", "", step_key(f["value"])) for f in grounded if f["champ"] in {"fournisseur", "client", "pilotage"} and isinstance(f.get("value"), str) and f["status"] == "actuel"}
     for key in list(names):
+        if re.fullmatch(r"(?:un |une |des )?(?:operateurs?|operatrices?|personnes?|employes?|changement de serie)", key) and key not in declared_names:
+            names.pop(key)
+            order = [item for item in order if item != key]
+            notes.append(f"Intitulé du poste à vérifier : {key}.")
+            continue
         if key in role_keys:
             names.pop(key)
             order = [item for item in order if item != key]
@@ -702,6 +755,7 @@ def build_project(transcript, facts):
                                              dict(f, preuve=second, value=second, etape=sender, vers="")])
                 continue
         expanded_information.append(f)
+    estimated_flows = []
     for f in expanded_information:
         source, destination = aliases.get(step_key(f.get("etape", ""))), aliases.get(step_key(f.get("vers", "")))
         label, evidence = f["value"], clean(f["preuve"])
@@ -721,6 +775,24 @@ def build_project(transcript, facts):
         if not re.search(r"commande|programme|ordre|alerte|information|planning|prevision|signal", evidence):
             notes.append("Flux de matière proposé comme information : à vérifier.")
             continue
+        if allow_guesses and verb and (not source or not destination):
+            before, after = evidence[:verb.start()], evidence[verb.end():]
+            recipient = re.split(r"\b(?:(?:au|aux|a la|a|vers)\s+|a l')", after, maxsplit=1)
+            recipient = recipient[1] if len(recipient) == 2 else ""
+            service = r"\b(?:service|planification|ordonnancement|pilotage)\b"
+            proposed_source, proposed_destination = source, destination
+            if project["pilotage"]:
+                if not source and destination != "pilotage" and re.search(service, before):
+                    proposed_source = "pilotage"
+                if not destination and source != "pilotage" and re.search(service, recipient):
+                    proposed_destination = "pilotage"
+            if (not proposed_destination and proposed_source == "pilotage" and project["fournisseur"]
+                    and re.search(r"\bcommande\b", after) and re.search(r"\b(?:fournisseur|minoterie)\b", recipient)):
+                proposed_destination = "fournisseur"
+            if proposed_source and proposed_destination and proposed_source != proposed_destination:
+                estimated_flows.append({"de": proposed_source, "vers": proposed_destination,
+                                        "libelle": "Approximatif — à vérifier · " + f["preuve"], "_fact": f})
+                continue
         if not source or not destination or source == destination:
             notes.append(f"Extrémités du flux d'information à vérifier : {f.get('etape')} → {f.get('vers')}")
             continue
@@ -737,6 +809,15 @@ def build_project(transcript, facts):
                        for old in project["flux_information"])
         if not repeated:
             project["flux_information"].append(flow)
+            grounded.append(dict(f, cible={"scope": "flux", "flow": dict(flow)}, value=flow["libelle"]))
+    for flow in estimated_flows:
+        fact = flow.pop("_fact")
+        if not any((old["de"], old["vers"]) == (flow["de"], flow["vers"])
+                   for old in project["flux_information"]):
+            project["flux_information"].append(flow)
+            notes.append(flow["libelle"])
+            grounded.append(dict(fact, cible={"scope": "flux", "flow": dict(flow)},
+                                 value=flow["libelle"], status="incertain"))
     for step in project["etapes"]:
         if step["va_s"] is not None and step["cycle_s"] is not None and step["va_s"] > step["cycle_s"]:
             step["va_s"] = None
@@ -755,7 +836,8 @@ def prepare_transcript(transcript):
         if not isinstance(row, dict) or not isinstance(row.get("text"), str):
             raise ValueError("Segments de transcription invalides.")
         previous = merged[-1] if merged else None
-        if (previous and previous.get("speaker") == row.get("speaker")
+        starts_measure = re.match(r"^(?:oui |non )?(?:stock avant|je corrige|je rectifie|(?:[\w-]+ ){1,2}cycle\b|est ce que|parlons|le client|la planification)", clean(row["text"]))
+        if (previous and not starts_measure and previous.get("speaker") == row.get("speaker")
                 and not re.search(r"[.!?]\s*$", previous["text"])
                 and len(previous["text"]) + len(row["text"]) < 1400
                 and (row.get("start") or 0) - (previous.get("end") or row.get("start") or 0) <= 3):
@@ -764,10 +846,14 @@ def prepare_transcript(transcript):
             previous["original_source_ids"].append(i)
         else:
             merged.append(dict(row, original_source_ids=[i]))
+    for row in merged:
+        if len(re.findall(r"\b(?:cycle|stock avant)\b", row["text"], re.I)) >= 2:
+            boundary = r"(?<!corrige)(?<!rectifie)(?<!non)(?<!oui)(?<=\w)\s+(?=(?:(?:non |oui )?(?:je corrige|stock avant)|est ce que|parlons maintenant|[\w-]+ cycle (?:\d|une? |deux |trois |quatre |cinq |six |sept |huit |neuf |dix )))"
+            row["text"] = re.sub(boundary, ". ", row["text"], flags=re.I)
     return dict(transcript, speaker_segments=merged, extraction_source="asr" if transcript.get("segments") else "speaker_segments")
 
 
-def extract(transcript, model, diagnostics=None, progress=None):
+def extract(transcript, model, diagnostics=None, progress=None, *, allow_guesses=False):
     start = time.perf_counter()
     transcript = prepare_transcript(transcript)
     rows = transcript.get("speaker_segments") or transcript.get("segments") or []
@@ -826,7 +912,7 @@ def extract(transcript, model, diagnostics=None, progress=None):
             report["chunks"].append({"error": str(exc), "source_ids": [r["id"] for r in group]})
             completed_weight += weight
             notify()
-    project, notes, grounded = build_project(transcript, facts)
+    project, notes, grounded = build_project(transcript, facts, allow_guesses=allow_guesses)
     if errors:
         report["mode"] = "llm_partial" if facts else "llm_error"
     notes = [f"Extraction LLM {model}, champs structurés, {len(report['chunks'])} blocs. Brouillon à vérifier."] + errors + notes
