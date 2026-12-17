@@ -818,6 +818,9 @@ def build_project(transcript, facts, *, allow_guesses=False):
             notes.append(flow["libelle"])
             grounded.append(dict(fact, cible={"scope": "flux", "flow": dict(flow)},
                                  value=flow["libelle"], status="incertain"))
+    if not reference:
+        from contexte_atelier import reconcile
+        reconcile(project, rows, grounded, notes, allow_guesses, bool(declarations))
     for step in project["etapes"]:
         if step["va_s"] is not None and step["cycle_s"] is not None and step["va_s"] > step["cycle_s"]:
             step["va_s"] = None

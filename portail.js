@@ -16,6 +16,37 @@ const Api = {
   }
 };
 
+function installSidebarToggle() {
+  const topbar = document.getElementById("topbar");
+  if (!topbar || topbar.querySelector(".sidebar-toggle")) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sidebar-toggle";
+  button.setAttribute("aria-controls", "sidebar");
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16"/><path class="toggle-arrow" d="m16.5 9-3 3 3 3"/></svg>';
+  function setCollapsed(collapsed) {
+    document.body.classList.toggle("sidebar-collapsed", collapsed);
+    button.setAttribute("aria-expanded", String(!collapsed));
+    button.title = collapsed ? "Déployer la barre latérale" : "Replier la barre latérale";
+    button.setAttribute("aria-label", button.title);
+  }
+  const key = "atelier-vsm.sidebar-collapsed";
+  let collapsed = window.matchMedia("(max-width: 900px)").matches;
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored !== null) collapsed = stored === "1";
+  } catch {}
+  setCollapsed(collapsed);
+  button.onclick = () => {
+    collapsed = !collapsed;
+    setCollapsed(collapsed);
+    try { localStorage.setItem(key, collapsed ? "1" : "0"); } catch {}
+  };
+  topbar.prepend(button);
+}
+
+installSidebarToggle();
+
 if (document.querySelector('#workspace')) {
   const get = id => document.getElementById(id);
   const labels = {admin:'Administrateur',analyste:'Analyste',lecteur:'Lecteur',attente:'En attente',transcription:'Transcription',extraction:'Extraction',brouillon:'À vérifier',valide:'Validée',erreur:'En erreur',rapide:'Rapide',equilibree:'Équilibrée',precision:'Haute précision'};
@@ -108,7 +139,8 @@ if (document.querySelector('#workspace')) {
     get('demo-banner').hidden=!user.demo;get('identity').textContent=user.login;
     get('account-name').textContent=get('profile-login').textContent=user.login;get('account-role').textContent=get('profile-role').textContent=labels[user.role];get('account-avatar').textContent=user.login[0].toUpperCase();
     get('new-nav').hidden=user.role==='lecteur';get('account-pane').hidden=get('admin-settings-link').hidden=user.role!=='admin';
-    await navigate('overview');
+    const section = location.hash.slice(1);
+    await navigate(['projects','new','settings','help'].includes(section) && !(section === 'new' && user.role === 'lecteur') ? section : 'overview');
     try {prefs=await Api.request('/api/preferences');fillPreferences();}catch(e){failed(e);}
     await list();
   }

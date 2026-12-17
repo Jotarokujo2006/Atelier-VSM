@@ -27,11 +27,11 @@ const Verification = (() => {
   function render(root, review, project, options) {
     const remaining = pending(review, project);
     root.replaceChildren();
-    root.append(node("h2", remaining.length ? remaining.length + " point(s) à vérifier" : "Vérifications terminées"));
-    root.append(node("p", "Données proposées à partir de la transcription."));
+    root.append(node("h2", remaining.length ? remaining.length + (remaining.length === 1 ? " point à vérifier" : " points à vérifier") : "Vérifications terminées"));
+
     const absent = remaining.filter(issue => issue.kind === "missing" && [null, ""].includes(value(project, issue.target)));
     if (absent.length) {
-      const leave = node("button", "Laisser les " + absent.length + " données absentes non renseignées", {type: "button", class: "bordered"});
+      const leave = node("button", absent.length === 1 ? "Laisser le champ vide" : "Laisser les " + absent.length + " champs vides", {type: "button", class: "bordered"});
       leave.onclick = () => {
         for (const issue of absent) { issue.status = "unknown"; issue.confirmed_value = value(project, issue.target); }
         options.changed();
@@ -56,7 +56,7 @@ const Verification = (() => {
     }
     for (const issue of review.issues || []) {
       const card = node("details", "", {class: "review-card"});
-      card.open = issue.status === "pending";
+      card.open = issue === remaining[0];
       card.append(node("summary", issue.label + " — " + ({pending: "à vérifier", resolved: "confirmé", unknown: "laissé non renseigné"}[issue.status] || "à vérifier")));
       const structure = issue.target.scope === "structure";
       card.append(node("p", issue.kind === "conflict" ? "Valeurs contradictoires dans les sources."

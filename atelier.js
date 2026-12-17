@@ -56,16 +56,17 @@
     demande_par_jour: "Demande quotidienne", minutes_disponibles_par_jour: "Temps disponible",
     stock: "Stock en sortie", attente_min: "Attente en sortie"
   };
+  const plural = (n, un, plusieurs) => n + " " + (n === 1 ? un : plusieurs);
   function updateSummary() {
     if (!jobId || !editable) return;
     const steps = p.etapes.map(e => e.nom).filter(Boolean).join(" → ");
     const approximate = p.flux_information.filter(f => f.libelle.startsWith("Approximatif")).length;
     const pending = Verification.pending(review, p).length;
     $("#analysis-summary-text").textContent = [steps || "Aucune étape renseignée",
-      p.demande_par_jour == null ? "" : p.demande_par_jour + " de demande par jour",
+      p.demande_par_jour == null ? "" : "Demande de " + p.demande_par_jour + " unités/jour",
       p.minutes_disponibles_par_jour == null ? "" : p.minutes_disponibles_par_jour + " min disponibles par jour",
-      p.flux_information.length + " flux d’information" + (approximate ? " dont " + approximate + " approximatif(s)" : ""),
-      pending + " point(s) à vérifier"].filter(Boolean).join(" · ");
+      p.flux_information.length + " flux d’information" + (approximate ? " dont " + plural(approximate, "approximatif", "approximatifs") : ""),
+      plural(pending, "point à vérifier", "points à vérifier")].filter(Boolean).join(" · ");
     $("#analysis-summary").hidden = false;
   }
   function showSources(type, id, field) {
@@ -155,7 +156,7 @@
     $("#project-name").textContent = titre();
     document.title = titre() + " · Atelier VSM";
     $("#demo-label").hidden = !demo;
-    const plural = (n, un, plusieurs) => n + " " + (n === 1 ? un : plusieurs);
+
     $("#project-meta").textContent = plural(p.etapes.length, "étape", "étapes") + "   ·   " + plural(p.flux_information.length, "flux d’information", "flux d’information");
     $("#state").textContent = valide ? "Validée" : "À valider";
     $("#state").classList.toggle("ok", valide);
@@ -169,8 +170,10 @@
       ["takt", "Takt time", Modele.valeur(i.takt, "s/u."), "Temps disponible / demande"]
     ];
     for (const [icon, label, valeur, aide] of liste) {
-      const card = el("div", {class: "metric"}), name = el("span", {class: "metric-label"});
-      name.append(icone(icon), document.createTextNode(label));
+      const card = el("div", {class: "dashboard-stat"}), name = el("div");
+      const badge = el("span", {class: "stat-icon" + (icon === "wait" ? " amber" : icon === "va" ? " green" : "")});
+      badge.append(icone(icon));
+      name.append(document.createTextNode(label), badge);
       card.append(name, el("strong", {}, valeur), el("small", {}, aide));
       stats.append(card);
     }
@@ -233,7 +236,7 @@
     if (jobId && editable && sourceLabels[cle]) {
       const type = cible === p ? "projet" : cible === p.sortie ? "sortie" : cible.id ? "etape" : "";
       if (type) {
-        const source = el("button", {type: "button", class: "bordered", "aria-label": "Justificatif · " + label}, "Justificatif");
+        const source = el("button", {type: "button", class: "source-link", "aria-label": "Justificatif · " + label}, "Justificatif");
         source.onclick = () => showSources(type, type === "etape" ? cible.id : cle, cle);
         const group = el("div", {class: "field"}); wrap.replaceWith(group); group.append(wrap, source);
       }
@@ -247,6 +250,65 @@
   }
   const transferts = {choices: Modele.transferts.map(t => [t, t])};
   const num = {number: true};
+  function deplacerEtape(i, j) {
+    if (!editable || i === j || !p.etapes[i] || !p.etapes[j]) return;
+    const [etape] = p.etapes.splice(i, 1);
+    p.etapes.splice(j, 0, etape);
+    selection = etape.id;
+    signaler();
+    rafraichir();
+  }
+
+  function ajouterPoignee(b, i) {
+    const grip = el("span", {class: "step-grip", title: "Glisser pour déplacer", "aria-hidden": "true"}, "⠿");
+    b.prepend(grip);
+    grip.addEventListener("click", e => e.stopPropagation());
+    grip.onpointerdown = start => {
+      if (!start.isPrimary || start.button !== 0) return;
+      start.preventDefault();
+      const rows = [...b.parentElement.querySelectorAll("[data-step]")];
+      const id = start.pointerId;
+      grip.setPointerCapture(id);
+      const offset = start.clientY - b.getBoundingClientRect().top;
+      let target = i;
+      b.classList.add("dragging");
+      function move(e) {
+        if (e.pointerId !== id) return;
+        b.style.transform = "";
+        const rect = b.getBoundingClientRect();
+        b.style.transform = "translateY(" + (e.clientY - rect.top - offset) + "px)";
+        target = rows.filter(row => {
+          if (row === b) return false;
+          const r = row.getBoundingClientRect();
+          return e.clientY > r.top + r.height / 2;
+        }).length;
+        rows.forEach((row, k) => {
+          row.classList.toggle("drop-before", k === target && target < i);
+          row.classList.toggle("drop-after", k === target && target > i);
+        });
+      }
+      function cancel() {
+        grip.onpointermove = grip.onpointerup = grip.onlostpointercapture = null;
+        document.removeEventListener("keydown", escape);
+        if (grip.hasPointerCapture(id)) grip.releasePointerCapture(id);
+        b.style.transform = "";
+        rows.forEach(row => row.classList.remove("dragging", "drop-before", "drop-after"));
+      }
+      function escape(e) { if (e.key === "Escape") cancel(); }
+      document.addEventListener("keydown", escape);
+      grip.onpointermove = move;
+      grip.onlostpointercapture = cancel;
+      grip.onpointerup = e => {
+        if (e.pointerId !== id) return;
+        move(e);
+        const bounds = b.parentElement.getBoundingClientRect();
+        cancel();
+        if (e.clientX >= bounds.left && e.clientX <= bounds.right &&
+            e.clientY >= bounds.top && e.clientY <= bounds.bottom) deplacerEtape(i, target);
+      };
+    };
+  }
+
   function editerEtapes() {
     const bloc = el("div", {class: "edit-layout"}), liste = el("div", {class: "step-list"}), form = el("div");
     bloc.append(liste, form); editeur.append(bloc);
@@ -254,6 +316,7 @@
       const b = el("button", {"data-step": e.id, "aria-current": e.id === selection});
       b.append(el("span", {class: "index"}, String(i + 1).padStart(2, "0")), el("span", {class: "step-name"}, e.nom || "Étape à nommer")); liste.append(b);
     });
+    if (editable && p.etapes.length > 1) liste.querySelectorAll("[data-step]").forEach(ajouterPoignee);
     liste.append(button("Ajouter une étape", "ajouter-etape", "bordered", "plus"));
     const i = p.etapes.findIndex(e => e.id === selection);
     if (i < 0) { form.append(el("p", {class: "empty"}, "Ajoute la première étape du processus.")); return; }
@@ -288,7 +351,7 @@
       row.append(el("strong", {class: "flow-id"}, "F" + (i + 1)));
       champ(row, f, "de", "Émetteur", {choices: options}); champ(row, f, "vers", "Destinataire", {choices: options}); champ(row, f, "libelle", "Information transmise");
       if (jobId && editable) {
-        const source = el("button", {type: "button", class: "bordered"}, "Justificatif F" + (i + 1));
+        const source = el("button", {type: "button", class: "source-link"}, "Justificatif F" + (i + 1));
         source.onclick = () => showSources("flux", i);
         row.append(source);
       }
@@ -420,7 +483,7 @@
       case "descendre": {
         const j = i + (nom === "monter" ? -1 : 1);
         if (i < 0 || j < 0 || j >= p.etapes.length) break;
-        [p.etapes[i], p.etapes[j]] = [p.etapes[j], p.etapes[i]]; signaler(); rafraichir(); break;
+        deplacerEtape(i, j); break;
       }
       case "supprimer-etape": {
         if (i < 0) return;
@@ -464,11 +527,42 @@
   window.addEventListener("beforeprint", preparerImpression);
   window.addEventListener("beforeunload", event => { if (modifie) { event.preventDefault(); event.returnValue = ""; } });
   new ResizeObserver(taille).observe($("#map-scroll"));
+  async function mountWorkspace() {
+    const [response, user] = await Promise.all([fetch("/"), Api.request("/api/me")]);
+    if (!response.ok) throw Error("Navigation indisponible");
+    const shell = new DOMParser().parseFromString(await response.text(), "text/html");
+    const sidebar = shell.querySelector("#sidebar"), topbar = shell.querySelector("#topbar");
+    if (!sidebar || !topbar) throw Error("Navigation indisponible");
+    document.body.prepend(sidebar);
+    $("#workspace-header").replaceWith(topbar);
+    installSidebarToggle();
+    $("#breadcrumb").textContent = "Cartographies / Éditeur";
+    $("#account-name").textContent = $("#identity").textContent = user.login;
+    $("#account-role").textContent = {admin:"Administrateur", analyste:"Analyste", lecteur:"Lecteur"}[user.role] || user.role;
+    $("#account-avatar").textContent = user.login[0].toUpperCase();
+    $("#new-nav").hidden = user.role === "lecteur";
+    for (const item of sidebar.querySelectorAll("[data-nav]")) {
+      if (item.dataset.nav === "projects") item.setAttribute("aria-current", "page");
+      item.onclick = () => location.assign("/#" + item.dataset.nav);
+    }
+    $("#logout").onclick = async () => {
+      if (modifie && !window.confirm("Quitter sans enregistrer les modifications ?")) return;
+      try { await Api.post("/api/logout"); modifie = false; location.replace("/"); }
+      catch (error) { annonce(error.message); }
+    };
+    $("#nav-count").hidden = true;
+    sidebar.hidden = topbar.hidden = false;
+    $("#back-projects").hidden = true;
+    const jobs = await Api.request("/api/jobs");
+    $("#nav-count").textContent = jobs.length;
+    $("#nav-count").hidden = false;
+  }
   async function start() {
     if (!jobId) { rafraichir(); return; }
     $(".page").hidden = true;
     $(".appbar nav").inert = true;
     $("#back-projects").hidden = false;
+    mountWorkspace().catch(() => { $("#back-projects").hidden = false; });
     for (const name of ["nouveau", "importer"]) $("[data-action=" + name + "]").hidden = true;
     try {
       const job = await Api.request("/api/jobs/" + jobId);

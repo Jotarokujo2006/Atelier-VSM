@@ -13,37 +13,38 @@
   <script src="verification.js" defer></script>
   <script src="atelier.js" defer></script>
 </head>
-<body>
-  <header class="appbar">
-    <div class="bar-inner">
-      <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 8h9v6H4zM19 18h9v6h-9zM13 11h8v7M8 14v7h11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg></span>Atelier <b>VSM</b></div>
+<body class="portal map-workspace">
+  <div class="portal-main">
+  <div id="workspace-header"></div>
+  <main class="page portal-content">
+    <section class="project-head dashboard-heading">
+      <div>
+        <div class="eyebrow">CARTOGRAPHIE <span id="demo-label" class="demo">Exemple fictif</span></div>
+        <h1 id="project-name"></h1>
+        <div id="project-meta" class="meta"></div>
+      </div>
+      <div class="appbar">
       <nav class="bar-actions" aria-label="Gestion du projet">
-        <a href="/" id="back-projects" hidden>Projets</a>
+        <a href="/" id="back-projects" hidden>← Projets</a>
         <button id="store-draft" class="bordered" hidden>Enregistrer le brouillon</button>
         <button data-action="nouveau"><i data-icon="plus"></i>Nouveau</button>
         <button data-action="importer"><i data-icon="import"></i>Importer</button>
         <button data-action="save" class="bordered"><i data-icon="save"></i>Enregistrer<span class="wide"> le projet</span></button>
       </nav>
-    </div>
-  </header>
-  <main class="page">
-    <section class="project-head">
-      <div>
-        <div class="eyebrow"><span class="status-line"></span> État actuel <span id="demo-label" class="demo">Exemple fictif</span></div>
-        <h1 id="project-name"></h1>
-        <div id="project-meta" class="meta"></div>
-      </div>
       <div class="approval"><span id="state" class="status"></span><button data-action="valider" class="primary"><i data-icon="check"></i>Valider la carte</button></div>
+      </div>
     </section>
     <div id="notice" class="notice" role="status" hidden></div>
     <section id="review-panel" class="evidence" hidden aria-label="Vérification du brouillon">
-      <audio id="review-audio" controls preload="none" hidden></audio>
+      <audio id="review-audio" controls preload="metadata" hidden></audio>
       <div id="review-items"></div>
     </section>
+    <section class="analysis-docs" aria-label="Analyse de la réunion">
     <details id="analysis-summary" hidden class="evidence"><summary>Résumé de l’analyse</summary><p id="analysis-summary-text"></p></details>
     <details id="evidence" hidden class="evidence"><summary>Transcription horodatée</summary><pre id="transcript"></pre><details><summary>Notes de traitement</summary><ul id="extraction-notes"></ul></details></details>
+    </section>
     <div id="issues" class="issues" role="alert" hidden></div>
-    <section class="stats" aria-label="Indicateurs Lean" id="stats"></section>
+    <section class="dashboard-stats" aria-label="Indicateurs Lean" id="stats"></section>
     <section class="work">
       <div class="workbar">
         <nav class="view-switch" aria-label="Vue du projet">
@@ -67,6 +68,7 @@
       </div>
     </section>
   </main>
+  </div>
   <dialog id="import-dialog" aria-labelledby="import-title">
     <div class="dialog-head"><h2 id="import-title">Importer les données</h2><button class="icon-only" aria-label="Fermer" data-close>×</button></div>
     <p>Le JSON ouvre un projet complet. Un tableau CSV ou Excel crée un projet à partir de ses étapes, dans l’ordre des lignes.</p>

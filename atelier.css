@@ -77,6 +77,11 @@ h1 { margin: 8px 0 6px; font-size: clamp(29px, 3.3vw, 49px); font-weight: 620; l
 .step-list button[aria-current=true] { background: #e6f0e6; color: var(--green); }
 .step-list .index { font-size: 10px; min-width: 18px; color: var(--soft); }
 .step-list > .bordered { margin-top: 8px; align-self: flex-start; }
+.step-grip { cursor: grab; touch-action: none; user-select: none; padding: 8px; margin: -8px 0 -8px -8px; color: var(--soft); font-size: 18px; }
+.step-list button.dragging { position: relative; z-index: 2; background: white; box-shadow: 0 4px 14px #193b302b; opacity: .85; transition: none; }
+.dragging .step-grip { cursor: grabbing; color: var(--green); }
+.step-list .drop-before { box-shadow: 0 -3px var(--green); }
+.step-list .drop-after { box-shadow: 0 3px var(--green); }
 h2, h3 { margin: 0; letter-spacing: -.035em; }
 h2 { font-size: 23px; font-weight: 630; }
 h3 { font-size: 17px; font-weight: 650; }
