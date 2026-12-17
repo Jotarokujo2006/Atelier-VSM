@@ -1,6 +1,34 @@
 # Atelier VSM
 
-Une application locale pour passer de l’enregistrement d’une réunion à une cartographie Lean validée. L’interface est en français. Le serveur Python assure la connexion, les droits d’accès, la file de transcription et la sauvegarde SQLite. L’éditeur reprend les diagrammes, indicateurs, exports JSON/SVG et l’impression PDF de `feature/vsm`.
+Atelier VSM aide un analyste à construire une cartographie de l'état actuel d'un processus à partir d'une réunion enregistrée. À partir de la transcription, l'application propose des étapes, des mesures et des flux d'information. L'analyste vérifie le brouillon avant de publier la carte.
+
+| Composant | Responsabilité | Fichiers |
+| --- | --- | --- |
+| Portail et stockage | Authentifier les utilisateurs, traiter les analyses en arrière-plan et sauvegarder les projets et leurs révisions dans SQLite | `serveur.py`, `portail.js` |
+| Transcription | Reconnaître la parole, produire des segments horodatés et attribuer les voix selon les réglages | `audio/transcribe.py` |
+| Extraction | Proposer des faits structurés, vérifier leurs citations, harmoniser les unités et assembler le brouillon | `extraction_structuree.py`, `extraction_globale.py`, `extraction_vsm.py` |
+| Vérification et rendu | Résoudre les points signalés, calculer les indicateurs et générer les exports | `verification_vsm.py`, `modele.js`, `carte.js`, `atelier.js` |
+
+## Démonstration de soutenance
+
+Dans un terminal PowerShell ouvert à la racine du projet, utiliser le même identifiant que pour la connexion. Au premier lancement, créer le compte avec la commande `init-admin` décrite plus bas. Le portail de démonstration utilise uniquement la bibliothèque standard Python.
+
+```powershell
+.\.venv\Scripts\python.exe serveur.py demo --login ilyas
+.\.venv\Scripts\python.exe serveur.py run
+```
+
+Se connecter puis ouvrir **Démonstration — Assemblage de pompes** dans les cartographies. Ce cas fictif est chargé depuis [exemple-pompes.json](exemple-pompes.json) et peut être modifié, validé et exporté. La commande conserve les modifications si l'exemple existe déjà pour ce compte. Si le serveur tourne déjà, la première commande suffit.
+
+1. Montrer d'où viennent les données sur un enregistrement de répétition déjà traité. Ouvrir une mesure, retrouver sa citation horodatée et expliquer comment l'analyste tranche un conflit.
+2. Sur la carte des pompes, expliquer le takt. Avec 420 minutes nettes par jour et une demande de 80 unités par jour, il vaut **315 s/unité**. Les trois cycles totalisent 450 s et les attentes 90 min, soit un temps de traversée de **97 min 30 s** pour ce parcours séquentiel.
+3. Modifier une mesure, enregistrer le brouillon, traiter les points de vérification et exporter la carte. Le cas fictif permet de réaliser cette partie sans transcription ni service externe.
+
+### Présenter les résultats
+
+Les tests du portail contrôlent les droits, les révisions et la publication. Les scénarios d'extraction rejoués vérifient la transformation des réponses enregistrées en faits et en cartes. Ils mesurent la régression sur des cas connus. Une évaluation de bout en bout doit repartir des enregistrements et comparer séparément la transcription et les faits extraits à une annotation humaine. Voir [le protocole et les résultats](tests/EVALUATION.md).
+
+Un champ inconnu reste vide. Pour un parcours ramifié, le takt peut être calculé si la demande et le temps disponible sont connus. Les totaux de cycle et de traversée du parcours séquentiel sont alors omis, car les branches demandent de définir un trajet de référence.
 
 ## Démarrer sous Windows
 
@@ -39,7 +67,7 @@ Les cartes validées sont partagées avec les comptes du même atelier. Les tran
 4. Corriger les valeurs, enregistrer le brouillon ou **Valider la carte**. La validation la rend visible aux lecteurs. Réenregistrer en brouillon retire cette visibilité. Les modifications simultanées sont détectées par un numéro de révision.
 5. Exporter en SVG, en JSON ou imprimer en PDF depuis le même éditeur. Les mesures inconnues restent indiquées « n.r. ».
 
-Les données privées sont stockées dans `instance/` ou le chemin défini par `VSM_DATA`. L’audio est supprimé après conversion réussie et conservé en cas d’échec pour permettre une nouvelle tentative. Utiliser un seul processus serveur par dossier de données. Les réglages GPU et les dépendances audio figurent dans [audio/README.md](audio/README.md).
+Les données privées sont stockées dans `instance/` ou le chemin défini par `VSM_DATA`. L’audio est conservé pour la réécoute et la relance. Utiliser un seul processus serveur par dossier de données. Les réglages GPU et les dépendances audio figurent dans [audio/README.md](audio/README.md).
 
 ## Vérifier l’intégration
 
@@ -55,13 +83,13 @@ powershell -ExecutionPolicy Bypass -File .\start-vsm.ps1
 
 Le moteur et ses modèles sont dans `../.runtime-ollama/`. Aucune clé API payante n'est nécessaire. Le premier téléchargement nécessite Internet. La transcription et l'extraction se font ensuite sur la machine serveur. Les utilisateurs du site n'installent aucun logiciel.
 
-Le moteur par défaut est `structured-v2` dans `extraction_structuree.py`. Il demande un objet JSON par champ, puis vérifie les nombres, unités, citations et statuts avant de construire la carte. `nombres_fr.py` normalise les nombres français. Des mesures explicitement étiquetées peuvent compléter les omissions du modèle, à partir du texte source et des postes reconnus. Un conflit non résolu laisse le champ concerné vide. Les boucles de retouche sont signalées ; la carte actuelle reste linéaire.
+Le moteur par défaut est `structured-v2` dans `extraction_structuree.py`. Il demande un objet JSON par champ, puis vérifie les nombres, unités, citations et statuts avant de construire la carte. `nombres_fr.py` normalise les nombres français. Des mesures explicitement étiquetées peuvent compléter les omissions du modèle, à partir du texte source et des postes reconnus. Un conflit non résolu laisse le champ concerné vide. Les liaisons physiques identifiées peuvent former un graphe. Les parcours incertains sont signalés dans le brouillon.
 
-Les blocs font environ 1 400 caractères avec deux fragments de recouvrement et un contexte de 4 096 tokens. Une RTX 3050 Ti de 4 Go peut déporter une partie du calcul sur le CPU. Le modèle reste chargé dix minutes et est déchargé avant la transcription pour libérer la VRAM. Les réponses identiques sont réutilisées depuis `instance/structured-cache/` ; `VSM_STRUCTURED_CACHE` remplace ce dossier. Effacer ce cache après un changement de poids du modèle. L'échec de tous les blocs fait échouer explicitement le traitement et conserve l'audio pour une nouvelle tentative. Un échec partiel laisse également le traitement en erreur, avec les diagnostics et le fichier audio conservés pour relance.
+Les blocs font environ 1 400 caractères avec deux fragments de recouvrement et un contexte de 4 096 tokens. Une RTX 3050 Ti de 4 Go peut déporter une partie du calcul sur le CPU. Le modèle reste chargé dix minutes et est déchargé avant la transcription pour libérer la VRAM. Les réponses identiques sont réutilisées depuis `instance/structured-cache/` ; `VSM_STRUCTURED_CACHE` remplace ce dossier. Effacer ce cache après un changement de poids du modèle. L'échec de tous les blocs fait échouer explicitement le traitement et conserve l'audio pour une nouvelle tentative. En cas d’échec partiel, les résultats exploitables peuvent être présentés en brouillon pour vérification.
 
 `extraction_config.json` sélectionne le modèle ; `VSM_OLLAMA_MODEL` le remplace pour un lancement. Une valeur vide utilise les anciennes règles sans LLM. `VSM_EXTRACTION_ENGINE=legacy` sélectionne explicitement l'ancien moteur ; ses paramètres de seconde lecture et son cache `llm-cache` ne concernent pas le moteur structuré.
 
-Pour chaque nouveau traitement, `instance/<id>/transcript.json`, `extraction.json` et `processing/traitement.log` sont conservés pour diagnostic. Le fichier audio importé est supprimé après succès. Ces diagnostics peuvent contenir des informations de réunion et restent locaux au serveur. Ils doivent être supprimés lorsqu'ils ne sont plus nécessaires.
+Pour chaque nouveau traitement, `instance/<id>/transcript.json`, `extraction.json` et `processing/traitement.log` sont conservés pour diagnostic. Le fichier audio importé reste accessible aux personnes habilitées à modifier la carte. Ces diagnostics peuvent contenir des informations de réunion et restent locaux au serveur. Ils doivent être supprimés lorsqu'ils ne sont plus nécessaires.
 
 Relancer uniquement l'extraction d'une transcription conservée :
 

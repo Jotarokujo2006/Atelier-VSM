@@ -1,19 +1,10 @@
-# Atelier VSM
+# Format des données VSM
 
-Atelier VSM produit une cartographie de l’état actuel à partir de données de processus déjà extraites. Il fonctionne hors ligne dans un navigateur de bureau moderne. Tous les fichiers restent sur l’ordinateur.
-
-## Démarrage
-
-1. Extraire toute l’archive dans un même dossier, puis ouvrir `index.html` dans Chrome, Edge ou Firefox.
-2. La première carte représente un **exemple fictif** d’assemblage de pompes. Pour utiliser les données du groupe, cliquer sur **Importer** et choisir un fichier ou coller son contenu. **Nouveau** ouvre un projet vide.
-3. Dans **Données**, vérifier les étapes dans leur ordre de passage, leurs acteurs et leurs mesures. Renseigner également les acteurs externes, le pilotage et les conditions de sortie du processus. Un clic sur une boîte de la carte ou sur un repère F ouvre son éditeur.
-4. Cliquer sur **Valider la carte**. Si une mesure manque, on peut la compléter ou confirmer une carte partielle. Une modification remet la carte en attente de validation.
-5. **Exporter** permet de télécharger un dessin vectoriel SVG ou d’imprimer la carte en PDF via le navigateur. Pour un processus long, le SVG permet d’agrandir la carte en gardant un texte net.
-6. **Enregistrer le projet** télécharge un JSON modifiable. Utiliser **Importer** pour le rouvrir. La réouverture demande une nouvelle validation avant export. Enregistrer avant de fermer l’onglet pour conserver les modifications.
+L’éditeur affiche une cartographie de l’état actuel. Le [README](README.md) décrit le démarrage du portail et le cas fictif de soutenance.
 
 ## Contrat avec le module d’extraction
 
-Le format complet est illustré dans `exemple-pompes.json`. Le module amont peut transmettre directement ce JSON en UTF-8. L’ordre du tableau `etapes` définit l’ordre du flux physique. Cette version représente un parcours séquentiel d’une famille de produits. Les liens d’information peuvent relier librement deux acteurs ou étapes distincts.
+Le format complet est illustré dans `exemple-pompes.json`. Le module amont peut transmettre directement ce JSON en UTF-8. Pour un parcours séquentiel, l’ordre du tableau `etapes` définit le flux physique. Un parcours avec des branches ou des retours peut définir ses arcs dans `liaisons`. Les liens d’information peuvent relier librement deux acteurs ou étapes distincts.
 
 | Champ du projet | Contenu |
 | --- | --- |

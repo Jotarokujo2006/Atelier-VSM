@@ -13,6 +13,24 @@ import serveur
 
 
 class PortalTest(unittest.TestCase):
+    def test_demo_opens_without_audio_and_keeps_existing_revision(self):
+        admin = self.login("admin")
+        job_id = serveur.create_demo("admin")
+        url = f"/api/jobs/{job_id}"
+        status, _, draft = self.request("GET", url, cookie=admin)
+        self.assertEqual(status, 200)
+        self.assertEqual(draft["state"], "brouillon")
+        self.assertIsNone(draft["audio_url"])
+        self.assertEqual(self.request("GET", f"/carte/{job_id}", cookie=admin)[0], 200)
+        draft["project"]["nom"] = "Carte corrigée"
+        status, _, _ = self.request("POST", url, {
+            "project": draft["project"], "revision": draft["revision"], "approved": False,
+        }, admin)
+        self.assertEqual(status, 200)
+        self.assertEqual(serveur.create_demo("admin"), job_id)
+        _, _, saved = self.request("GET", url, cookie=admin)
+        self.assertEqual(saved["project"]["nom"], "Carte corrigée")
+
     def test_transcribe_reads_output_for_the_actual_audio_filename(self):
         folder = serveur.DATA / "external-audio"
         folder.mkdir()

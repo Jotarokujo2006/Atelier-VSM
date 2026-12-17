@@ -584,9 +584,30 @@ def application(environ, start):
     return [content]
 
 
+def create_demo(login):
+    project = json.loads(Path(__file__).with_name("exemple-pompes.json").read_text(encoding="utf-8"))
+    project["nom"] = "Démonstration — Assemblage de pompes"
+    check_project(project, approved=True)
+    with database() as db:
+        owner = db.execute("SELECT id, role FROM users WHERE login=?", (login,)).fetchone()
+        if owner is None or owner["role"] not in ("admin", "analyste"):
+            raise Problem(400, "Choisir un compte administrateur ou analyste existant.")
+        job_id = uuid.uuid5(uuid.NAMESPACE_URL, f"atelier-vsm/demo/pompes/{owner['id']}").hex
+        db.execute(
+            """INSERT INTO jobs (id, owner, name, quality, state, created, project, notes,
+                                 title, progress, progress_label)
+               VALUES (?, ?, 'exemple-pompes.json', 'rapide', 'brouillon', ?, ?, ?, ?, 100, 'À vérifier')
+               ON CONFLICT(id) DO NOTHING""",
+            (job_id, owner["id"], int(time.time()), json.dumps(project),
+             json.dumps(["Cas fictif fourni avec le projet. Aucune transcription associée."]),
+             project["nom"]),
+        )
+    return job_id
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["init-admin","run"])
+    parser.add_argument("command", choices=["init-admin", "demo", "run"])
     parser.add_argument("--login", default="admin")
     args = parser.parse_args()
     initialize()
@@ -599,6 +620,13 @@ def main():
         except Problem as exc:
             parser.exit(1, str(exc) + "\n")
         print("Compte administrateur créé.")
+        return
+    if args.command == "demo":
+        try:
+            job_id = create_demo(args.login)
+        except Problem as exc:
+            parser.exit(1, str(exc) + "\n")
+        print(f"Carte de démonstration : {ORIGIN}/carte/{job_id}")
         return
     address = urlsplit(ORIGIN)
     with make_server("127.0.0.1", address.port or 8000, application) as server:
