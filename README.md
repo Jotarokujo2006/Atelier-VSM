@@ -1,6 +1,6 @@
 # Atelier VSM
 
-> **Pour le jury** — Utilisez uniquement la branche [`main`](https://github.com/Jotarokujo2006/Atelier-VSM/tree/main). Elle contient la version à télécharger et à tester pour la soutenance.
+La branche [`main`](https://github.com/Jotarokujo2006/Atelier-VSM/tree/main) contient la version de référence du projet.
 
 Atelier VSM transforme une réunion de terrain en brouillon de cartographie des flux de valeur. L’analyste peut retrouver les passages sources, corriger les mesures, puis valider et exporter la carte.
 
