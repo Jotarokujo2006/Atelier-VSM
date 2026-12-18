@@ -16,4 +16,4 @@ From the repository root, try:
 .venv-audio/bin/python audio/transcribe.py audio/examples/032a_EARH.wav --diarization-device cpu
 ```
 
-These are development examples, not an independent held-out evaluation set. The full optional benchmark is documented separately.
+These are development examples, not an independent held-out evaluation set.
