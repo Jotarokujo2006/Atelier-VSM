@@ -25,7 +25,7 @@ const Verification = (() => {
     return (review.issues || []).filter(issue => issue.status === "pending");
   }
   function render(root, review, project, options) {
-    const remaining = pending(review, project);
+    const remaining = pending(review, project).sort((a,b)=>Number(a.kind==="missing")-Number(b.kind==="missing"));
     root.replaceChildren();
     root.append(node("h2", remaining.length ? remaining.length + (remaining.length === 1 ? " point à vérifier" : " points à vérifier") : "Vérifications terminées"));
 
@@ -43,7 +43,7 @@ const Verification = (() => {
       const box = node("blockquote", item.quote || "Aucune mesure établie dans la transcription.");
       if (item.quote) {
         const label = Number.isFinite(item.start) ? Number(item.start).toFixed(1) + " s" : "Source";
-        if (audio) {
+        if (audio && Number.isFinite(item.start)) {
           const listen = node("button", "Écouter à " + label, {type: "button", class: "bordered"});
           listen.onclick = () => {
             audio.currentTime = Math.max(0, item.start - 1);
@@ -54,12 +54,14 @@ const Verification = (() => {
       }
       parent.append(box);
     }
-    for (const issue of review.issues || []) {
+    for (const issue of [...remaining,...(review.issues||[]).filter(i=>i.status!=="pending")]) {
       const card = node("details", "", {class: "review-card"});
       card.open = issue === remaining[0];
       card.append(node("summary", issue.label + " — " + ({pending: "à vérifier", resolved: "confirmé", unknown: "laissé non renseigné"}[issue.status] || "à vérifier")));
       const structure = issue.target.scope === "structure";
-      card.append(node("p", issue.kind === "conflict" ? "Valeurs contradictoires dans les sources."
+      card.append(node("p", issue.kind === "conflict" ? "Quelle valeur correspond à la situation actuelle ?"
+        : issue.kind === "retained" ? "Correction précédente conservée. Confirmer ou modifier la valeur."
+        : issue.kind === "audit" ? "Comparer cet extrait à la carte, puis confirmer après vérification."
         : structure ? "Structure du parcours à vérifier dans les données."
         : "Donnée non établie dans la transcription."));
       const target = entity(project, issue.target);
@@ -74,7 +76,8 @@ const Verification = (() => {
         source(card, item);
         if (!structure && target && item.value !== null && !offered.has(JSON.stringify(item.value)) && ["actuel", "incertain", "conflit"].includes(item.status)) {
           offered.add(JSON.stringify(item.value));
-          const choose = node("button", "Retenir " + item.value, {type: "button", class: "bordered"});
+          const unit = {cycle_s:" s",va_s:" s",attente_min:" min",attente_avant_min:" min",stock_avant:" unités",stock:" unités"}[issue.target.champ] || "";
+          const choose = node("button", "Retenir " + item.value + unit, {type: "button", class: "bordered"});
           choose.onclick = () => decide("resolved", item.value);
           card.append(choose);
         }
@@ -109,16 +112,33 @@ const Verification = (() => {
     }
     const proofs = node("details", "", {class: "review-card"});
     proofs.append(node("summary", "Propositions et sources (" + (review.evidence || []).length + " champs)"));
-    for (const entry of review.evidence || []) {
-      const owner = entity(project, entry.target);
-      const labels = {cycle_s: "Cycle (s)", va_s: "Valeur ajoutée (s)", stock_avant: "Stock avant", attente_avant_min: "Attente avant (min)",
+    const labels = {cycle_s: "Cycle (s)", va_s: "Valeur ajoutée (s)", stock_avant: "Stock avant", attente_avant_min: "Attente avant (min)",
+        type:"Nature", capacite:"Capacité", nom:"Nom", ordre:"Ordre des étapes", relais:"Intermédiaire",
+        flux_information:"Flux d’information", liaisons:"Flux de matière", takt_declare_s:"Takt annoncé (s)",
         acteur: "Responsable", transfert: "Transfert en amont", stock: "Stock en sortie", attente_min: "Attente en sortie (min)",
         fournisseur: "Fournisseur", client: "Client", pilotage: "Pilotage", demande_par_jour: "Demande quotidienne", minutes_disponibles_par_jour: "Temps net disponible (min/jour)"};
+    for (const entry of review.evidence || []) {
+      const owner = entity(project, entry.target);
       const title = (owner?.nom ? owner.nom + " — " : "") + (labels[entry.target.champ] || "Proposition");
       proofs.append(node("h3", title));
       for (const item of entry.sources || []) source(proofs, item);
     }
     root.append(proofs);
+    if (options.corrections?.length) {
+      const history = node("details", "", {class:"review-card"});
+      history.append(node("summary", "Dernières corrections enregistrées"));
+      const names = new Map(project.etapes.map(s=>[s.id,s.nom]));
+      const display = v => v == null || v === "" ? "n.r." : String(v);
+      for (const row of options.corrections) {
+        history.append(node("h3", "Version "+row.revision+" · "+new Date(row.at*1000).toLocaleString("fr-FR")));
+        for (const c of row.changes) {
+          const label = (names.has(c.scope) ? names.get(c.scope)+" · " : "") + (labels[c.field] || c.field);
+          const detail = Array.isArray(c.before) || Array.isArray(c.after) ? "modifié" : display(c.before)+" → "+display(c.after);
+          history.append(node("p", label+" · "+detail));
+        }
+      }
+      root.append(history);
+    }
     if (review.history?.length) {
       const history = node("details", "", {class: "review-card"});
       history.append(node("summary", "Historique des vérifications"));

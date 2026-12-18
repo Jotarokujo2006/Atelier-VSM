@@ -4,7 +4,7 @@ const Modele = (() => {
   const transferts = ["Transfert", "Poussé", "Tiré", "FIFO"];
   const mesures = ["cycle_s", "va_s", "attente_avant_min", "stock_avant"];
   const colonnes = ["nom", "acteur", ...mesures, "transfert"];
-  const acteurs = ["fournisseur", "pilotage", "client"];
+  const acteurs = ["fournisseur", "pilotage", "relais", "client"];
   const exemple = {
     version: 1,
     nom: "Assemblage de pompes",
@@ -27,7 +27,7 @@ const Modele = (() => {
   };
 
   function projetVide() {
-    return {version: 1, nom: "", fournisseur: "", pilotage: "", client: "", demande_par_jour: null,
+    return {version: 1, nom: "", fournisseur: "", pilotage: "", relais: "", client: "", demande_par_jour: null,
       minutes_disponibles_par_jour: null, etapes: [], sortie: {attente_min: null, stock: null, transfert: "Transfert"}, flux_information: []};
   }
 
@@ -84,8 +84,15 @@ const Modele = (() => {
       for (const k of ["nom", "acteur"]) e[k] = chaine(value[k], label + " · " + k);
       for (const k of mesures) e[k] = nombre(value[k], label + " · " + k);
       e.transfert = transfert(value.transfert);
+      if (value.type === "stockage") e.type = "stockage";
+      if (value.capacite != null) e.capacite = nombre(value.capacite, "Capacité");
       return e;
     });
+    if (data.takt_declare_s != null) p.takt_declare_s = nombre(data.takt_declare_s, "Takt annoncé");
+    if (data.liaisons != null) {
+      if (!Array.isArray(data.liaisons)) throw Error("Liste des liaisons physiques invalide.");
+      p.liaisons = data.liaisons.map(f => ({de: chaine(f.de,"Origine"), vers: chaine(f.vers,"Destination"), libelle: chaine(f.libelle,"Liaison")}));
+    }
     const sortie = data.sortie === undefined ? {} : objet(data.sortie, "sortie");
     p.sortie = {attente_min: nombre(sortie.attente_min, "Attente en sortie"), stock: nombre(sortie.stock, "Stock en sortie"), transfert: transfert(sortie.transfert)};
     const flux = data.flux_information === undefined ? [] : data.flux_information;
@@ -105,10 +112,21 @@ const Modele = (() => {
       if (p[k] !== null && p[k] <= 0) erreurs.push(k === "demande_par_jour" ? "La demande doit être supérieure à zéro." : "Le temps disponible doit être supérieur à zéro.");
     }
     p.etapes.forEach((e, i) => {
+      if (e.capacite != null && e.stock_avant != null && e.stock_avant > e.capacite) erreurs.push("Étape " + (i+1) + " · le stock dépasse la capacité déclarée.");
       if (!e.nom.trim()) erreurs.push("Nommer l’étape " + (i + 1) + ".");
       if (e.va_s !== null && e.cycle_s !== null && e.va_s > e.cycle_s) erreurs.push("Étape " + (i + 1) + " · la valeur ajoutée dépasse le temps de cycle.");
     });
-    const ids = new Set([...p.etapes.map(e => e.id), ...acteurs.filter(a => p[a].trim())]);
+    if (p.liaisons) {
+      const ids = new Set(p.etapes.map(s=>s.id));
+      const edges = new Set();
+      for (const {de,vers} of p.liaisons) {
+        const key = JSON.stringify([de,vers]);
+        if (de===vers || !ids.has(de) || !ids.has(vers) || edges.has(key)) erreurs.push("Liaison physique en double ou invalide.");
+        edges.add(key);
+      }
+      if (ids.size>1 && !p.liaisons.length) erreurs.push("Relier les étapes ou revenir au mode séquentiel.");
+    }
+    const ids = new Set([...p.etapes.map(e => e.id), ...acteurs.filter(a => p[a]?.trim())]);
     p.flux_information.forEach((f, i) => {
       if (!ids.has(f.de) || !ids.has(f.vers)) erreurs.push("Flux F" + (i + 1) + " · choisir deux extrémités renseignées.");
       else if (f.de === f.vers) erreurs.push("Flux F" + (i + 1) + " · choisir deux extrémités distinctes.");
@@ -122,12 +140,51 @@ const Modele = (() => {
   }
 
   function indicateurs(p) {
-    const cycle = total(p.etapes.map(e => e.cycle_s));
+    const ops = p.etapes.filter(e=>e.type !== "stockage");
+    const cycle = total(ops.map(e => e.cycle_s));
     const attente = p.etapes.length ? total([...p.etapes.map(e => e.attente_avant_min), p.sortie.attente_min]) : null;
-    const va = total(p.etapes.map(e => e.va_s));
+    const va = total(ops.map(e => e.va_s));
     const traversee = cycle !== null && attente !== null ? cycle + 60 * attente : null;
     const takt = p.demande_par_jour > 0 && p.minutes_disponibles_par_jour > 0 ? p.minutes_disponibles_par_jour * 60 / p.demande_par_jour : null;
+    if (p.liaisons) return {cycle:null, attente:null, va:null, traversee:null, takt};
     return {cycle, attente, va, traversee, takt};
+  }
+
+  function analyse(p) {
+    const {takt,va,traversee}=indicateurs(p);
+    const result=[];
+    const add=(titre,texte,alerte=false)=>result.push({titre,texte,alerte});
+    const ops=p.etapes.filter(s=>s.type!=="stockage");
+    const timed=ops.filter(s=>s.cycle_s!=null);
+    if (p.liaisons) {
+      add("Parcours personnalisé","Cumuls suspendus tant que les fréquences de passage ne sont pas connues.");
+      const linked=new Set(p.liaisons.flatMap(f=>[f.de,f.vers]));
+      const isolated=p.etapes.filter(s=>!linked.has(s.id));
+      if (p.etapes.length>1 && isolated.length) add("Étapes sans liaison",isolated.map(s=>s.nom).join(", "),true);
+    }
+    if (timed.length) {
+      const max=Math.max(...timed.map(s=>s.cycle_s));
+      add(timed.length===ops.length && !p.liaisons ? "Goulot potentiel" : "Cycle maximal observé",
+        timed.filter(s=>s.cycle_s===max).map(s=>s.nom).join(", ")+" · "+valeur(max,"s")+" ("+timed.length+"/"+ops.length+" cycles connus)");
+    }
+    if (takt!=null && p.takt_declare_s!=null && Math.abs(p.takt_declare_s-takt)>.5)
+      add("Takt incohérent","Annoncé "+valeur(p.takt_declare_s,"s")+" · calculé "+valeur(takt,"s"),true);
+    if (takt!=null && !p.liaisons) for (const s of timed) {
+      if (s.cycle_s>takt) add("Cycle supérieur au takt",s.nom+" · +"+valeur(s.cycle_s-takt,"s")+" par unité. Vérifier la capacité du poste.",true);
+    }
+    if (traversee>0 && va!=null && ops.every(s=>s.va_s<=s.cycle_s)) {
+      add("Temps sans valeur ajoutée",duree(traversee-va)+" · "+(100*(traversee-va)/traversee).toFixed(1)+" % de la traversée");
+    }
+    const waits=[...p.etapes.map(e=>[e.nom,e.attente_avant_min]),["Livraison",p.sortie.attente_min]].filter(x=>x[1]>0);
+    if(waits.length) {
+      const [nom,minutes]=waits.sort((a,b)=>b[1]-a[1])[0];
+      add("Attente maximale observée",duree(minutes*60)+" avant "+nom+" · examiner la fréquence des transferts.");
+    }
+    for (const s of p.etapes) if(s.capacite!=null && s.stock_avant!=null && s.stock_avant>=s.capacite && s.stock_avant>0)
+      add("Stock à contrôler",s.nom+" · "+s.stock_avant+" unités pour "+s.capacite+" places.",true);
+    if(!timed.length) add("Temps de cycle absents","Identification du goulot impossible.");
+    if(takt==null) add("Takt indisponible","La demande et le temps disponible par jour sont nécessaires.");
+    return result;
   }
 
   function lireTableau(source) {
@@ -192,5 +249,5 @@ const Modele = (() => {
     return [h && h + " h", m && m + " min", sec && valeur(sec, "s")].filter(Boolean).join(" ");
   }
 
-  return {exemple, acteurs, mesures, transferts, projetVide, etapeVide, charger, problemes, indicateurs, lire, valeur, duree};
+  return {exemple, acteurs, mesures, transferts, projetVide, etapeVide, charger, problemes, indicateurs, analyse, lire, valeur, duree};
 })();

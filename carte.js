@@ -93,14 +93,20 @@ const Carte = (() => {
     const coords = {fournisseur: 115, pilotage: largeur / 2, client: largeur - 115};
     const acteurY = top + 44;
     const entrees = new Map();
-    const etiquettes = Modele.acteurs.map(k => lignes(p[k] || "Non renseigné", 154, 13, 700));
+    const visibles = Modele.acteurs.filter(k => k !== "relais" || p.relais);
+    if (p.relais) {
+      roles.relais = "INTERMÉDIAIRE";
+      coords.pilotage = 115 + (largeur - 230) / 3;
+      coords.relais = largeur - coords.pilotage;
+    }
+    const etiquettes = visibles.map(k => lignes(p[k] || "Non renseigné", 154, 13, 700));
     const hauteurActeur = 36 + Math.max(...etiquettes.map(t => t.length)) * 15;
     function groupe(type, id, label) { return exporter ? element(svg, "g") : cible(svg, type, id, label); }
-    Modele.acteurs.forEach((k, i) => {
+    visibles.forEach((k, i) => {
       const x = coords[k], y = acteurY, actif = Boolean(p[k]);
       const g = groupe("projet", k, roles[k].toLowerCase());
       rect(g, x - 89, y, 178, hauteurActeur, {rx: 5, fill: actif ? "#eff3e9" : "#f8f9f4", stroke: actif ? "#90a59a" : rule, "stroke-dasharray": actif ? "" : "4 3"});
-      if (k === "pilotage") {
+      if (k === "pilotage" || k === "relais") {
         for (let n = 0; n < 3; n++) trait(g, "M" + (x - 75) + " " + (y + 10 + n * 4) + "h12", muted);
       } else atelier(g, x - 76, y + 7, muted);
       texte(g, x - 50, y + 19, roles[k], {"font-size": 9, "font-weight": 700, "letter-spacing": 1.1, fill: muted});
@@ -136,7 +142,8 @@ const Carte = (() => {
     const noms = p.etapes.map(e => lignes(e.nom || "Étape à nommer", 146, 15, 700));
     const operateurs = p.etapes.map(e => lignes(e.acteur || "Acteur n.r.", 145, 12));
     const entete = 32 + Math.max(1, ...noms.map(a => a.length)) * 18;
-    const hCarte = entete + 56 + 14 * Math.max(1, ...operateurs.map(a => a.length));
+    const graphFooter = p.liaisons ? 34 : 0;
+    const hCarte = entete + 56 + 14 * Math.max(1, ...operateurs.map(a => a.length)) + graphFooter;
     const yFlux = carteY + 32;
     const porteIn = 14, porteOut = largeur - 14, yActeur = acteurY + hauteurActeur / 2;
     const stocks = [];
@@ -151,7 +158,7 @@ const Carte = (() => {
       texte(svg, x, yFlux + 20, Modele.valeur(stock, "u."), {"text-anchor": "middle", "font-size": 12, "font-weight": 700});
       if (type !== "Transfert") texte(svg, x, yFlux + 37, type, {"text-anchor": "middle", "font-size": 11, fill: muted});
     }
-    if (count) {
+    if (count && !p.liaisons) {
       trait(svg, "M" + (coords.fournisseur - 89) + " " + yActeur + "H" + porteIn + "V" + yFlux, teal, {"stroke-width": 2.1});
       p.etapes.forEach((e, i) => liaison(i ? centre(i - 1) + demi : porteIn, centre(i) - demi, e.stock_avant, e.attente_avant_min, e.transfert));
       liaison(centre(count - 1) + demi, porteOut, p.sortie.stock, p.sortie.attente_min, p.sortie.transfert, true);
@@ -160,30 +167,70 @@ const Carte = (() => {
       const x = centre(i) - demi, g = groupe("etape", e.id, e.nom || "l’étape");
       rect(g, x, carteY, demi * 2, hCarte, {rx: 5, fill: "#fff", stroke: "#6e9987", "stroke-width": 1.4});
       rect(g, x + 1, carteY + 1, demi * 2 - 2, entete, {rx: 4, fill: "#e5efe5"});
-      texte(g, x + 12, carteY + 16, "ÉTAPE " + String(i + 1).padStart(2, "0"), {"font-size": 9, "letter-spacing": 1.2, "font-weight": 700, fill: teal});
+      texte(g, x + 12, carteY + 16, (e.type==="stockage" ? "STOCKAGE " : "ÉTAPE ") + String(i + 1).padStart(2, "0"), {"font-size": 9, "letter-spacing": 1.2, "font-weight": 700, fill: teal});
       paragraphe(g, x + 12, carteY + 37, noms[i], 18, {"font-size": 15, "font-weight": 700});
       paragraphe(g, x + 12, carteY + entete + 18, operateurs[i], 14, {"font-size": 12, fill: muted});
-      const bas = carteY + hCarte;
-      for (const [j, k, lab] of [[0, "cycle_s", "Cycle"], [1, "va_s", "Valeur ajoutée"]]) {
+      const bas = carteY + hCarte - graphFooter;
+      if (p.liaisons && e.type !== "stockage") {
+        for (const [j, label, value, unit] of [[0, "Stock avant", e.stock_avant, "u."], [1, "Attente", e.attente_avant_min, "min"]]) {
+          texte(g, x + 12, bas + 7 + j*17, label, {"font-size": 11, fill: muted});
+          texte(g, x + demi * 2 - 12, bas + 7 + j*17, Modele.valeur(value, unit), {"text-anchor": "end", "font-size": 12});
+        }
+      }
+      if (e.type==="stockage") {
+        texte(g,x+12,bas-27,"Stock · "+Modele.valeur(e.stock_avant,"u."),{"font-size":11});
+        texte(g,x+12,bas-10,"Attente · "+Modele.valeur(e.attente_avant_min,"min"),{"font-size":11});
+      } else for (const [j, k, lab] of [[0, "cycle_s", "Cycle"], [1, "va_s", "Valeur ajoutée"]]) {
         texte(g, x + 12, bas - 27 + j * 17, lab, {"font-size": 11, fill: muted});
         texte(g, x + demi * 2 - 12, bas - 27 + j * 17, Modele.valeur(e[k], "s"), {"text-anchor": "end", "font-size": 12, "font-weight": 700});
       }
     });
     if (!count) texte(svg, largeur / 2, carteY + 46, "Ajouter une étape pour tracer le flux physique.", {"text-anchor": "middle", fill: muted});
     const yChrono = carteY + hCarte + 34;
-    bande(svg, yChrono, "LIGNE DE TEMPS", largeur);
+    if (!p.liaisons) bande(svg, yChrono, "LIGNE DE TEMPS", largeur);
     const yHaut = yChrono + 37, yBas = yHaut + 22;
-    if (count) {
+    if (count && !p.liaisons) {
       let chemin = "M" + porteIn + " " + yHaut;
       p.etapes.forEach((e, i) => {
         const x = centre(i);
         chemin += "H" + (x - demi) + "V" + yBas + "H" + (x + demi) + "V" + yHaut;
-        texte(svg, x, yBas + 18, Modele.valeur(e.cycle_s, "s"), {"text-anchor": "middle", fill: teal, "font-weight": 700, "font-size": 12});
+        texte(svg, x, yBas + 18, e.type==="stockage" ? "Stockage" : Modele.valeur(e.cycle_s, "s"), {"text-anchor": "middle", fill: teal, "font-weight": 700, "font-size": 12});
       });
       trait(svg, chemin + "H" + porteOut, teal, {"stroke-width": 2});
       stocks.forEach(s => texte(svg, s.x, yHaut - 8, Modele.valeur(s.attente, "min"), {"text-anchor": "middle", fill: muted, "font-size": 12}));
     }
     let y = yBas + 46;
+    if (p.liaisons) {
+      const positions=new Map(p.etapes.map((step,i)=>[step.id,centre(i)]));
+      const bottom=carteY+hCarte;
+      const edges=p.liaisons.filter(f=>positions.has(f.de)&&positions.has(f.vers)&&f.de!==f.vers);
+      const lanes=new Map();
+      const pin=(id,sign)=>{
+        const key=sign+":"+id, n=lanes.get(key)||0;
+        lanes.set(key,n+1);
+        const total=edges.filter(f=>f[sign===1?"de":"vers"]===id).length;
+        return positions.get(id)+sign*(12+52*(n+1)/(total+1));
+      };
+      const badges=[];
+      edges.forEach((f,i)=>{
+        const a=pin(f.de,1),b=pin(f.vers,-1),lane=bottom+50+i*29;
+        trait(svg,"M"+a+" "+(bottom+12)+"V"+lane+"H"+b+"V"+(bottom+12),"#fafbf6",{"stroke-width":5});
+        trait(svg,"M"+a+" "+bottom+"V"+lane+"H"+b+"V"+(bottom+3),teal,{"marker-end":reference("pointe-matiere"),"stroke-width":1.8});
+        badges.push({x:(a+b)/2,lane});
+      });
+      badges.forEach(({x,lane},i)=>{
+        rect(svg,x-16,lane-10,32,20,{rx:4,fill:"#e5efe5",stroke:teal});
+        texte(svg,x,lane+4,"L"+(i+1),{"text-anchor":"middle","font-size":11,fill:teal});
+      });
+      y=bottom+58+edges.length*29;
+      for (const [i,f] of edges.entries()) {
+        const name=id=>p.etapes.find(s=>s.id===id).nom;
+        const lines=lignes("L"+(i+1)+"   "+name(f.de)+" → "+name(f.vers)+(f.libelle?" · "+f.libelle:""),largeur-70,12);
+        paragraphe(svg,marge,y,lines,15,{fill:teal,"font-size":12});
+        y+=lines.length*15+6;
+      }
+      y+=10;
+    }
     if (valid.length) {
       for (const f of valid) {
         const nom = id => Modele.acteurs.includes(id) ? p[id] : p.etapes.find(e => e.id === id)?.nom || "Étape à nommer";
@@ -200,7 +247,7 @@ const Carte = (() => {
       const resume = lignes("Traversée : " + Modele.duree(indic.traversee) + "     ·     Attentes : " + Modele.duree(indic.attente === null ? null : indic.attente * 60) + "     ·     Valeur ajoutée : " + Modele.duree(indic.va) + "     ·     Takt : " + Modele.valeur(indic.takt, "s/u."), largeur - 54, 13, 700);
       paragraphe(svg, marge, y, resume, 17, {"font-weight": 700});
       y += resume.length * 17 + 6;
-      texte(svg, marge, y, "I = stock en unités  ·  Niveaux haut / bas = attente / cycle  ·  n.r. = non renseigné", {"font-size": 11, fill: muted});
+      texte(svg, marge, y, p.liaisons ? "L = liaison entre postes  ·  Cumuls suspendus  ·  n.r. = non renseigné" : "I = stock en unités  ·  Niveaux haut / bas = attente / cycle  ·  n.r. = non renseigné", {"font-size": 11, fill: muted});
       y += 12;
     }
     const hauteur = y + 15;

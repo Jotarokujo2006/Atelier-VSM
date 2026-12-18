@@ -10,7 +10,7 @@ import textwrap
 import time
 from urllib.request import Request, build_opener, ProxyHandler
 
-from nombres_fr import clean, number, spans, proof, durations, clauses, numerical_text
+from nombres_fr import clean, number, spans, proof, durations, clauses
 
 
 NUMERIC = {"cycle_s", "va_s", "stock_avant", "attente_avant_min", "demande_par_jour", "minutes_disponibles_par_jour"}
@@ -96,8 +96,8 @@ def request_facts(group, model, context, reference):
         schema['properties']['faits']['maxItems'] = 12
     user = {"reference_etudiee": reference,
             "ids_a_extraire": sorted(ids),
-            "contexte_debut": [dict(r, text=numerical_text(r["text"])) for r in context if r['id'] not in ids],
-            "releve": [dict(r, text=numerical_text(r["text"])) for r in group]}
+            "contexte_debut": [r for r in context if r['id'] not in ids],
+            "releve": group}
     payload = {"model": model, "stream": False, "think": False, "keep_alive": "10m", "format": schema,
                "options": {"temperature": 0, "num_ctx": 4096,
                            "num_predict": 3000 if len(group) == 1 and len(group[0]['text']) <= 300 else 1500},
@@ -226,6 +226,10 @@ def daily_quantity(clause, value):
     return False
 
 
+NO_STOCK = r"\b(?:aucun stock|pas de stock|stock (?:est )?nul|sans stock)\b"
+NO_WAIT = r"\b(?:sans attente|aucune attente|pas d'attente|attente (?:est )?nulle)\b"
+
+
 def metric_clauses(field, value, evidence):
     time_field = field in {"cycle_s", "va_s", "attente_avant_min", "minutes_disponibles_par_jour"}
     seconds = value * 60 if field in {"attente_avant_min", "minutes_disponibles_par_jour"} else value
@@ -243,7 +247,9 @@ def metric_clauses(field, value, evidence):
             supported = any(abs(v-seconds) < 1e-6 for _, _, v in measures)
         else:
             supported = any(abs(v-value) < 1e-6 for _, _, v in count_measures(clause))
-        if value == 0 and field == "stock_avant" and re.search(r"aucun stock|pas de stock|stock (?:est )?nul", text):
+        if value == 0 and field == "stock_avant" and re.search(NO_STOCK, text):
+            supported = True
+        if value == 0 and field == "attente_avant_min" and re.search(NO_WAIT, text):
             supported = True
         if supported:
             matches.append(clause)
@@ -253,8 +259,9 @@ def metric_clauses(field, value, evidence):
         matches = [c for c in matches if not re.search(r"changement de serie", clean(c))
                    and re.search(r"cycle|prend|dure|par piece|par boitier|par commande|par dossier", clean(c))]
     elif field == "minutes_disponibles_par_jour":
-        matches = [c for c in matches if re.search(r"net|disponible|ouvre", clean(c))
-                   and not (re.search(r"presence|pauses?", clean(c)) and not re.search(r"\bnet\b|nettes", clean(c)))]
+        matches = [c for c in matches if re.search(r"net|disponible|ouvre|disposons de", clean(c))
+                   and not (re.search(r"presence|pauses?", clean(c))
+                            and not re.search(r"\bnet\b|nettes|apres deduction des pauses", clean(c)))]
     elif field == "demande_par_jour":
         matches = [c for c in matches if daily_quantity(c, value)]
         matches = [c for c in matches if not re.search(r"envoie|transmet|adresse", clean(c))
@@ -372,12 +379,14 @@ def explicit_measures(rows, names, reference):
             named = sorted([(m.start(), name) for name in names for m in re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text)])
             if named:
                 current = named[-1][1]
-            output_clause = (re.search(r"\bapres\b", text) and re.search(r"livraison|expedition|remise .*client|produits finis", text)) or re.search(r"avant (?:la )?(?:livraison|expedition)|termines.*(?:expedition|livraison)", text)
+            output_clause = (re.search(r"\bapres\b", text) and re.search(r"livraison|expedition|remise .*client|produits finis", text)) or re.search(r"avant (?:la |leur |l')?(?:livraison|expedition)|termines.*(?:expedition|livraison)", text)
             if output_clause:
                 current = "sortie"
             elif re.search(r"\bapres\b", text):
                 continue
             actor = re.search(r"\b([A-ZÀ-ÖØ-Þ][\wÀ-ÿ'-]*)\s+est responsable\b|responsabilité de\s+([A-ZÀ-ÖØ-Þ][\wÀ-ÿ'-]*)", clause)
+            if not actor and named:
+                actor = re.search(r"(?:assuré|réalisé|effectué)e? par ([A-ZÀ-ÖØ-Þ][\w'-]*)\b|c['’]est ([A-ZÀ-ÖØ-Þ][\w'-]*) qui s['’]en occupe", clause)
             speaker = re.match(r"\s*([A-ZÀ-ÖØ-Þ][\wÀ-ÿ'-]*)\s*:", row["text"])
             if speaker and re.search(r"je suis responsable", text) and current:
                 result.append({"champ": "acteur", "etape": current, "valeur": speaker[1], "unite": "", "statut": "actuel", "sources": [i], "preuve": row["text"], "origine": "responsable_explicite"})
@@ -386,7 +395,7 @@ def explicit_measures(rows, names, reference):
                                "statut": "actuel", "sources": [i], "preuve": clause, "origine": "responsable_explicite"})
             anchors = [(m.start(), m.end(), field) for pattern, field in [
                 (r"valeur ajoutee", "va_s"), (r"\bcycle\b|\bprend\b", "cycle_s"),
-                (r"attente|attendent|attend|patientent", "attente_avant_min"),
+                (r"\b(?:attentes?|attendent|attend|patientent)\b", "attente_avant_min"),
                 (r"stock|encours|tampon|\battendent\b", "stock_avant"),
                 (r"demande|besoin", "demande_par_jour"),
                 (r"temps net disponible|temps disponible|minutes nettes", "minutes_disponibles_par_jour")]
@@ -403,10 +412,12 @@ def explicit_measures(rows, names, reference):
                     available = durations(clause)
                     available = [m for m in available if not any(x <= m[0] and y >= m[1] and (x, y) != m[:2] for x, y, _ in available)]
                     unit = "secondes"
+                    if field == "attente_avant_min" and (zero := re.search(NO_WAIT, text)):
+                        available = [(zero.start(), zero.end(), 0)]
                 else:
                     available = count_measures(clause)
                     unit = "pièces par jour" if field == "demande_par_jour" else "pièces"
-                    zero = re.search(r"aucun stock|pas de stock|stock (?:est )?nul", text)
+                    zero = re.search(NO_STOCK, text)
                     if field == "stock_avant" and zero:
                         available = [(zero.start(), zero.end(), 0)]
                 if not available:
@@ -517,6 +528,7 @@ def build_project(transcript, facts, *, allow_guesses=False):
                     raise ValueError("Citation non retrouvée et valeur non vérifiable dans les passages cités.")
                 original, ids = repaired, repaired["sources"]
             fact = dict(original, sources=ids, _scope_context=" ".join(rows[i-1]["text"] for i in ids))
+            fact.pop("destination_explicite", None)
             fact["_previous_context"] = rows[min(ids)-2]["text"] if min(ids) > 1 else ""
             quote = fact["preuve"]
             if field in NUMERIC | {"transfert"} and step_key(fact.get("etape", "")) not in {"sortie", "livraison", "expedition"}:
@@ -638,10 +650,25 @@ def build_project(transcript, facts, *, allow_guesses=False):
     for i, row in enumerate(rows, 1):
         for clause in clauses(row["text"]):
             mode = re.search(r"\b(pousse|tire|fifo)\b", clean(clause))
+            if not mode:
+                continue
             endpoints = sorted((m.start(), key) for key in steps for m in re.finditer(r"(?<!\w)" + re.escape(key) + r"(?!\w)", clean(clause)))
-            if mode and len({key for _, key in endpoints}) >= 2:
+            if len({key for _, key in endpoints}) >= 2:
                 f = {"champ": "transfert", "etape": names[endpoints[0][1]], "value": {"pousse": "Poussé", "tire": "Tiré", "fifo": "FIFO"}[mode[1]], "preuve": clause, "clause": clause, "statut": "actuel", "sources": [i]}
                 f["status"] = context_status(f, clause, reference)
+                grounded.append(f)
+            elif not endpoints and i > 1 and re.match(r"^(?:le|ce) transfert\b", clean(clause)) and len(clauses(row["text"])) == 1:
+                previous = rows[i-2]["text"]
+                pair = [name for name in steps if mentioned(name, clean(previous))]
+                if len(pair) != 2 or order.index(pair[1]) != order.index(pair[0]) + 1:
+                    continue
+                pattern = r"\bentre (?:la |le |l')?" + re.escape(pair[0]) + r" et (?:la |le |l')?" + re.escape(pair[1]) + r"\b"
+                if not re.search(pattern, clean(previous)) or len(clauses(previous)) != 1:
+                    continue
+                evidence = previous + " " + clause
+                f = dict(champ="transfert", etape=names[pair[0]], value={"pousse": "Poussé", "tire": "Tiré", "fifo": "FIFO"}[mode[1]],
+                         preuve=evidence, clause=evidence, statut="actuel", sources=[i-1, i], destination_explicite=pair[1])
+                f["status"] = context_status(f, evidence, reference)
                 grounded.append(f)
     groups = {}
     information = []
@@ -650,7 +677,9 @@ def build_project(transcript, facts, *, allow_guesses=False):
         field, status, key = f["champ"], f["status"], step_key(f.get("etape", ""))
         if field == "transfert":
             mode_clauses = [c for c in clauses(f["preuve"]) if clean(str(f["value"])) in clean(c)]
-            if mode_clauses:
+            if f.get("destination_explicite") and f.get("destination_explicite") in steps:
+                key = f["destination_explicite"]
+            elif mode_clauses:
                 f = dict(f, preuve=mode_clauses[0], clause=mode_clauses[0])
                 endpoints = sorted((m.start(), name) for name in steps for m in re.finditer(r"(?<!\w)" + re.escape(name) + r"(?!\w)", clean(f["preuve"])))
                 if endpoints:
@@ -772,7 +801,7 @@ def build_project(transcript, facts, *, allow_guesses=False):
                               and re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", tail)}
                 if len(recipients) == 1:
                     destination = recipients.pop()
-        if not re.search(r"commande|programme|ordre|alerte|information|planning|prevision|signal", evidence):
+        if not re.search(r"commande|programme|ordre|alerte|information|planning|prevision|signal|communique (?:les |ses )?besoins", evidence):
             notes.append("Flux de matière proposé comme information : à vérifier.")
             continue
         if allow_guesses and verb and (not source or not destination):
@@ -842,7 +871,7 @@ def prepare_transcript(transcript):
         starts_measure = re.match(r"^(?:oui |non )?(?:stock avant|je corrige|je rectifie|(?:[\w-]+ ){1,2}cycle\b|est ce que|parlons|le client|la planification)", clean(row["text"]))
         if (previous and not starts_measure and previous.get("speaker") == row.get("speaker")
                 and not re.search(r"[.!?]\s*$", previous["text"])
-                and len(previous["text"]) + len(row["text"]) < 1400
+                and len(previous["text"]) + len(row["text"]) < 350
                 and (row.get("start") or 0) - (previous.get("end") or row.get("start") or 0) <= 3):
             previous["text"] += " " + row["text"]
             previous["end"] = row.get("end", previous.get("end"))
@@ -852,12 +881,14 @@ def prepare_transcript(transcript):
     for row in merged:
         if len(re.findall(r"\b(?:cycle|stock avant)\b", row["text"], re.I)) >= 2:
             boundary = r"(?<!corrige)(?<!rectifie)(?<!non)(?<!oui)(?<=\w)\s+(?=(?:(?:non |oui )?(?:je corrige|stock avant)|est ce que|parlons maintenant|[\w-]+ cycle (?:\d|une? |deux |trois |quatre |cinq |six |sept |huit |neuf |dix )))"
-            row["text"] = re.sub(boundary, ". ", row["text"], flags=re.I)
+            row["text"] = re.sub(r"(?<!aucun)(?<!zéro)(?<!zero)(?<!sans)(?<!pas de)" + boundary, ". ", row["text"], flags=re.I)
     return dict(transcript, speaker_segments=merged, extraction_source="asr" if transcript.get("segments") else "speaker_segments")
 
 
 def extract(transcript, model, diagnostics=None, progress=None, *, allow_guesses=False):
+    from parcours_vsm import wants_route, request_route, verified_route, has_measures, apply_route
     start = time.perf_counter()
+    original = transcript.get("segments") or transcript.get("speaker_segments") or []
     transcript = prepare_transcript(transcript)
     rows = transcript.get("speaker_segments") or transcript.get("segments") or []
     if not isinstance(rows, list) or any(not isinstance(r, dict) or not isinstance(r.get("text"), str) for r in rows):
@@ -870,9 +901,27 @@ def extract(transcript, model, diagnostics=None, progress=None, *, allow_guesses
         if i < len(rows) and context_size + len(rows[i]['text']) <= 1600:
             context.append({'id': i + 1, 'text': rows[i]['text']})
             context_size += len(rows[i]['text'])
-    report = {"mode": "llm", "engine": "structured-v2", "model": model, "reference": reference, "chunks": [], "review_required": True, "source_segments": rows}
+    vocabulary = transcript.get("vocabulary", "")[:1000]
+    if vocabulary:
+        context.append({"id":0,"text":"Lexique indicatif, sans valeur de preuve : "+vocabulary})
+    report = {"mode": "llm", "engine": "structured-v3", "model": model, "reference": reference, "chunks": [], "review_required": True, "source_segments": rows}
     facts, errors = [], []
-    pending = list(chunks(rows))
+    plan = None
+    qualitative = False
+    if not reference and wants_route(original):
+        if progress:
+            progress(0, "Identification du parcours et des échanges")
+        try:
+            report["route"] = request_route(original, model)
+            qualitative = not has_measures(original)
+            plan = verified_route(original if qualitative else rows, report["route"])
+            qualitative = qualitative and len(plan[0]) >= 2
+            if qualitative:
+                report["source_segments"] = rows = original
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            report["route_error"] = str(exc)
+            qualitative = False
+    pending = [] if qualitative else list(chunks(rows))
     if transcript.get("speaker_segments"):
         pending = [part for group in pending for part in ([group[:len(group)//2], group[len(group)//2:]] if len(group) > 12 else [group])]
     pending = [(group, max(1, sum(len(row['text']) for row in group))) for group in pending]
@@ -880,8 +929,9 @@ def extract(transcript, model, diagnostics=None, progress=None, *, allow_guesses
     completed_weight = 0
     def notify():
         if progress:
-            progress(min(1, completed_weight / total_weight), f"Extraction : {len(report['chunks'])} blocs traités, {len(pending)} en attente")
-    notify()
+            progress(min(.85, .85 * completed_weight / total_weight), f"Extraction : {len(report['chunks'])} blocs traités, {len(pending)} en attente")
+    if pending:
+        notify()
     while pending:
         group, weight = pending.pop(0)
         began = time.perf_counter()
@@ -915,10 +965,42 @@ def extract(transcript, model, diagnostics=None, progress=None, *, allow_guesses
             report["chunks"].append({"error": str(exc), "source_ids": [r["id"] for r in group]})
             completed_weight += weight
             notify()
-    project, notes, grounded = build_project(transcript, facts, allow_guesses=allow_guesses)
+    if qualitative:
+        project, notes, grounded = empty_project(transcript), [], []
+    else:
+        project, notes, grounded = build_project(transcript, facts, allow_guesses=allow_guesses)
+    if plan:
+        apply_route(project, plan, grounded, notes, qualitative)
+    if qualitative:
+        notes.append("Parcours sans mesures chiffrées. Les durées et quantités restent à renseigner.")
     if errors:
         report["mode"] = "llm_partial" if facts else "llm_error"
-    notes = [f"Extraction LLM {model}, champs structurés, {len(report['chunks'])} blocs. Brouillon à vérifier."] + errors + notes
+    if qualitative:
+        from parcours_vsm import actor_evidence
+        actor_evidence(project, rows, grounded)
+    from audit_vsm import reconcile_draft, check_model
+    if progress:
+        progress(.87, "Contrôle des mesures et des flux")
+    if not reference:
+        reconcile_draft(project, rows, grounded, notes, qualitative=qualitative)
+    if not errors and project["etapes"] and os.environ.get("VSM_AUDIT","1") != "0":
+        try:
+            audit = check_model(project, rows, model, vocabulary)
+            report["audit"] = audit
+            if audit.get("skipped"):
+                notes.append(audit["skipped"])
+            for quote in audit.get("a_verifier", []):
+                notes.append("Contrôle global · "+quote)
+            for quote in audit.get("communications", []):
+                if not any(clean(f["libelle"]) in clean(quote) or clean(quote) in clean(f["libelle"]) for f in project["flux_information"]):
+                    notes.append("Communication à vérifier · "+quote)
+        except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+            report["audit_error"] = str(exc)
+            notes.append("Contrôle global indisponible. Vérifier la carte manuellement.")
+    if progress:
+        progress(1, "Vérification terminée")
+    method = "parcours complet" if qualitative else f"{len(report['chunks'])} blocs de faits structurés"
+    notes = [f"Extraction LLM {model}, {method}. Brouillon à vérifier."] + errors + notes
     for f in grounded:
         times = ", ".join(str(rows[i-1].get("start", "?")) for i in f["sources"])
         notes.append(f"Source [{times} s] — {f['champ']} {f.get('etape', '')} : {f['value']} — {f['preuve']}")

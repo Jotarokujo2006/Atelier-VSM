@@ -1,7 +1,10 @@
 import copy
 import hashlib
 import json
+import re
 import time
+
+from nombres_fr import clean
 
 
 LABELS = {'cycle_s': 'Temps de cycle (s)', 'va_s': 'Valeur ajoutée (s)',
@@ -28,11 +31,16 @@ def target_value(project, target):
 
 
 def build_review(project, grounded, rows, notes=()):
+    rows = [r if isinstance(r.get('text'), str) else
+            dict(r, text=' '.join(str(w.get('text') or w.get('word') or '') for w in r.get('words') or []))
+            for r in rows]
     evidence = {}
     for fact in grounded:
         target = fact.get('cible')
         if not target:
             continue
+        if target.get('id') is None:
+            target = {k:v for k,v in target.items() if k != 'id'}
         key = json.dumps(target, sort_keys=True)
         entry = evidence.setdefault(key, {'target': target, 'sources': []})
         sources = [rows[i-1] for i in fact.get('sources', []) if type(i) is int and 1 <= i <= len(rows)]
@@ -60,7 +68,8 @@ def build_review(project, grounded, rows, notes=()):
                ('fournisseur', 'client', 'pilotage', 'demande_par_jour', 'minutes_disponibles_par_jour')]
     for step in project.get('etapes', []):
         targets.extend(({'scope': 'etape', 'id': step['id'], 'champ': field}, step['nom'] + ' — ' + LABELS[field])
-                       for field in ('acteur', 'cycle_s', 'va_s', 'stock_avant', 'attente_avant_min', 'transfert'))
+                       for field in ('acteur', 'cycle_s', 'va_s', 'stock_avant', 'attente_avant_min', 'transfert')
+                       if step.get('type') != 'stockage' or field not in ('cycle_s', 'va_s'))
     targets.extend(({'scope': 'sortie', 'champ': field}, LABELS[field]) for field in ('stock', 'attente_min'))
     for target, label in targets:
         sources = evidence.get(json.dumps(target, sort_keys=True), {}).get('sources', [])
@@ -77,6 +86,31 @@ def build_review(project, grounded, rows, notes=()):
         issue({'scope': 'structure'}, 'Ordre et périmètre des étapes', 'structure', [])
     if any('Branche de retouche' in n for n in notes):
         issue({'scope': 'structure', 'champ': 'retouche'}, 'Branche de retouche non représentée sur la carte linéaire', 'structure', [])
+    if any(n.startswith("Parcours secondaire ou futur") for n in notes):
+        issue({'scope': 'structure', 'champ': 'branche'}, 'Parcours secondaire ou futur à vérifier séparément', 'structure', [])
+    seen_quotes = set()
+    full_text = None
+    for note in notes:
+        if not note.startswith(('Contrôle global · ', 'Communication à vérifier · ')):
+            continue
+        label, quote = note.split(' · ', 1)
+        if full_text is None:
+            full_text = clean(" ".join(row["text"] for row in rows))
+        key = clean(quote).strip()
+        start = full_text.find(key)
+        if not key or start < 0 or key in seen_quotes:
+            continue
+        if label == "Communication à vérifier" and not re.search(
+                r"\b(?:commande|programme|planning|instruction|courriel|ordre|message|bon|prévision|prevision|demande|kanban|appel|besoin|alerte|information|mail)s?\b|\b(?:transmet|communique|informe|recoit|envoie)\b", key):
+            continue
+        seen_quotes.add(key)
+        offset = 0
+        for row in rows:
+            offset += len(clean(row["text"])) + 1
+            if offset > start:
+                break
+        issue({'scope':'structure','champ':hashlib.sha256(key.encode()).hexdigest()[:16]},label,'audit',
+              [{'quote':quote,'start':row.get('start'),'status':'incertain','value':None}])
     return {'version': 1, 'issues': issues, 'evidence': list(evidence.values()), 'history': []}
 
 

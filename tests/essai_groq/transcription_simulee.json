@@ -1,0 +1,546 @@
+{
+  "source_file": "Supports métalliques - simulation.mp3",
+  "language": "fr",
+  "segments": [
+    {
+      "text": "Bonjour à tous. Aujourd'hui on va faire le point sur notre ligne de fabrication",
+      "start": 0.65,
+      "end": 5.69
+    },
+    {
+      "text": "des supports métalliques.",
+      "start": 5.78,
+      "end": 6.86
+    },
+    {
+      "text": "Notre fournisseur principal est Métal Industrie et notre client est Atlas Équipement.",
+      "start": 7.18,
+      "end": 11.5
+    },
+    {
+      "text": "La demande quotidienne du client est actuellement de 420 pièces.",
+      "start": 11.82,
+      "end": 15.42
+    },
+    {
+      "text": "Après déduction des pauses, nous disposons de 420 minutes",
+      "start": 15.74,
+      "end": 18.98
+    },
+    {
+      "text": "de production par jour.",
+      "start": 19.07,
+      "end": 20.51
+    },
+    {
+      "text": "Concernant les flux d'informations, le client envoie ses commandes chaque matin",
+      "start": 20.83,
+      "end": 24.79
+    },
+    {
+      "text": "au service d'ordonnancement.",
+      "start": 24.88,
+      "end": 25.96
+    },
+    {
+      "text": "L'ordonnancement transmet ensuite le programme de fabrication à la découpe",
+      "start": 26.28,
+      "end": 29.88
+    },
+    {
+      "text": "et communique les besoins en matière première au fournisseur chaque semaine.",
+      "start": 29.97,
+      "end": 33.93
+    },
+    {
+      "text": "Très bien. Pour rappel, notre processus comprend 4 étapes dans l'ordre suivant,",
+      "start": 34.25,
+      "end": 38.57
+    },
+    {
+      "text": "la découpe, le soudage, le contrôle qualité et finalement l'emballage.",
+      "start": 38.66,
+      "end": 42.26
+    },
+    {
+      "text": "Alors avant la découpe nous avons un stock de 25 pièces",
+      "start": 42.58,
+      "end": 46.54
+    },
+    {
+      "text": "et une attente moyenne de 10 minutes.",
+      "start": 46.63,
+      "end": 49.15
+    },
+    {
+      "text": "La découpe est assurée par Karim avec un temps de cycle de 38 secondes par pièce,",
+      "start": 49.47,
+      "end": 55.23
+    },
+    {
+      "text": "dont 31 secondes à valeur ajoutée.",
+      "start": 55.32,
+      "end": 57.48
+    },
+    {
+      "text": "Entre la découpe et le soudage, nous avons 30 pièces en attente",
+      "start": 57.8,
+      "end": 62.12
+    },
+    {
+      "text": "pendant 18 minutes en moyenne.",
+      "start": 62.21,
+      "end": 64.01
+    },
+    {
+      "text": "Le transfert fonctionne selon le principe Fifo.",
+      "start": 64.33,
+      "end": 66.85
+    },
+    {
+      "text": "Pour le soudage c'est Youssef qui s'en occupe.",
+      "start": 67.17,
+      "end": 70.05
+    },
+    {
+      "text": "Son temps de cycle est de 80 secondes.",
+      "start": 70.37,
+      "end": 73.25
+    },
+    {
+      "text": "Attends je corrige, le dernier chronométrage indique un temps de cycle",
+      "start": 73.57,
+      "end": 77.53
+    },
+    {
+      "text": "de 74 secondes pour le soudage, dont 56 secondes à valeur ajoutée.",
+      "start": 77.62,
+      "end": 81.94
+    },
+    {
+      "text": "Effectivement, ensuite les pièces passent directement au contrôle qualité,",
+      "start": 82.26,
+      "end": 85.5
+    },
+    {
+      "text": "sans stock intermédiaire et sans attente.",
+      "start": 85.59,
+      "end": 87.75
+    },
+    {
+      "text": "Le contrôle qualité est réalisé par Salma.",
+      "start": 88.07,
+      "end": 90.59
+    },
+    {
+      "text": "Son temps de cycle est de 46 secondes, dont 34 secondes",
+      "start": 90.91,
+      "end": 94.87
+    },
+    {
+      "text": "à valeur ajoutée.",
+      "start": 94.96,
+      "end": 96.04
+    },
+    {
+      "text": "Avant l'emballage on retrouve 12 pièces en stock avec une attente moyenne de 7 minutes.",
+      "start": 96.36,
+      "end": 101.76
+    },
+    {
+      "text": "L'emballage est assuré par Amine.",
+      "start": 102.08,
+      "end": 103.88
+    },
+    {
+      "text": "Le temps de cycle est de 32 secondes par unité,",
+      "start": 104.2,
+      "end": 107.8
+    },
+    {
+      "text": "dont 23 secondes à valeur ajoutée.",
+      "start": 107.89,
+      "end": 110.05
+    },
+    {
+      "text": "Et concernant les produits finis ?",
+      "start": 110.37,
+      "end": 112.53
+    },
+    {
+      "text": "Nous avons 40 pièces en stock après l'emballage.",
+      "start": 112.85,
+      "end": 115.73
+    },
+    {
+      "text": "Elles attendent en moyenne 25 minutes avant leur expédition vers le client.",
+      "start": 116.05,
+      "end": 120.37
+    },
+    {
+      "text": "Parfait. Pour le mois prochain notre objectif sera de réduire le temps de cycle du soudage",
+      "start": 120.69,
+      "end": 126.45
+    },
+    {
+      "text": "à 55 secondes. Mais pour la cartographie actuelle,",
+      "start": 126.54,
+      "end": 129.42
+    },
+    {
+      "text": "conservons les mesures observées aujourd'hui.",
+      "start": 129.51,
+      "end": 131.31
+    }
+  ],
+  "speaker_segments": [
+    {
+      "text": "Bonjour à tous. Aujourd'hui on va faire",
+      "speaker": "SPEAKER_00",
+      "start": 0.65,
+      "end": 3.17
+    },
+    {
+      "text": "le point sur notre ligne de fabrication",
+      "speaker": "SPEAKER_00",
+      "start": 3.17,
+      "end": 5.69
+    },
+    {
+      "text": "des supports métalliques.",
+      "speaker": "SPEAKER_00",
+      "start": 5.78,
+      "end": 6.86
+    },
+    {
+      "text": "Notre fournisseur principal est Métal Industrie",
+      "speaker": "SPEAKER_00",
+      "start": 7.18,
+      "end": 9.34
+    },
+    {
+      "text": "et notre client est Atlas Équipement.",
+      "speaker": "SPEAKER_00",
+      "start": 9.34,
+      "end": 11.5
+    },
+    {
+      "text": "La demande quotidienne du client",
+      "speaker": "SPEAKER_00",
+      "start": 11.82,
+      "end": 13.62
+    },
+    {
+      "text": "est actuellement de 420 pièces.",
+      "speaker": "SPEAKER_00",
+      "start": 13.62,
+      "end": 15.42
+    },
+    {
+      "text": "Après déduction des pauses,",
+      "speaker": "SPEAKER_00",
+      "start": 15.74,
+      "end": 17.18
+    },
+    {
+      "text": "nous disposons de 420 minutes",
+      "speaker": "SPEAKER_00",
+      "start": 17.18,
+      "end": 18.98
+    },
+    {
+      "text": "de production par jour.",
+      "speaker": "SPEAKER_00",
+      "start": 19.07,
+      "end": 20.51
+    },
+    {
+      "text": "Concernant les flux d'informations, le",
+      "speaker": "SPEAKER_01",
+      "start": 20.83,
+      "end": 22.63
+    },
+    {
+      "text": "client envoie ses commandes chaque matin",
+      "speaker": "SPEAKER_02",
+      "start": 22.63,
+      "end": 24.79
+    },
+    {
+      "text": "au service d'ordonnancement.",
+      "speaker": "SPEAKER_01",
+      "start": 24.88,
+      "end": 25.96
+    },
+    {
+      "text": "L'ordonnancement transmet ensuite le programme",
+      "speaker": "SPEAKER_01",
+      "start": 26.28,
+      "end": 28.08
+    },
+    {
+      "text": "de fabrication à la découpe",
+      "speaker": "SPEAKER_01",
+      "start": 28.08,
+      "end": 29.88
+    },
+    {
+      "text": "et communique les besoins en",
+      "speaker": "SPEAKER_01",
+      "start": 29.97,
+      "end": 31.77
+    },
+    {
+      "text": "matière première au fournisseur chaque semaine.",
+      "speaker": "SPEAKER_01",
+      "start": 31.77,
+      "end": 33.93
+    },
+    {
+      "text": "Très bien. Pour rappel, notre processus",
+      "speaker": "SPEAKER_00",
+      "start": 34.25,
+      "end": 36.41
+    },
+    {
+      "text": "comprend 4 étapes dans l'ordre suivant,",
+      "speaker": "SPEAKER_00",
+      "start": 36.41,
+      "end": 38.57
+    },
+    {
+      "text": "la découpe, le soudage, le",
+      "speaker": "SPEAKER_00",
+      "start": 38.66,
+      "end": 40.46
+    },
+    {
+      "text": "contrôle qualité et finalement l'emballage.",
+      "speaker": "SPEAKER_00",
+      "start": 40.46,
+      "end": 42.26
+    },
+    {
+      "text": "Alors avant la découpe nous",
+      "speaker": "SPEAKER_02",
+      "start": 42.58,
+      "end": 44.38
+    },
+    {
+      "text": "avons un stock de 25 pièces",
+      "speaker": "SPEAKER_02",
+      "start": 44.38,
+      "end": 46.54
+    },
+    {
+      "text": "et une attente moyenne de 10 minutes.",
+      "speaker": "SPEAKER_02",
+      "start": 46.63,
+      "end": 49.15
+    },
+    {
+      "text": "La découpe est assurée par Karim avec un",
+      "speaker": "SPEAKER_02",
+      "start": 49.47,
+      "end": 52.35
+    },
+    {
+      "text": "temps de cycle de 38 secondes par pièce,",
+      "speaker": "SPEAKER_02",
+      "start": 52.35,
+      "end": 55.23
+    },
+    {
+      "text": "dont 31 secondes à valeur ajoutée.",
+      "speaker": "SPEAKER_02",
+      "start": 55.32,
+      "end": 57.48
+    },
+    {
+      "text": "Entre la découpe et le soudage,",
+      "speaker": "SPEAKER_01",
+      "start": 57.8,
+      "end": 59.96
+    },
+    {
+      "text": "nous avons 30 pièces en attente",
+      "speaker": "SPEAKER_01",
+      "start": 59.96,
+      "end": 62.12
+    },
+    {
+      "text": "pendant 18 minutes en moyenne.",
+      "speaker": "SPEAKER_01",
+      "start": 62.21,
+      "end": 64.01
+    },
+    {
+      "text": "Le transfert fonctionne selon le principe Fifo.",
+      "speaker": "SPEAKER_01",
+      "start": 64.33,
+      "end": 66.85
+    },
+    {
+      "text": "Pour le soudage c'est Youssef qui s'en occupe.",
+      "speaker": "SPEAKER_02",
+      "start": 67.17,
+      "end": 70.05
+    },
+    {
+      "text": "Son temps de cycle est de 80 secondes.",
+      "speaker": "SPEAKER_02",
+      "start": 70.37,
+      "end": 73.25
+    },
+    {
+      "text": "Attends je corrige, le dernier",
+      "speaker": "SPEAKER_00",
+      "start": 73.57,
+      "end": 75.37
+    },
+    {
+      "text": "chronométrage indique un temps de cycle",
+      "speaker": "SPEAKER_00",
+      "start": 75.37,
+      "end": 77.53
+    },
+    {
+      "text": "de 74 secondes pour le soudage,",
+      "speaker": "SPEAKER_00",
+      "start": 77.62,
+      "end": 79.78
+    },
+    {
+      "text": "dont 56 secondes à valeur ajoutée.",
+      "speaker": "SPEAKER_02",
+      "start": 79.78,
+      "end": 81.94
+    },
+    {
+      "text": "Effectivement, ensuite les pièces",
+      "speaker": "SPEAKER_02",
+      "start": 82.26,
+      "end": 83.7
+    },
+    {
+      "text": "passent directement au contrôle qualité,",
+      "speaker": "SPEAKER_02",
+      "start": 83.7,
+      "end": 85.5
+    },
+    {
+      "text": "sans stock intermédiaire et sans attente.",
+      "speaker": "SPEAKER_02",
+      "start": 85.59,
+      "end": 87.75
+    },
+    {
+      "text": "Le contrôle qualité est réalisé par Salma.",
+      "speaker": "SPEAKER_02",
+      "start": 88.07,
+      "end": 90.59
+    },
+    {
+      "text": "Son temps de cycle est",
+      "speaker": "SPEAKER_02",
+      "start": 90.91,
+      "end": 92.71
+    },
+    {
+      "text": "de 46 secondes, dont 34 secondes",
+      "speaker": "SPEAKER_02",
+      "start": 92.71,
+      "end": 94.87
+    },
+    {
+      "text": "à valeur ajoutée.",
+      "speaker": "SPEAKER_02",
+      "start": 94.96,
+      "end": 96.04
+    },
+    {
+      "text": "Avant l'emballage on retrouve 12 pièces en",
+      "speaker": "SPEAKER_01",
+      "start": 96.36,
+      "end": 98.88
+    },
+    {
+      "text": "stock avec une attente moyenne de 7 minutes.",
+      "speaker": "SPEAKER_01",
+      "start": 98.88,
+      "end": 101.76
+    },
+    {
+      "text": "L'emballage est assuré par Amine.",
+      "speaker": "SPEAKER_01",
+      "start": 102.08,
+      "end": 103.88
+    },
+    {
+      "text": "Le temps de cycle est",
+      "speaker": "SPEAKER_01",
+      "start": 104.2,
+      "end": 106.0
+    },
+    {
+      "text": "de 32 secondes par unité,",
+      "speaker": "SPEAKER_01",
+      "start": 106.0,
+      "end": 107.8
+    },
+    {
+      "text": "dont 23 secondes à valeur ajoutée.",
+      "speaker": "SPEAKER_01",
+      "start": 107.89,
+      "end": 110.05
+    },
+    {
+      "text": "Et concernant les produits finis ?",
+      "speaker": "SPEAKER_00",
+      "start": 110.37,
+      "end": 112.53
+    },
+    {
+      "text": "Nous avons 40 pièces en stock après l'emballage.",
+      "speaker": "SPEAKER_01",
+      "start": 112.85,
+      "end": 115.73
+    },
+    {
+      "text": "Elles attendent en moyenne 25 minutes",
+      "speaker": "SPEAKER_01",
+      "start": 116.05,
+      "end": 118.21
+    },
+    {
+      "text": "avant leur expédition vers le client.",
+      "speaker": "SPEAKER_01",
+      "start": 118.21,
+      "end": 120.37
+    },
+    {
+      "text": "Parfait. Pour le mois prochain notre objectif sera",
+      "speaker": "SPEAKER_00",
+      "start": 120.69,
+      "end": 123.57
+    },
+    {
+      "text": "de réduire le temps de cycle du soudage",
+      "speaker": "SPEAKER_00",
+      "start": 123.57,
+      "end": 126.45
+    },
+    {
+      "text": "à 55 secondes. Mais pour la cartographie actuelle,",
+      "speaker": "SPEAKER_00",
+      "start": 126.54,
+      "end": 129.42
+    },
+    {
+      "text": "conservons les mesures observées aujourd'hui.",
+      "speaker": "SPEAKER_00",
+      "start": 129.51,
+      "end": 131.31
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+[
+  [
+    "Café",
+    "Le café vert arrive à la pesée, puis on passe à la torréfaction. Ensuite les grains vont au refroidissement, puis à l'ensachage.",
+    [
+      "pesée",
+      "torréfaction",
+      "refroidissement",
+      "ensachage"
+    ],
+    {}
+  ],
+  [
+    "Textile",
+    "A: On parle bien du modèle standard ?|B: Oui, la coupe précède la couture. Après la couture on fait le repassage, ensuite vient le conditionnement.|A: Le client envoie ses commandes à la planification.",
+    [
+      "coupe",
+      "couture",
+      "repassage",
+      "conditionnement"
+    ],
+    {
+      "flux": "client>pilotage",
+      "pilotage": "planification"
+    }
+  ],
+  [
+    "Savon",
+    "On commence par le mélange puis vient le moulage. Ensuite les savons passent au séchage puis à la découpe. Pour le second produit on saute le séchage et on fait du marquage.",
+    [
+      "mélange",
+      "moulage",
+      "séchage",
+      "découpe"
+    ],
+    {
+      "branche": true
+    }
+  ],
+  [
+    "Pompes",
+    "A: La pompe entre au diagnostic. Ensuite elle passe au démontage puis au nettoyage.|B: Après ça, remontage puis essai final. Le client transmet la commande au service commercial. Le service commercial transmet les ordres à l'ordonnancement.",
+    [
+      "diagnostic",
+      "démontage",
+      "nettoyage",
+      "remontage",
+      "essai final"
+    ],
+    {
+      "flux": "client>relais",
+      "flux2": "relais>pilotage",
+      "relais": "service commercial",
+      "pilotage": "ordonnancement"
+    }
+  ],
+  [
+    "Verre",
+    "Le client est Vitrabel. La demande est de 360 pièces par jour. Le temps disponible est de 420 minutes par jour. Les étapes sont découpe puis polissage. La découpe a un cycle de 26 secondes. Le polissage a un cycle de 54 secondes.",
+    [
+      "découpe",
+      "polissage"
+    ],
+    {
+      "client": "Vitrabel",
+      "demande_par_jour": 360,
+      "minutes_disponibles_par_jour": 420,
+      "0.cycle_s": 26,
+      "1.cycle_s": 54
+    }
+  ],
+  [
+    "Bois",
+    "A: Au rabotage, le cycle dure 38 secondes.|B: Non, je corrige, le temps de cycle du rabotage est de 43 secondes. Avant le perçage il y a 64 pièces en stock.|A: Au perçage, le cycle dure 27 secondes. On vise 20 secondes l'an prochain.",
+    [
+      "rabotage",
+      "perçage"
+    ],
+    {
+      "0.cycle_s": 43,
+      "1.stock_avant": 64,
+      "1.cycle_s": 27
+    }
+  ],
+  [
+    "Biscuit",
+    "Le pétrissage dure 2 minutes par lot. Ensuite on passe au façonnage, puis à la cuisson. Le temps de cycle du façonnage est de 18 secondes par pièce. Il reste 240 pièces devant la cuisson. Le cycle de cuisson est de 3 minutes par pièce.",
+    [
+      "pétrissage",
+      "façonnage",
+      "cuisson"
+    ],
+    {
+      "1.cycle_s": 18,
+      "2.stock_avant": 240,
+      "2.cycle_s": 180,
+      "0.cycle_s": null
+    }
+  ],
+  [
+    "Carton",
+    "Les étapes sont impression puis pliage puis collage. À l'impression, le cycle dure 32 secondes. La file FIFO avant le pliage contient 45 pièces sur 150 places. Au pliage le cycle dure 19 secondes. Aucun stock avant le collage. Au collage le cycle dure 24 secondes.",
+    [
+      "impression",
+      "pliage",
+      "collage"
+    ],
+    {
+      "0.cycle_s": 32,
+      "1.stock_avant": 45,
+      "1.transfert": "FIFO",
+      "1.cycle_s": 19,
+      "2.stock_avant": 0,
+      "2.cycle_s": 24
+    }
+  ],
+  [
+    "Câbles",
+    "A: On fabrique pour Novacâble, notre client. Le fournisseur est Cuivral. On commence au tréfilage, puis vient le gainage, ensuite le bobinage.|B: Le cycle du tréfilage est de quarante secondes. Le gainage prend cinquante secondes par unité. Pour le bobinage je n'ai pas de mesure.",
+    [
+      "tréfilage",
+      "gainage",
+      "bobinage"
+    ],
+    {
+      "client": "Novacâble",
+      "fournisseur": "Cuivral",
+      "0.cycle_s": 40,
+      "1.cycle_s": 50,
+      "2.cycle_s": null
+    }
+  ],
+  [
+    "Atelier",
+    "A: Avant de finir, pour l'emballage on est à 29 secondes de cycle.|B: Revenons au début. Le parcours normal est soudure puis contrôle puis emballage. Le cycle de la soudure est de 68 secondes. Le contrôle a un temps de cycle de 21 secondes. Le stock de produits finis atteint 580 pièces.",
+    [
+      "soudure",
+      "contrôle",
+      "emballage"
+    ],
+    {
+      "0.cycle_s": 68,
+      "1.cycle_s": 21,
+      "2.cycle_s": 29,
+      "stock": 580
+    }
+  ]
+]

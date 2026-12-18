@@ -43,14 +43,15 @@
   let zoom = 1, timer = 0;
   const jobId = location.pathname.match(/^\/carte\/([a-f0-9]{32})$/)?.[1];
   let editable = true, revision = 0;
-  let review = {issues: [], evidence: []}, reviewAudio = null;
+  let review = {issues: [], evidence: []}, reviewAudio = null, corrections = [];
   function showReview() {
     if (!jobId || !editable) return;
     $("#review-panel").hidden = false;
-    Verification.render($("#review-items"), review, p, {audio: reviewAudio, notice: annonce,
+    Verification.render($("#review-items"), review, p, {audio: reviewAudio, notice: annonce, corrections,
       changed: () => { signaler(); rafraichir(); }});
   }
   const sourceLabels = {
+    nom: "Opération", relais: "Service intermédiaire",
     cycle_s: "Cycle", va_s: "Valeur ajoutée", stock_avant: "Stock avant", attente_avant_min: "Attente avant",
     acteur: "Responsable", transfert: "Transfert", fournisseur: "Fournisseur", client: "Client", pilotage: "Pilotage",
     demande_par_jour: "Demande quotidienne", minutes_disponibles_par_jour: "Temps disponible",
@@ -59,7 +60,9 @@
   const plural = (n, un, plusieurs) => n + " " + (n === 1 ? un : plusieurs);
   function updateSummary() {
     if (!jobId || !editable) return;
-    const steps = p.etapes.map(e => e.nom).filter(Boolean).join(" → ");
+    const steps = p.liaisons
+      ? plural(p.etapes.length, "étape", "étapes") + " · " + plural(p.liaisons.length,"liaison physique","liaisons physiques")
+      : p.etapes.map(e => e.nom).filter(Boolean).join(" → ");
     const approximate = p.flux_information.filter(f => f.libelle.startsWith("Approximatif")).length;
     const pending = Verification.pending(review, p).length;
     $("#analysis-summary-text").textContent = [steps || "Aucune étape renseignée",
@@ -119,6 +122,7 @@
       const result = await Api.post("/api/jobs/" + jobId, {revision, approved, project:p, decisions});
       revision = result.revision;
       review = result.verification || review;
+      corrections = result.corrections || [];
       showReview();
       modifie = false;
       return true;
@@ -162,6 +166,13 @@
     $("#state").classList.toggle("ok", valide);
     $("[data-action=valider]").disabled = valide;
     const i = Modele.indicateurs(p), stats = $("#stats");
+    const lean = $("#lean-results");
+    lean.replaceChildren(el("small", {class:"hint"}, valide ? "Carte validée" : "Calcul provisoire sur les mesures renseignées"));
+    for (const item of Modele.analyse(p)) {
+      const line=el("div",{class:item.alerte ? "lean-line alert" : "lean-line"});
+      line.append(el("strong",{},item.titre),el("span",{},item.texte));
+      lean.append(line);
+    }
     stats.replaceChildren();
     const liste = [
       ["time", "Temps de traversée", Modele.duree(i.traversee), "Cycles + attentes déclarées"],
@@ -221,6 +232,7 @@
       const value = options.number ? (input.value === "" ? null : input.valueAsNumber) : input.value;
       if (cible[cle] === value) return;
       cible[cle] = value; signaler(); entete();
+      if (cle === "type") afficher('[data-key="type"]');
       if (cle === "nom" && onglet === "etapes") {
         const current = editeur.querySelector(".step-list [aria-current=true] .step-name");
         if (current) current.textContent = value || "Étape à nommer";
@@ -233,7 +245,24 @@
       }
     });
     wrap.append(input); parent.append(wrap);
-    if (jobId && editable && sourceLabels[cle]) {
+    if (editable && jobId && sourceLabels[cle] && (cle!=="nom" || cible.id)) {
+      const same=t=>t.scope===(cible===p?"projet":cible===p.sortie?"sortie":"etape") && (t.id||null)===(cible.id||null) && t.champ===cle;
+      const tag=el("small",{class:"proof-state"});
+      function status() {
+        const val=cible[cle];
+        const choice=review.issues?.find(i=>same(i.target));
+        const sources=review.evidence?.filter(x=>same(x.target)).flatMap(x=>x.sources)||[];
+        const exact=sources.some(s=>s.value===val && s.status==="actuel" && s.quote);
+        const empty=val==null || val==="" || val==="Transfert";
+        const confirmed=choice?.status==="resolved" && choice.confirmed_value===val;
+        const retained=review.retained?.some(t=>same(t) && t.value===val);
+        tag.textContent=confirmed?"Vérifié":choice?.kind==="conflict" && empty?"Contradiction":empty?"Non renseigné":retained?"Correction conservée":exact?"Source identifiée":sources.length?"À vérifier":"Saisie sans citation";
+        tag.dataset.level=confirmed||exact&&!retained?"ok":empty?"missing":"check";
+      }
+      wrap.append(tag); status();
+      input.addEventListener(options.choices?"change":"input",status);
+    }
+    if (jobId && editable && sourceLabels[cle] && (cle !== "nom" || cible !== p)) {
       const type = cible === p ? "projet" : cible === p.sortie ? "sortie" : cible.id ? "etape" : "";
       if (type) {
         const source = el("button", {type: "button", class: "source-link", "aria-label": "Justificatif · " + label}, "Justificatif");
@@ -325,8 +354,15 @@
     head.append(el("h3", {}, "Étape " + (i + 1)), actions); form.append(head);
     const infos = champs(form, "two");
     champ(infos, e, "nom", "Nom de l’étape"); champ(infos, e, "acteur", "Acteur responsable");
-    const durations = champs(form, "two"); durations.style.marginTop = "13px";
-    champ(durations, e, "cycle_s", "Temps de cycle (s / unité)", num); champ(durations, e, "va_s", "Dont valeur ajoutée (s / unité)", num);
+    champ(infos,e,"type","Nature",{choices:[["","Opération"],["stockage","Stockage"]]});
+    champ(infos,e,"capacite","Capacité du stock amont (unités)",num);
+    if (e.type !== "stockage" || e.cycle_s != null || e.va_s != null) {
+      const durations = champs(form, "two"); durations.style.marginTop = "13px";
+      champ(durations, e, "cycle_s", "Temps de cycle (s / unité)", num); champ(durations, e, "va_s", "Dont valeur ajoutée (s / unité)", num);
+    }
+    if (e.type === "stockage") {
+      form.append(el("p", {class:"hint"}, "Les temps de cycle et de valeur ajoutée sont exclus des calculs pour un stockage."));
+    }
     const entree = section(form, "Avant cette étape"); entree.style.marginTop = "21px";
     const box = champs(entree);
     champ(box, e, "attente_avant_min", "Attente (min)", num); champ(box, e, "stock_avant", "Stock (unités)", num); champ(box, e, "transfert", "Mode de transfert", transferts);
@@ -336,15 +372,17 @@
     const general = champs(section(editeur, "Identification du projet"), "two");
     champ(general, p, "nom", "Nom du projet"); champ(general, p, "pilotage", "Pilotage / planification");
     champ(general, p, "fournisseur", "Fournisseur"); champ(general, p, "client", "Client");
+    champ(general, p, "relais", "Service intermédiaire");
     const rythme = champs(section(editeur, "Rythme de la demande"), "two");
     champ(rythme, p, "minutes_disponibles_par_jour", "Temps net disponible (min / jour)", num); champ(rythme, p, "demande_par_jour", "Demande client (unités / jour)", num);
+    champ(rythme,p,"takt_declare_s","Takt annoncé (s / unité)",num);
     const out = champs(section(editeur, "Après la dernière étape"));
     champ(out, p.sortie, "attente_min", "Attente avant livraison (min)", num); champ(out, p.sortie, "stock", "Stock de sortie (unités)", num); champ(out, p.sortie, "transfert", "Mode de transfert", transferts);
   }
   function editerFlux() {
     const head = el("div", {class: "editor-head"});
     head.append(el("h3", {}, "Flux d’information"), button("Ajouter un flux", "ajouter-flux", "bordered", "plus")); editeur.append(head);
-    const noms = {fournisseur: "Fournisseur", pilotage: "Pilotage", client: "Client"};
+    const noms = {fournisseur: "Fournisseur", pilotage: "Pilotage", relais: "Service intermédiaire", client: "Client"};
     const options = [["", "Choisir…"], ...Modele.acteurs.filter(k => p[k].trim()).map(k => [k, noms[k] + " · " + p[k]]), ...p.etapes.map((e, i) => [e.id, (i + 1) + " · " + (e.nom || "Étape à nommer")])];
     p.flux_information.forEach((f, i) => {
       const row = el("div", {class: "flow-row", "data-row": i});
@@ -360,9 +398,39 @@
     if (!p.flux_information.length) editeur.append(el("p", {class: "empty"}, "Aucun flux d’information renseigné."));
     editeur.append(el("p", {class: "hint"}, "Les étapes et les acteurs nommés dans « Projet et sortie » peuvent émettre ou recevoir un flux."));
   }
+  function editerLiaisons() {
+    const custom=Array.isArray(p.liaisons);
+    const header=el("div",{class:"editor-head"});
+    const toggle=el("button",{type:"button",class:"bordered"},custom?"Revenir au parcours linéaire":"Modifier les liaisons");
+    header.append(el("h3",{},custom?"Parcours personnalisé":"Parcours linéaire"),toggle);
+    editeur.append(header,el("p",{class:"hint"},custom?
+      "Les flèches suivent les liaisons définies ici. Déplacer une étape change sa position à l’écran. Les temps cumulés sont suspendus.":
+      "Les flèches suivent l’ordre des étapes. Les liaisons personnalisées permettent les retours, les branches et les parcours parallèles."));
+    toggle.onclick=async()=>{
+      if(custom){
+        if(!await confirmer("Rétablir l’ordre des étapes ?","Les liaisons personnalisées seront retirées.","Rétablir"))return;
+        delete p.liaisons;
+      }else p.liaisons=p.etapes.slice(1).map((s,i)=>({de:p.etapes[i].id,vers:s.id,libelle:""}));
+      signaler(); rafraichir();
+    };
+    if(!custom)return;
+    const options=[["","Choisir…"],...p.etapes.map((s,i)=>[s.id,(i+1)+" · "+s.nom])];
+    p.liaisons.forEach((f,i)=>{
+      const row=el("div",{class:"flow-row"});
+      row.append(el("strong",{class:"flow-id"},"L"+(i+1)));
+      champ(row,f,"de","Origine",{choices:options}); champ(row,f,"vers","Destination",{choices:options});
+      champ(row,f,"libelle","Condition ou motif");
+      const remove=iconButton("Retirer la liaison "+(i+1),"retirer-liaison","trash");
+      remove.onclick=()=>{p.liaisons.splice(i,1); signaler(); rafraichir();};
+      row.append(remove); editeur.append(row);
+    });
+    const add=el("button",{type:"button",class:"bordered"},"+ Ajouter une liaison");
+    add.onclick=()=>{p.liaisons.push({de:"",vers:"",libelle:""}); signaler(); rafraichir();};
+    editeur.append(add);
+  }
   function editer(focusKey) {
     editeur.replaceChildren();
-    ({etapes: editerEtapes, projet: editerProjet, flux: editerFlux})[onglet]();
+    ({etapes: editerEtapes, projet: editerProjet, flux: editerFlux, liaisons:editerLiaisons})[onglet]();
     if (focusKey) editeur.querySelector(focusKey)?.focus();
   }
   function confirmer(titre, phrase, ok) {
@@ -490,6 +558,7 @@
         const nb = p.flux_information.filter(f => f.de === selection || f.vers === selection).length;
         if (!await confirmer("Supprimer cette étape ?", (p.etapes[i].nom || "L’étape") + " sera supprimée" + (nb ? " ainsi que " + nb + " flux d’information associé(s)" : "") + ".", "Supprimer")) return;
         p.flux_information = p.flux_information.filter(f => f.de !== selection && f.vers !== selection);
+        if(p.liaisons) p.liaisons=p.liaisons.filter(f=>f.de!==selection && f.vers!==selection);
         p.etapes.splice(i, 1); selection = p.etapes[Math.min(i, p.etapes.length - 1)]?.id || ""; signaler(); rafraichir(); break;
       }
       case "ajouter-flux":
@@ -525,7 +594,59 @@
     if (editable && g && ["Enter", " "].includes(e.key)) { e.preventDefault(); if (jobId) showSources(g.dataset.type, g.dataset.id); else ouvrirEditeur(g.dataset.type, g.dataset.id); }
   });
   window.addEventListener("beforeprint", preparerImpression);
-  window.addEventListener("beforeunload", event => { if (modifie) { event.preventDefault(); event.returnValue = ""; } });
+  let transcriptDirty=false;
+  window.addEventListener("beforeunload", event => { if (modifie || transcriptDirty) { event.preventDefault(); event.returnValue = ""; } });
+  function transcriptionEditor() {
+    const edit=$("#edit-text"), cancel=$("#cancel-text"), run=$("#extract-text"), rows=$("#text-lines"), state=$("#text-state");
+    const endpoint="/api/jobs/"+jobId+"/transcript";
+    function mode(active){
+      edit.hidden=$("#transcript").hidden=active;
+      cancel.hidden=run.hidden=rows.hidden=!active;
+    }
+    function status(message){state.hidden=false;state.textContent=message;}
+    edit.onclick=async()=>{
+      edit.disabled=true;
+      try{
+        const segments=await Api.request(endpoint);
+        rows.replaceChildren();
+        for(const segment of segments) {
+          const label=el("label",{class:"revision-line"},Number(segment.start||0).toFixed(1)+" s · "+(segment.speaker||"Intervenant"));
+          const field=el("textarea",{rows:2,maxlength:16000});
+          field.value=segment.text;
+          field.oninput=()=>{transcriptDirty=true;};
+          label.append(field); rows.append(label);
+        }
+        mode(true);
+        status("Nouvelle extraction à partir du texte corrigé. La carte originale reste disponible. Les corrections enregistrées sont reprises si le poste est identifiable.");
+      }catch(e){status(e.message);}
+      finally{edit.disabled=false;}
+    };
+    cancel.onclick=()=>{mode(false);rows.replaceChildren();state.hidden=true;transcriptDirty=false;};
+    run.onclick=async()=>{
+      if(modifie){status("Enregistrer les modifications de la carte avant de relancer l’extraction.");return;}
+      const texts=[...rows.querySelectorAll("textarea")].map(f=>f.value);
+      run.disabled=cancel.disabled=rows.inert=true;
+      try{
+        const copy=await Api.post(endpoint,{texts,revision});
+        transcriptDirty=false; mode(false); edit.hidden=true;
+        const update=async()=>{
+          try{
+            const result=await Api.request("/api/jobs/"+copy.id);
+            if(["valide","brouillon"].includes(result.state)){
+              status("Nouvelle extraction disponible · ");
+              state.append(el("a",{href:"/carte/"+copy.id},"Ouvrir le brouillon"));
+              edit.hidden=false;
+            }else if(result.state==="erreur"){
+              status("Analyse interrompue. La copie peut être relancée depuis les cartographies.");
+              edit.hidden=false;
+            }else{status(result.progress_label+" · "+result.progress+" %");setTimeout(update,2500);}
+          }catch(e){status(e.message);edit.hidden=false;}
+        };
+        update();
+      }catch(e){status(e.message);}
+      finally{run.disabled=cancel.disabled=rows.inert=false;}
+    };
+  }
   new ResizeObserver(taille).observe($("#map-scroll"));
   async function mountWorkspace() {
     const [response, user] = await Promise.all([fetch("/"), Api.request("/api/me")]);
@@ -569,6 +690,7 @@
       editable = job.editable; revision = job.revision;
       if (editable) $(".page").classList.add('review-layout');
       review = job.verification || {issues: [], evidence: []};
+      corrections = job.corrections || [];
       remplacer(Modele.charger(job.project), job.state === "valide" ? "carte" : "donnees");
       valide = job.state === "valide";
       $("#store-draft").hidden = !editable;
@@ -576,6 +698,7 @@
         if (await persist(false)) { valide = false; entete(); annonce("Brouillon enregistré."); }
       };
       $("#transcript").textContent = job.transcript;
+      if(editable) transcriptionEditor();
       if (job.audio_url && editable) {
         reviewAudio = $("#review-audio"); reviewAudio.src = job.audio_url; reviewAudio.hidden = false;
       }

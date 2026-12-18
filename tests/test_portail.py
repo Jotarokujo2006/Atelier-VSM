@@ -31,6 +31,102 @@ class PortalTest(unittest.TestCase):
         _, _, saved = self.request("GET", url, cookie=admin)
         self.assertEqual(saved["project"]["nom"], "Carte corrigée")
 
+    def test_local_selection_overrides_groq_and_api_environment(self):
+        admin = self.login("admin")
+        url = "/api/jobs?name=local.wav&engine="
+        with patch.object(serveur, "GROQ_KEY", "fake-key"), patch.dict(os.environ, VSM_EXTRACTION_ENGINE="api"), \
+                patch("serveur.extract_meeting") as remote, patch("serveur.extract_qwen", return_value=({"etapes":[]}, [])) as local:
+            self.assertEqual(self.request("POST", url+"inconnu", b"audio", admin)[0], 400)
+            self.assertEqual(self.request("POST", url+"qwen", b"audio", admin)[0], 201)
+            serveur.process_one(lambda *args: {"segments":[{"text":"Bonjour.", "start":0}]})
+            remote.assert_not_called()
+            local.assert_called_once()
+            self.assertEqual(local.call_args.args[1], "qwen3:4b-instruct")
+            self.assertEqual(self.request("GET", "/api/jobs", cookie=admin)[2][0]["model_used"], "Qwen")
+
+    def test_groq_failure_reuses_same_transcript_and_reports_fallback(self):
+        admin = self.login("admin")
+        with patch.object(serveur, "GROQ_KEY", "fake-key"), patch.object(serveur, "GROQ_OFFLINE", False), \
+                patch("extraction_globale.build_opener") as make, patch("serveur.extract_qwen", return_value=({"etapes":[]}, [])) as local:
+            make.return_value.open.side_effect = ConnectionResetError()
+            _, _, job = self.request("POST", "/api/jobs?engine=groq&name=meeting.wav&allow_guesses=1", b"audio", admin)
+            with patch("serveur.transcribe", return_value={"segments":[{"text":"Bonjour.", "start":0}]}) as audio:
+                serveur.process_one(audio)
+                audio.assert_called_once()
+            make.return_value.open.assert_called_once()
+            local.assert_called_once()
+            self.assertTrue(local.call_args.kwargs["allow_guesses"])
+            self.assertEqual(local.call_args.args[0]["segments"][0]["text"], "Bonjour.")
+            status = self.request("GET", "/api/jobs", cookie=admin)[2][0]
+            self.assertEqual(status["state"], "brouillon")
+            self.assertIn("Qwen", status["model_used"])
+            result = self.request("GET", "/api/jobs/"+job["id"], cookie=admin)[2]
+            self.assertIn("Qwen", result["notes"][0])
+            self.assertTrue(self.request("GET", "/api/me", cookie=admin)[2]["groq_offline"])
+
+    def test_offline_start_without_prompt_or_with_configured_key(self):
+        with patch.object(serveur, "GROQ_OFFLINE", False), patch.dict(os.environ, GROQ_API_KEY=""), \
+                patch("serveur.socket.create_connection", side_effect=OSError()), patch("serveur.getpass.getpass") as prompt:
+            self.assertIsNone(serveur.connect_groq())
+            prompt.assert_not_called()
+            self.assertTrue(serveur.GROQ_OFFLINE)
+            with patch.dict(os.environ, GROQ_API_KEY="mock-key"), patch("serveur.request_meeting", side_effect=serveur.GroqConnectionError()):
+                self.assertEqual(serveur.connect_groq(), "mock-key")
+                self.assertTrue(serveur.GROQ_OFFLINE)
+
+    def test_groq_auth_error_is_not_a_network_outage(self):
+        from extraction_globale import GroqError
+        with patch.object(serveur, "GROQ_KEY", "mock-key"), patch("serveur.extract_qwen") as local, \
+                patch("serveur.extract_meeting", side_effect=GroqError(401, "Clé refusée")):
+            with self.assertRaisesRegex(GroqError, "401"):
+                serveur.extract_job({}, {"engine":"groq"}, serveur.DATA, "job")
+            local.assert_not_called()
+
+    def test_groq_upload_reaches_draft_without_leaking_key(self):
+        admin = self.login("admin")
+        sentence = "Le montage a un cycle de 35 secondes."
+        fact = dict(champ="cycle_s", valeur=35, etape="montage", unite="secondes",
+                    statut="actuel", sources=[1], preuve=sentence)
+        message = {"content": json.dumps({"faits": [fact]})}
+        response = {"choices": [{"message": message, "finish_reason": "stop"}]}
+        url = "/api/jobs?name=private.wav"
+        self.assertEqual(self.request("POST", url+"&engine=groq", b"audio", admin)[0], 409)
+        with patch.object(serveur, "GROQ_KEY", "fake-server-key"), patch("extraction_globale.build_opener") as make:
+            me = self.request("GET", "/api/me", cookie=admin)[2]
+            self.assertTrue(me["groq"])
+            self.assertNotIn("fake-server-key", str(me))
+            self.assertEqual(self.request("POST", url, b"audio", admin)[0], 409)
+            status, _, job = self.request("POST", url+"&engine=groq", b"audio", admin)
+            self.assertEqual(status, 201)
+            make.return_value.open.return_value = io.BytesIO(json.dumps(response).encode())
+            with patch.dict(os.environ, VSM_API_URL="https://example.invalid"):
+                serveur.process_one(lambda *args: {"segments": [{"text": sentence, "start": 0, "end": 2}]})
+            req = make.return_value.open.call_args.args[0]
+            self.assertEqual(req.full_url, "https://api.groq.com/openai/v1/chat/completions")
+            self.assertEqual(req.get_header("Authorization"), "Bearer fake-server-key")
+            self.assertNotIn(b"private.wav", req.data)
+            self.assertNotIn(b"fake-server-key", req.data)
+            draft = self.request("GET", "/api/jobs/"+job["id"], cookie=admin)[2]
+            self.assertEqual(draft["state"], "brouillon")
+            self.assertEqual(draft["project"]["etapes"][0]["cycle_s"], 35)
+            for path in serveur.DATA.rglob("*"):
+                if path.is_file():
+                    self.assertNotIn(b"fake-server-key", path.read_bytes())
+
+    def test_groq_mode_never_sends_preexisting_local_jobs(self):
+        admin = self.login("admin")
+        self.request("POST", "/api/jobs?name=local.wav", b"audio", admin)
+        with patch.object(serveur, "GROQ_KEY", "fake-server-key"), patch("serveur.extract_meeting") as remote:
+            serveur.process_one(lambda *args: {"segments": [{"text": "Bonjour.", "start": 0, "end": 2}]})
+            remote.assert_not_called()
+
+    def test_groq_startup_checks_access_on_synthetic_data(self):
+        with patch.dict(os.environ, GROQ_API_KEY=" mock-key "), patch("serveur.request_meeting") as check:
+            self.assertEqual(serveur.connect_groq(), "mock-key")
+            check.assert_called_once()
+            self.assertEqual(check.call_args.kwargs["groq_key"], "mock-key")
+            self.assertEqual(len(check.call_args.args[0]), 1)
+
     def test_transcribe_reads_output_for_the_actual_audio_filename(self):
         folder = serveur.DATA / "external-audio"
         folder.mkdir()
@@ -158,6 +254,7 @@ class PortalTest(unittest.TestCase):
         self.assertFalse(published["editable"])
         self.assertFalse(published["transcript"])
         self.assertEqual(published['verification'], {})
+        self.assertEqual(published['corrections'], [])
         self.assertEqual(self.request('GET', url + '/audio', cookie=colleague)[0], 403)
         self.assertEqual(self.request("POST",url,update,colleague)[0],403)
         serveur.create_user("r1", self.password, "lecteur")
@@ -183,6 +280,41 @@ class PortalTest(unittest.TestCase):
         self.assertEqual(draft["project"]["etapes"],[])
         self.assertIn("Bonjour",draft["transcript"])
         self.assertTrue(draft["notes"])
+
+    def test_corrected_transcript_is_private_and_creates_distinct_draft(self):
+        admin = self.login("admin")
+        serveur.create_user("reader", self.password, "lecteur")
+        reader = self.login("reader")
+        _, _, job = self.request("POST","/api/jobs?name=audio.wav",b"recording",admin)
+        url="/api/jobs/"+job["id"]
+        row={"text":"Le montage dure 30 secondes.","start":1.5,"end":6,"speaker":"SPEAKER_00"}
+        def fake_extract(t, diagnostics, **kw):
+            from extraction_structuree import empty_project
+            p=empty_project(t)
+            p["etapes"]=[dict(id="m",nom="Montage",acteur="",stock_avant=None,attente_avant_min=None,
+                              transfert="Transfert",cycle_s=int(t["segments"][0]["text"].split()[3]),va_s=None)]
+            diagnostics.write_text(json.dumps({"project":p}),encoding="utf8")
+            return p,[]
+        with patch("serveur.extract",side_effect=fake_extract):
+            serveur.process_one(lambda *a: {"segments":[row],"speaker_segments":[row]})
+            saved=self.request("GET",url,cookie=admin)[2]
+            saved["project"]["etapes"][0]["acteur"]="Fatima"
+            self.assertEqual(self.request("POST",url,{"project":saved["project"],"approved":False,"revision":0},admin)[0],200)
+            log=self.request("GET",url,cookie=admin)[2]["corrections"]
+            self.assertEqual(log[0]["changes"][0]["after"], "Fatima")
+            self.assertNotEqual(self.request("GET",url+"/transcript",cookie=reader)[0],200)
+            self.assertEqual(self.request("GET",url+"/transcript",cookie=admin)[2][0]["start"],1.5)
+            changes={"texts":["Le montage dure 48 secondes."],"revision":1}
+            self.assertEqual(self.request("POST",url+"/transcript",dict(changes,revision=0),admin)[0],409)
+            code,_,copy=self.request("POST",url+"/transcript",changes,admin)
+            self.assertEqual(code,201)
+            serveur.process_one(lambda *a: self.fail("Audio was decoded twice"))
+            second=self.request("GET","/api/jobs/"+copy["id"],cookie=admin)[2]
+            self.assertEqual(second["project"]["etapes"][0]["cycle_s"],48)
+            self.assertEqual(second["project"]["etapes"][0]["acteur"],"Fatima")
+            self.assertIn("30 secondes",self.request("GET",url,cookie=admin)[2]["transcript"])
+            with serveur.database() as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM corrections").fetchone()[0],1)
 
     def test_extraction_failure_preserves_recording_and_transcript_for_retry(self):
         admin = self.login("admin")

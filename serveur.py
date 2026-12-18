@@ -9,6 +9,7 @@ import os
 import re
 import secrets
 import shutil
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -24,8 +25,11 @@ from urllib.parse import parse_qs, urlsplit
 from wsgiref.simple_server import make_server
 
 from extraction_vsm import extract, release_gpu
+from extraction_globale import GROQ_MODEL, GroqConnectionError, clean_groq_key, request_meeting, extract as extract_meeting
+from extraction_structuree import extract as extract_qwen
 from verification_vsm import build_review, apply_decisions
 from progression import follow_audio_log
+from revisions_vsm import changes, retain_edits
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("VSM_DATA", ROOT / "instance")).resolve()
@@ -36,6 +40,9 @@ FORMATS = {".wav", ".mpeg", ".mp3", ".m4a", ".ogg", ".flac", ".webm", ".aac", ".
 ASSETS = {"portail.css", "portail.js", "atelier.css", "atelier.js", "modele.js", "carte.js", "verification.js"}
 UPLOAD_LIMIT = 200 * 1024 * 1024
 wake = threading.Event()
+GROQ_KEY = None
+GROQ_OFFLINE = False
+QWEN_MODEL = "qwen3:4b-instruct"
 
 
 class Problem(Exception):
@@ -73,6 +80,9 @@ def initialize():
         if 'verification' not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
             db.execute("ALTER TABLE jobs ADD COLUMN verification TEXT NOT NULL DEFAULT '{}'")
         db.execute("CREATE TABLE IF NOT EXISTS preferences(user_id INTEGER PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL)")
+        db.execute("""CREATE TABLE IF NOT EXISTS corrections(
+            job_id TEXT REFERENCES jobs(id) ON DELETE CASCADE, revision INTEGER, at INTEGER,
+            user_id INTEGER REFERENCES users(id), changes TEXT, PRIMARY KEY(job_id,revision))""")
         for column, definition in [('title', "TEXT NOT NULL DEFAULT ''"), ('options', "TEXT NOT NULL DEFAULT '{}'")]:
             if column not in {row['name'] for row in db.execute('PRAGMA table_info(jobs)')}:
                 db.execute(f'ALTER TABLE jobs ADD COLUMN {column} {definition}')
@@ -244,6 +254,13 @@ def upload(environ, user):
         quality = options['quality']
     speakers = params.get('speakers', [options['speakers']])[0]
     options = validate_preferences({**options, 'speakers': speakers, 'quality': quality})
+    engine = params.get("engine", [""])[0]
+    if engine not in ("", "groq", "qwen"):
+        raise Problem(400, "Modèle d'extraction inconnu.")
+    if (not engine and GROQ_KEY) or (engine == "groq" and not GROQ_KEY):
+        raise Problem(409, "Le moteur d'analyse a changé. Actualiser la page avant l'envoi.")
+    if engine:
+        options["engine"] = engine
     if params.get('allow_guesses', ['0'])[0] == '1':
         options['allow_guesses'] = True
     title = params.get('title', [''])[0].strip()
@@ -292,6 +309,8 @@ def transcribe(job, source, work):
     if options.get('repair_gaps') is False:
         command.append('--no-repair-gaps')
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    for key in ("GROQ_API_KEY", "VSM_API_KEY"):
+        env.pop(key, None)
     stop = threading.Event()
     monitor = None
     if 'id' in job.keys():
@@ -319,6 +338,108 @@ def transcribe(job, source, work):
     return json.loads((work / (source.stem + ".json")).read_text(encoding="utf-8"))
 
 
+def recent_corrections(job_id):
+    with database() as db:
+        rows = db.execute("SELECT revision, at, changes FROM corrections WHERE job_id=? ORDER BY revision DESC LIMIT 10",
+                          (job_id,)).fetchall()
+    return [dict(revision=r["revision"], at=r["at"], changes=json.loads(r["changes"])) for r in rows]
+
+
+def corrected_copy(job, data):
+    if job["state"] not in ("valide","brouillon") or not job["project"] or data.get("revision") != job["revision"]:
+        raise Problem(409,"La version a changé. Recharger la carte.")
+    folder = DATA / job["id"]
+    original = folder / "transcript.json"
+    if not original.exists():
+        raise Problem(404,"Transcription originale indisponible.")
+    transcript = json.loads(original.read_text(encoding="utf-8"))
+    rows = transcript.get("speaker_segments") or transcript.get("segments") or []
+    texts = data.get("texts")
+    if (not rows or not isinstance(texts,list) or len(texts)!=len(rows)
+            or any(not isinstance(s,str) or len(s)>16000 for s in texts) or not any(s.strip() for s in texts)):
+        raise Problem(400,"Transcription vide ou segments invalides.")
+    edits = [dict(r,text=s.strip(),words=[]) for r,s in zip(rows,texts) if s.strip()]
+    # Never let the original ASR stream take precedence over user edits.
+    transcript = {"segments":edits,"speaker_segments":edits,"source_file":job["name"]}
+    new_id = uuid.uuid4().hex
+    dest = DATA / new_id
+    dest.mkdir()
+    try:
+        audio = folder / ("source"+Path(job["name"]).suffix.lower())
+        if audio.exists():
+            shutil.copyfile(audio,dest/audio.name)
+        diagnostic = folder/"extraction.json"
+        initial = json.loads(diagnostic.read_text(encoding="utf8")).get("project") if diagnostic.exists() else {}
+        previous = dict(project=json.loads(job["project"]),initial=initial,verification=json.loads(job["verification"]),
+                        approved=job["state"]=="valide",source=job["id"])
+        for name, value in [("transcript",transcript),("previous",previous)]:
+            (dest/(name+".json")).write_text(json.dumps(value,ensure_ascii=False),encoding="utf8")
+        options = json.loads(job["options"])
+        options.pop("model_used", None)
+        options["vocabulary"] = preferences(job["owner"]).get("vocabulary","")
+        title = (job["title"] or Path(job["name"]).stem)[:140]+" · révision"
+        with database() as db:
+            db.execute("INSERT INTO jobs(id,owner,name,quality,state,created,title,options) VALUES (?,?,?,?,?,?,?,?)",
+                       (new_id,job["owner"],job["name"],job["quality"],"attente",int(time.time()),title,json.dumps(options)))
+    except Exception:
+        shutil.rmtree(dest,ignore_errors=True)
+        raise
+    wake.set()
+    return json_response({"id":new_id},201)
+
+
+def extract_job(transcript, options, folder, job_id):
+    global GROQ_OFFLINE
+    requested = options.get("engine")
+    diagnostic = folder / "extraction.json"
+    fallback = ""
+    label = ""
+
+    def progress(fraction, message):
+        prefix = f"{label} · " if label else ""
+        set_progress(job_id, 45 + int(50 * fraction), prefix + message)
+
+    settings = dict(allow_guesses=options.get("allow_guesses") is True, diagnostics=diagnostic, progress=progress)
+    if requested == "groq":
+        label = "Groq"
+        if GROQ_KEY:
+            try:
+                result = extract_meeting(transcript, GROQ_MODEL, "api", groq_key=GROQ_KEY, **settings)
+            except GroqConnectionError:
+                GROQ_OFFLINE = True
+                fallback = "Connexion à Groq interrompue. Analyse reprise avec Qwen en local."
+            else:
+                GROQ_OFFLINE = False
+                options["model_used"] = "Groq"
+                return result
+        else:
+            fallback = "Clé Groq indisponible. Analyse reprise avec Qwen en local."
+    local = requested in ("groq", "qwen")
+    if local:
+        label = "Qwen (relais local)" if fallback else "Qwen"
+        progress(0, fallback or "Extraction locale")
+    try:
+        if local:
+            project, notes = extract_qwen(transcript, QWEN_MODEL, **settings)
+        else:
+            project, notes = extract(transcript, **settings)
+    except RuntimeError:
+        if not diagnostic.exists():
+            raise
+        partial = json.loads(diagnostic.read_text(encoding="utf-8"))
+        if local and partial.get("mode") == "llm_error":
+            raise RuntimeError(f"{fallback} Qwen indisponible. Vérifier Ollama et le modèle {QWEN_MODEL}, puis relancer.".strip()) from None
+        if "project" not in partial:
+            raise
+        project, notes = partial["project"], partial.get("notes", [])
+        notes.append("Analyse partielle : vérifier le brouillon et compléter les données manquantes.")
+    if local:
+        options["model_used"] = label
+    if fallback:
+        notes.insert(0, fallback)
+    return project, notes
+
+
 def process_one(engine=transcribe):
     with database() as db:
         db.execute("BEGIN IMMEDIATE")
@@ -329,6 +450,7 @@ def process_one(engine=transcribe):
     folder = DATA / job["id"]
     started = time.perf_counter()
     try:
+        options = json.loads(job["options"] or "{}")
         source = folder / ("source" + Path(job["name"]).suffix.lower())
         work = folder / "processing"
         work.mkdir(exist_ok=True)
@@ -336,21 +458,12 @@ def process_one(engine=transcribe):
         transcript = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else engine(job, source, work)
         (folder / "transcript.json").write_text(json.dumps(transcript, ensure_ascii=False, indent=2), encoding="utf-8")
         transcript["source_file"] = job["name"]
+        transcript["vocabulary"] = options.get("vocabulary", "")
         audio_seconds = time.perf_counter() - started
         with database() as db:
             db.execute("UPDATE jobs SET state='extraction',progress=45,progress_label='Extraction des données' WHERE id=?", (job["id"],))
         try:
-            project, notes = extract(transcript, allow_guesses=json.loads(job['options'] or '{}').get('allow_guesses') is True, diagnostics=folder / "extraction.json",
-                progress=lambda fraction, label: set_progress(job['id'], 45 + int(50 * fraction), label))
-        except RuntimeError:
-            diagnostic = folder / 'extraction.json'
-            if not diagnostic.exists():
-                raise
-            partial = json.loads(diagnostic.read_text(encoding='utf-8'))
-            if 'project' not in partial:
-                raise
-            project, notes = partial['project'], partial.get('notes', [])
-            notes.append('Analyse partielle : vérifier le brouillon et compléter les données manquantes.')
+            project, notes = extract_job(transcript, options, folder, job["id"])
         except ValueError as exc:
             project = {"version": 1, "nom": Path(job["name"]).stem, "etapes": []}
             notes = [str(exc), "Compléter les étapes à partir de la transcription."]
@@ -361,6 +474,9 @@ def process_one(engine=transcribe):
         diagnostic = folder / 'extraction.json'
         report = json.loads(diagnostic.read_text(encoding='utf-8')) if diagnostic.exists() else {}
         review = report.get('verification') or build_review(project, report.get('grounded', []), report.get('source_segments', transcript.get('segments', [])), notes)
+        previous = folder/"previous.json"
+        if previous.exists() and project.get("sortie"):
+            retain_edits(json.loads(previous.read_text(encoding="utf8")),project,review,notes)
         if report.get('mode') in {'llm_partial', 'llm_error'}:
             review['issues'].append({'id': 'analyse-partielle', 'target': {'scope': 'structure'},
                 'label': 'Analyse partielle : vérifier la couverture de la réunion', 'kind': 'structure', 'sources': [], 'status': 'pending'})
@@ -375,8 +491,8 @@ def process_one(engine=transcribe):
             flag = " [incertain]" if segment.get("overlap") or segment.get("uncertain") else ""
             lines.append(f"[{segment['start']:.1f} s] {speaker}{flag} · {segment['text']}")
         with database() as db:
-            db.execute("UPDATE jobs SET state='brouillon',progress=100,progress_label='Brouillon disponible',project=?,notes=?,transcript=?,verification=? WHERE id=?",
-                       (json.dumps(project), json.dumps(notes), "\n".join(lines), json.dumps(review), job["id"]))
+            db.execute("UPDATE jobs SET state='brouillon',progress=100,progress_label='Brouillon disponible',project=?,notes=?,transcript=?,verification=?,options=? WHERE id=?",
+                       (json.dumps(project), json.dumps(notes), "\n".join(lines), json.dumps(review), json.dumps(options), job["id"]))
     except Exception as exc:
         message = str(exc) if isinstance(exc, RuntimeError) else "Traitement interrompu. Vérifier l’installation audio et réessayer."
         with database() as db:
@@ -405,17 +521,39 @@ def check_project(p, approved):
         if not string(p.get(key)):
             raise Problem(400, "Champ texte invalide.")
     roles = {"fournisseur", "pilotage", "client"}
+    if "relais" in p:
+        if not string(p["relais"]):
+            raise Problem(400, "Service intermédiaire invalide.")
+        roles.add("relais")
     ids = set()
+    if not measure(p.get("takt_declare_s")):
+        raise Problem(400,"Takt annoncé invalide.")
     for step in p["etapes"]:
         if not isinstance(step, dict) or any(not string(step.get(k)) for k in ("id","nom","acteur")):
             raise Problem(400, "Étape invalide.")
         if not step["id"] or step["id"] in ids | roles:
             raise Problem(400, "Identifiants des étapes invalides.")
         ids.add(step["id"])
+        if not measure(step.get("capacite")) or step.get("type","") not in ("","operation","stockage"):
+            raise Problem(400,"Nature ou capacité invalide.")
+        if approved and step.get("capacite") is not None and measure(step.get("stock_avant")) and (step.get("stock_avant") or 0)>step["capacite"]:
+            raise Problem(400,"Le stock dépasse la capacité.")
         if any(not measure(step.get(k)) for k in ("cycle_s","va_s","attente_avant_min","stock_avant")):
             raise Problem(400, "Mesure invalide.")
         if approved and (not step["nom"].strip() or (step.get("va_s") is not None and step.get("cycle_s") is not None and step["va_s"] > step["cycle_s"])):
             raise Problem(400, "Vérifier le nom et les temps des étapes.")
+    if "liaisons" in p:
+        edges = p["liaisons"]
+        if not isinstance(edges,list) or (approved and len(ids)>1 and not edges):
+            raise Problem(400,"Parcours physique invalide.")
+        pairs=set()
+        for edge in edges:
+            if not isinstance(edge,dict) or not all(string(edge.get(k)) for k in ("de","vers","libelle")):
+                raise Problem(400,"Format de liaison invalide.")
+            a,b=edge["de"],edge["vers"]
+            if approved and (a==b or a not in ids or b not in ids or (a,b) in pairs):
+                raise Problem(400,"Liaison physique en double ou invalide.")
+            pairs.add((a,b))
     modes = {"Transfert","Poussé","Tiré","FIFO"}
     out = p.get("sortie")
     if not isinstance(out, dict) or not all(measure(out.get(k)) for k in ("stock", "attente_min")):
@@ -464,7 +602,8 @@ def route(e):
             return 303, [("Location","/")], b""
         raise Problem(401, "Veuillez vous connecter.")
     if path == "/api/me" and method == "GET":
-        return json_response({**dict(user), 'demo': os.environ.get('VSM_DEMO') == '1'})
+        return json_response({**dict(user), 'demo': os.environ.get('VSM_DEMO') == '1', 'groq': bool(GROQ_KEY),
+                              'groq_offline': GROQ_OFFLINE})
     if path == '/api/preferences':
         if method == 'GET':
             return json_response(preferences(user['id']))
@@ -492,11 +631,12 @@ def route(e):
         if method == "POST":
             return upload(e, user)
         with database() as db:
-            rows = db.execute("""SELECT id,name,title,quality,state,error,created,progress,progress_label FROM jobs
+            rows = db.execute("""SELECT id,name,title,quality,state,error,created,progress,progress_label,
+                json_extract(options,'$.model_used') AS model_used FROM jobs
                 WHERE ?='admin' OR (owner=? AND ?='analyste') OR state='valide' ORDER BY created DESC,rowid DESC""",
                 (user["role"], user["id"], user["role"])).fetchall()
         return json_response([dict(row) for row in rows])
-    match = re.fullmatch(r"/(carte|api/jobs)/([a-f0-9]{32})(/retry|/audio)?", path)
+    match = re.fullmatch(r"/(carte|api/jobs)/([a-f0-9]{32})(/retry|/audio|/transcript)?", path)
     if not match:
         raise Problem(404, "Page introuvable.")
     job = visible_job(user, match[2])
@@ -513,6 +653,17 @@ def route(e):
         return file_response("carte.html")
     if match[1] != "api/jobs":
         raise Problem(404, "Carte indisponible.")
+    if match[3] == "/transcript":
+        if not editable:
+            raise Problem(403,"Accès réservé à la révision.")
+        if method=="POST":
+            return corrected_copy(job,body(e))
+        original=DATA/job["id"]/"transcript.json"
+        if method!="GET" or not original.exists():
+            raise Problem(404,"Transcription indisponible.")
+        source=json.loads(original.read_text(encoding="utf8"))
+        rows=source.get("speaker_segments") or source.get("segments",[])
+        return json_response([{k:r.get(k) for k in ("start","speaker","text")} for r in rows])
     if match[3] == '/audio':
         if method != 'GET' or not editable:
             raise Problem(403, 'Écoute réservée aux personnes qui vérifient le brouillon.')
@@ -536,6 +687,7 @@ def route(e):
         return 200, headers, content
     if method == "GET" and not match[3]:
         return json_response({"state":job["state"], "editable":editable, "revision":job["revision"],
+            "corrections": recent_corrections(job["id"]) if editable and job["revision"] else [],
             'progress': job['progress'], 'progress_label': job['progress_label'],
             "project":json.loads(job["project"]) if job["project"] else None,
             "transcript":job["transcript"] if editable else "", "notes":json.loads(job["notes"]) if editable else [],
@@ -565,7 +717,12 @@ def route(e):
             (json.dumps(data["project"]), "valide" if approved else "brouillon", json.dumps(review), data['project']['nom'][:160], job["id"], data["revision"]))
         if result.rowcount != 1:
             raise Problem(409, "Une autre version a été enregistrée. Exporte ton JSON puis recharge la page.")
-    return json_response({"revision":data["revision"]+1, 'verification': review})
+        delta=changes(json.loads(job["project"]),data["project"])
+        if delta:
+            db.execute("INSERT INTO corrections VALUES(?,?,?,?,?)",
+                       (job["id"],data["revision"]+1,int(time.time()),user["id"],json.dumps(delta)))
+    return json_response({"revision":data["revision"]+1, 'verification': review,
+                          "corrections":recent_corrections(job["id"])})
 
 
 def application(environ, start):
@@ -582,6 +739,36 @@ def application(environ, start):
                     ("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")])
     start(f"{status} {HTTPStatus(status).phrase}", headers)
     return [content]
+
+
+def connect_groq():
+    global GROQ_OFFLINE
+    GROQ_OFFLINE = False
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key:
+        try:
+            with socket.create_connection(("api.groq.com", 443), timeout=4):
+                pass
+        except OSError:
+            GROQ_OFFLINE = True
+            print("Groq hors ligne. Qwen sélectionné par défaut.", flush=True)
+            return None
+        if not sys.stdin.isatty():
+            return None
+        key = getpass.getpass("Clé Groq (saisie masquée, Entrée sans clé pour Qwen) : ").strip()
+        if not key:
+            return None
+    key = clean_groq_key(key)
+    print("Vérification de Groq avec une phrase fictive…", flush=True)
+    try:
+        request_meeting([{"text": "Au montage, le temps de cycle est de 30 secondes."}],
+                        GROQ_MODEL, "api", groq_key=key)
+    except GroqConnectionError:
+        GROQ_OFFLINE = True
+        print("Groq hors ligne. Qwen sélectionné par défaut.", flush=True)
+    else:
+        print("Groq connecté. Choisir Groq ou Qwen dans Nouvelle analyse.", flush=True)
+    return key
 
 
 def create_demo(login):
@@ -606,9 +793,11 @@ def create_demo(login):
 
 
 def main():
+    global GROQ_KEY
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["init-admin", "demo", "run"])
     parser.add_argument("--login", default="admin")
+    parser.add_argument("--groq", action="store_true", help="Analyser les nouvelles transcriptions avec Groq")
     args = parser.parse_args()
     initialize()
     if args.command == "init-admin":
@@ -630,6 +819,13 @@ def main():
         return
     address = urlsplit(ORIGIN)
     with make_server("127.0.0.1", address.port or 8000, application) as server:
+        if args.groq or os.environ.get("GROQ_API_KEY", "").strip():
+            try:
+                GROQ_KEY = connect_groq()
+            except (EOFError, KeyboardInterrupt):
+                parser.exit(1, "Démarrage annulé.\n")
+            except RuntimeError as exc:
+                print(f"{exc}\nDémarrage avec Qwen uniquement.", flush=True)
         with database() as db:
             db.execute("UPDATE jobs SET state='attente',progress=5,progress_label='Reprise en attente' WHERE state IN ('transcription','extraction')")
         threading.Thread(target=worker, daemon=True).start()

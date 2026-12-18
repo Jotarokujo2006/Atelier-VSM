@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "nom": "Supports métalliques - simulation",
+  "fournisseur": "Métal Industrie",
+  "client": "Atlas Équipement",
+  "pilotage": "ordonnancement",
+  "demande_par_jour": null,
+  "minutes_disponibles_par_jour": null,
+  "etapes": [
+    {
+      "id": "etape-1",
+      "nom": "découpe",
+      "acteur": "",
+      "cycle_s": 38,
+      "va_s": 31,
+      "stock_avant": 25,
+      "attente_avant_min": 10.0,
+      "transfert": "Transfert"
+    },
+    {
+      "id": "etape-2",
+      "nom": "soudage",
+      "acteur": "Youssef",
+      "cycle_s": 74.0,
+      "va_s": 56,
+      "stock_avant": 30,
+      "attente_avant_min": 1.2333333333333334,
+      "transfert": "Transfert"
+    },
+    {
+      "id": "etape-3",
+      "nom": "contrôle qualité",
+      "acteur": "",
+      "cycle_s": 46,
+      "va_s": 34,
+      "stock_avant": null,
+      "attente_avant_min": null,
+      "transfert": "Transfert"
+    },
+    {
+      "id": "etape-4",
+      "nom": "emballage",
+      "acteur": "Amine",
+      "cycle_s": null,
+      "va_s": null,
+      "stock_avant": null,
+      "attente_avant_min": null,
+      "transfert": "Transfert"
+    }
+  ],
+  "sortie": {
+    "stock": null,
+    "attente_min": 25.0,
+    "transfert": "Transfert"
+  },
+  "flux_information": [
+    {
+      "de": "client",
+      "vers": "pilotage",
+      "libelle": "Le client envoie ses commandes chaque matin au service d'ordonnancement."
+    }
+  ]
+}

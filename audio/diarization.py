@@ -208,8 +208,18 @@ def decode_audio(audio):
     chunks = []
     resampler = av.AudioResampler(format="fltp", layout="mono", rate=16000)
     with av.open(str(audio)) as container:
-        for frame in container.decode(audio=0):
-            chunks.extend(f.to_ndarray().reshape(-1) for f in resampler.resample(frame))
+        damaged = 0
+        for packet in container.demux(audio=0):
+            try:
+                frames = packet.decode()
+            except av.error.InvalidDataError:
+                damaged += 1
+                if damaged > 3 or not chunks:
+                    raise
+                print("Paquet audio illisible ignoré, vérifier l'enregistrement.", flush=True)
+                continue
+            for frame in frames:
+                chunks.extend(f.to_ndarray().reshape(-1) for f in resampler.resample(frame))
         chunks.extend(f.to_ndarray().reshape(-1) for f in resampler.resample(None))
     if not chunks:
         raise ValueError("No audio samples decoded.")

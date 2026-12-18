@@ -41,7 +41,13 @@
     </section>
     <section class="analysis-docs" aria-label="Analyse de la réunion">
     <details id="analysis-summary" hidden class="evidence"><summary>Résumé de l’analyse</summary><p id="analysis-summary-text"></p></details>
-    <details id="evidence" hidden class="evidence"><summary>Transcription horodatée</summary><pre id="transcript"></pre><details><summary>Notes de traitement</summary><ul id="extraction-notes"></ul></details></details>
+    <details id="evidence" hidden class="evidence"><summary>Transcription horodatée</summary>
+      <div class="revision-actions"><button type="button" class="bordered" id="edit-text">Modifier la transcription</button>
+      <button type="button" class="primary" id="extract-text" hidden>Créer un nouveau brouillon</button>
+      <button type="button" class="bordered" id="cancel-text" hidden>Annuler</button></div>
+      <p id="text-state" role="status" hidden></p><div id="text-lines" hidden></div>
+      <pre id="transcript"></pre><details><summary>Notes de traitement</summary><ul id="extraction-notes"></ul></details></details>
+    <details class="evidence" id="lean"><summary>Analyse Lean</summary><div id="lean-results"></div></details>
     </section>
     <div id="issues" class="issues" role="alert" hidden></div>
     <section class="dashboard-stats" aria-label="Indicateurs Lean" id="stats"></section>
@@ -62,7 +68,7 @@
       </div>
       <div id="data-panel" hidden>
         <nav id="editor-tabs" aria-label="Données à modifier">
-          <button data-tab="etapes">Étapes</button><button data-tab="projet">Projet et sortie</button><button data-tab="flux">Flux d’information</button>
+          <button data-tab="etapes">Étapes</button><button data-tab="projet">Projet et sortie</button><button data-tab="flux">Flux d’information</button><button data-tab="liaisons">Flux de matière</button>
         </nav>
         <div id="editor"></div>
       </div>

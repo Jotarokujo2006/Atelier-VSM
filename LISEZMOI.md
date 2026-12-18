@@ -1,10 +1,10 @@
 # Format des données VSM
 
-L’éditeur affiche une cartographie de l’état actuel. Le [README](README.md) décrit le démarrage du portail et le cas fictif de soutenance.
+L'éditeur affiche une cartographie de l'état actuel. Consulter le [README](README.md) pour démarrer le portail ou ouvrir le cas fictif de soutenance. Les exemples JSON et CSV ci-dessous décrivent le contrat de données de l'éditeur.
 
 ## Contrat avec le module d’extraction
 
-Le format complet est illustré dans `exemple-pompes.json`. Le module amont peut transmettre directement ce JSON en UTF-8. Pour un parcours séquentiel, l’ordre du tableau `etapes` définit le flux physique. Un parcours avec des branches ou des retours peut définir ses arcs dans `liaisons`. Les liens d’information peuvent relier librement deux acteurs ou étapes distincts.
+Le format complet est illustré dans `exemple-pompes.json`. Le module amont peut transmettre directement ce JSON en UTF-8. L’ordre du tableau `etapes` définit l’ordre du flux physique. Cette version représente un parcours séquentiel d’une famille de produits. Les liens d’information peuvent relier librement deux acteurs ou étapes distincts.
 
 | Champ du projet | Contenu |
 | --- | --- |

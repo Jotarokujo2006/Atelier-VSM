@@ -43,6 +43,30 @@ class NumbersTest(unittest.TestCase):
 
 
 class StructuredTest(unittest.TestCase):
+    def test_waiting_time_is_distinct_from_correction_and_dispatch(self):
+        lines = ["Le processus comprend deux étapes dans l'ordre suivant, la découpe et le montage.",
+                 "La découpe est assurée par Nora avec un cycle de 30 secondes.",
+                 "Entre la découpe et le montage, les pièces attendent 12 minutes.",
+                 "Le transfert suit le principe FIFO.",
+                 "Pour le montage c'est Omar qui s'en occupe.",
+                 "Attends je corrige, le temps de cycle du montage est de 42 secondes.",
+                 "Elles attendent 15 minutes avant leur expédition."]
+        order = fact("ordre", "", lines[0], step="", unit="", etapes=["découpe", "montage"])
+        project, _, grounded = build_project({"segments": [{"text": s} for s in lines]}, [order])
+        first, second = project["etapes"]
+        self.assertEqual([first["acteur"], second["acteur"]], ["Nora", "Omar"])
+        self.assertEqual(second["cycle_s"], 42)
+        self.assertEqual(second["attente_avant_min"], 12)
+        self.assertEqual(second["transfert"], "FIFO")
+        self.assertEqual(project["sortie"]["attente_min"], 15)
+        self.assertTrue(any(f["champ"] == "transfert" and f["sources"] == [3,4] for f in grounded))
+
+    def test_explicit_absence_of_inventory_and_wait(self):
+        text = "Les pièces arrivent au montage sans stock intermédiaire et sans attente."
+        p, _, _ = build(text, fact("ordre", "", text, step="", unit="", etapes=["Montage"]))
+        self.assertEqual(p["etapes"][0]["stock_avant"], 0)
+        self.assertEqual(p["etapes"][0]["attente_avant_min"], 0)
+
     def test_demand_article_does_not_create_a_conflicting_quantity(self):
         text = "Le parcours normal est préparation puis montage. On a une demande de 160 pièces par jour."
         p, _, _ = build(text, fact('demande_par_jour', 160, 'On a une demande de 160 pièces par jour.', step='', unit='pièces par jour'))

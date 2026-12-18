@@ -91,7 +91,7 @@ if (document.querySelector('#workspace')) {
     if(!rows.length) root.append(el('div',jobs.length?'Aucune cartographie ne correspond à ces filtres.':'Aucune cartographie.','empty-projects'));
     for(const job of rows) {
       const row=el('div','','project-row'), info=el('div','','project-file'), icon=el('span','▤','file-icon'), text=el('div');
-      text.append(el('strong',job.title || job.name.replace(/\.[^.]+$/,'')),el('small',labels[job.quality]+' · '+job.name));info.append(icon,text);
+      text.append(el('strong',job.title || job.name.replace(/\.[^.]+$/,'')),el('small',[labels[job.quality],job.model_used,job.name].filter(Boolean).join(' · ')));info.append(icon,text);
       const date=el('span',new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(job.created*1000)),'project-date');
       const badge=el('span',labels[job.state],'job-badge '+job.state);row.append(info,date,badge);
       if(['valide','brouillon'].includes(job.state)) { const a=el('a',job.state==='brouillon'?'Vérifier ↗':'Ouvrir ↗','project-open'); a.href='/carte/'+job.id;row.append(a); }
@@ -109,7 +109,7 @@ if (document.querySelector('#workspace')) {
     if(pending) { const current=jobs.find(j=>j.id===pending); if(current) renderProgress(current); }
   }
   function renderProgress(job) {
-    get('upload-progress').hidden=false;get('progress-label').textContent=job.progress_label||labels[job.state];
+    get('upload-progress').hidden=false;get('progress-label').textContent=[job.progress_label||labels[job.state],job.model_used].filter(Boolean).join(' · ');
     const percent=['brouillon','valide'].includes(job.state)?100:Math.max(0,Math.min(99,job.progress??5));
     get('analysis-progress').value=percent;get('analysis-progress').textContent=percent+' %';get('progress-percent').textContent=percent+' %';
     get('progress-open').hidden=!['brouillon','valide'].includes(job.state);get('progress-open').href='/carte/'+job.id;
@@ -133,10 +133,32 @@ if (document.querySelector('#workspace')) {
     get('summary-vocabulary').textContent=prefs.vocabulary.trim()?'Configuré ('+prefs.vocabulary.length+' caractères)':'Non configuré';
   }
   async function loadTeam() { const team=await Api.request('/api/users');get('team-list').replaceChildren(...team.map(u=>{const row=el('div','','team-row');row.append(el('strong',u.login),el('small',labels[u.role]));return row;})); }
+  const engine=get('extraction-engine');
+  function showEngine() {
+    if(!connected)return;
+    const offline=navigator.onLine===false;
+    engine.querySelector('[value="groq"]').disabled=!user.groq || offline;
+    if(!user.groq || offline)engine.value='qwen';
+    const remote=engine.value==='groq';
+    document.querySelector('.local-label').lastChild.textContent=remote?'Groq en ligne':'Qwen local';
+    get('engine-hint').textContent=remote
+      ? 'Seul le texte est envoyé à Groq. En cas de coupure, Qwen reprend l’analyse sur ce PC.'
+      : offline || (user.groq_offline && !user.groq)
+        ? 'Groq hors ligne. Qwen analyse la transcription sur ce PC.'
+        : user.groq
+          ? 'L’audio et la transcription restent sur ce PC.'
+          : 'Traitement local. Pour activer Groq, ouvrir lancer-vsm-groq.cmd avec une clé API.';
+    get('upload').querySelector('button').textContent=remote?'Lancer l’analyse avec Groq →':'Lancer l’analyse avec Qwen →';
+  }
+  engine.addEventListener('change',showEngine);
+  window.addEventListener('offline',showEngine);
+  window.addEventListener('online',showEngine);
   async function open(account) {
     user=account;connected=true;get('login-pane').hidden=get('register-pane').hidden=true;
     for(const id of ['sidebar','topbar','portal-footer'])get(id).hidden=false;
     get('demo-banner').hidden=!user.demo;get('identity').textContent=user.login;
+    engine.value=user.groq && !user.groq_offline?'groq':'qwen';
+    showEngine();
     get('account-name').textContent=get('profile-login').textContent=user.login;get('account-role').textContent=get('profile-role').textContent=labels[user.role];get('account-avatar').textContent=user.login[0].toUpperCase();
     get('new-nav').hidden=user.role==='lecteur';get('account-pane').hidden=get('admin-settings-link').hidden=user.role!=='admin';
     const section = location.hash.slice(1);
@@ -166,9 +188,11 @@ if (document.querySelector('#workspace')) {
     const file=data.get('file');if(!file.size||file.size>200*1024*1024)throw Error('Fichier limité à 200 Mo.');
     get('upload-progress').hidden=false;get('upload-progress').classList.remove('progress-failed');get('analysis-progress').value=0;get('progress-percent').textContent='0 %';get('progress-open').hidden=true;get('progress-label').textContent='Envoi du fichier';get('progress-detail').textContent='';
     const query=new URLSearchParams({name:file.name,title:data.get('title'),quality:data.get('quality'),speakers:data.get('speakers'),allow_guesses:data.has('allow_guesses')?'1':'0'});
+    query.set('engine',data.get('engine')==='groq' && navigator.onLine!==false?'groq':'qwen');
     try{
       const job=await sendAudio('/api/jobs?'+query,file);pending=job.id;
-      get('upload').reset();fillPreferences();notice('Fichier reçu.');await list();
+      const selection=engine.value;
+      get('upload').reset();engine.value=selection;showEngine();fillPreferences();notice('Fichier reçu.');await list();
     }catch(error){get('progress-label').textContent='Envoi interrompu';get('upload-progress').classList.add('progress-failed');throw error;}
   });
   handle('preferences',async data=>{const value={quality:data.get('quality'),speakers:data.get('speakers'),vocabulary:data.get('vocabulary').trim(),repair_gaps:data.has('repair_gaps')};prefs=await Api.post('/api/preferences',value);fillPreferences();get('preferences-status').textContent='Préférences enregistrées.';});
