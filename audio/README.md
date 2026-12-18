@@ -23,7 +23,7 @@ The text is never automatically rewritten to guess industrial quantities.
 
 On six additional real French meetings not used to tune the final configuration,
 WER improved from 34.77% to 31.71%, DER from 29.15% to 24.39%, and cpWER
-from 51.00% to 40.57%.
+from 51.00% to 40.57%. See `benchmark/RESULTS.md` for limitations.
 
 ## Integration contract
 
@@ -36,6 +36,12 @@ when extracting quantities. Top-level `text` is the unlabelled transcription.
 New exports include `source_sha256` to detect accidental reuse of a different
 audio file with the same filename. Older JSON without this field remains readable.
 
+Run lightweight checks without downloading models:
+
+```bash
+python -m unittest discover -s audio/tests -v
+```
+
 ## Speaker assignment and experiments
 
 The number of speakers is estimated automatically unless `--num-speakers N`
@@ -46,7 +52,7 @@ The default guarded `--adaptive-diarization` selects a configuration based on th
 speaker count and predicted speech overlap. It reuses acoustic features rather
 than running the neural model twice. A guard rejects unusually large changes
 in the detected count. `--no-adaptive-diarization` selects the
-original configuration.
+original configuration. See `benchmark/RESULTS.md` for measured performance.
 Tiny timestamp gaps (up to 0.1 s) can be attributed to a uniquely nearby speaker;
 such words still receive an uncertainty flag. Set `--speaker-gap 0` to disable.
 
@@ -94,6 +100,8 @@ Community-1 model without needing to access the model hub.
 - `word_alignment.py`: optional French word timestamp alignment.
 - `gpu_runtime.py`: local model lookup, word confidence and GPU/CPU fallback.
 - `speech_recovery.py`: detection and targeted recovery of speech missing from ASR.
+- `benchmark/`: optional evaluation tools, independent of normal transcription.
+  See [benchmark/README.md](benchmark/README.md) if included in the repository.
 
 Do not commit recordings, model weights, environments, tokens, or private data.
 
