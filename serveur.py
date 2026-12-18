@@ -32,8 +32,7 @@ from progression import follow_audio_log
 from revisions_vsm import changes, retain_edits
 
 ROOT = Path(__file__).resolve().parent
-JURY_MODE = os.environ.get("VSM_JURY") == "1"
-DATA = (ROOT / "instance" / "jury").resolve() if JURY_MODE else Path(os.environ.get("VSM_DATA", ROOT / "instance")).resolve()
+DATA = Path(os.environ.get("VSM_DATA", ROOT / "instance")).resolve()
 ORIGIN = os.environ.get("VSM_ORIGIN", "http://127.0.0.1:8000").rstrip("/")
 ROLES = {"admin", "analyste", "lecteur"}
 QUALITIES = {"rapide": ("small", 1), "equilibree": ("medium", 3), "precision": ("large-v3", 5)}
@@ -793,16 +792,18 @@ def create_demo(login):
     return job_id
 
 
-def initialize_jury():
+def initialize_default_admin():
+    with database() as db:
+        if db.execute("SELECT 1 FROM users LIMIT 1").fetchone() is not None:
+            return
     salt = secrets.token_bytes(16)
     digest = hash_password("00000000", salt)
     with database() as db:
         db.execute(
-            "INSERT INTO users(login, role, salt, digest) VALUES ('admin', 'admin', ?, ?) "
-            "ON CONFLICT(login) DO NOTHING",
+            "INSERT INTO users(login, role, salt, digest) "
+            "SELECT 'admin', 'admin', ?, ? WHERE NOT EXISTS (SELECT 1 FROM users)",
             (salt, digest),
         )
-    create_demo("admin")
 
 
 def main():
@@ -832,8 +833,7 @@ def main():
         return
     address = urlsplit(ORIGIN)
     with make_server("127.0.0.1", address.port or 8000, application) as server:
-        if JURY_MODE:
-            initialize_jury()
+        initialize_default_admin()
         if args.groq or os.environ.get("GROQ_API_KEY", "").strip():
             try:
                 GROQ_KEY = connect_groq()
