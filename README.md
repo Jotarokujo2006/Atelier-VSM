@@ -15,30 +15,28 @@ Avoir [Git](https://git-scm.com/downloads/win), [Python 3.12](https://www.python
 git clone --branch main https://github.com/Jotarokujo2006/Atelier-VSM.git
 cd Atelier-VSM
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe serveur.py init-admin --login jury
 ```
-
-Choisir un mot de passe d’au moins 12 caractères à l’invite. Pour les lancements suivants, utiliser le même compte.
 
 ## 2. Essayer le portail et l’éditeur
 
 ```powershell
-.\.venv\Scripts\python.exe serveur.py demo --login jury
+$env:VSM_JURY = '1'
 .\.venv\Scripts\python.exe serveur.py run
 ```
 
-1. Ouvrir [Atelier VSM](http://127.0.0.1:8000) et se connecter avec le compte `jury`.
+1. Ouvrir [Atelier VSM](http://127.0.0.1:8000) et se connecter avec **`admin` / `00000000`**.
 2. Dans **Cartographies**, ouvrir **Démonstration — Assemblage de pompes**.
 3. Vérifier le takt de **315 s/unité** et le temps de traversée de **97 min 30 s**. Modifier une mesure pour observer le recalcul.
 4. Examiner les points à vérifier. Laisser explicitement **non renseignées** les données inconnues, valider la carte, puis l’exporter en SVG ou JSON. L’impression du navigateur permet aussi un export PDF.
 
-Ce scénario utilise une carte fictive préchargée. Il est possible de le tester sans installer les modèles audio ni fournir de clé API.
+Au premier lancement, le mode jury crée le compte et la carte fictive dans `instance/jury/`. Il fonctionne sans modèles audio ni clé API. Pour une installation hors démonstration, lancer `serveur.py init-admin` sans `VSM_JURY` et choisir son propre mot de passe.
 
 ## 3. Rejouer la démonstration avec un audio
 
 Arrêter d’abord le portail avec **Ctrl+C** s’il est ouvert. Dans un PowerShell ouvert à la racine du dépôt, installer les dépendances audio :
 
 ```powershell
+$env:VSM_JURY = '1'
 .\.venv\Scripts\python.exe -m pip install -r audio/requirements.txt
 ```
 
@@ -61,6 +59,7 @@ $env:HF_TOKEN = [System.Net.NetworkCredential]::new(
 Installer [Ollama](https://ollama.com/download/windows), puis ouvrir un nouveau PowerShell si l’installation vient de modifier le PATH. Réexporter le jeton Hugging Face dans ce terminal au besoin.
 
 ```powershell
+$env:VSM_JURY = '1'
 ollama pull qwen3:4b-instruct
 .\lancer-vsm.cmd
 ```
