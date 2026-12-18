@@ -796,14 +796,12 @@ def initialize_default_admin():
     with database() as db:
         if db.execute("SELECT 1 FROM users LIMIT 1").fetchone() is not None:
             return
-    salt = secrets.token_bytes(16)
-    digest = hash_password("00000000", salt)
-    with database() as db:
-        db.execute(
-            "INSERT INTO users(login, role, salt, digest) "
-            "SELECT 'admin', 'admin', ?, ? WHERE NOT EXISTS (SELECT 1 FROM users)",
-            (salt, digest),
-        )
+    if not sys.stdin.isatty():
+        raise RuntimeError("Créer le premier compte avec serveur.py init-admin.")
+    password = getpass.getpass("Mot de passe administrateur (12 caractères minimum) : ")
+    if password != getpass.getpass("Confirmer : "):
+        raise RuntimeError("Les mots de passe diffèrent.")
+    create_user("admin", password, "admin")
 
 
 def main():
@@ -833,7 +831,10 @@ def main():
         return
     address = urlsplit(ORIGIN)
     with make_server("127.0.0.1", address.port or 8000, application) as server:
-        initialize_default_admin()
+        try:
+            initialize_default_admin()
+        except (Problem, RuntimeError, EOFError, KeyboardInterrupt) as exc:
+            parser.exit(1, f"Initialisation annulée. {exc}\n")
         if args.groq or os.environ.get("GROQ_API_KEY", "").strip():
             try:
                 GROQ_KEY = connect_groq()

@@ -25,7 +25,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe serveur.py run
 ```
 
-Sur une installation neuve, le lancement normal crée le compte **`admin` / `00000000`**. Si un compte existe déjà, se connecter avec ses identifiants habituels.
+Sur une installation neuve, le lancement normal demande de choisir un mot de passe administrateur (12 caractères minimum) dans une invite masquée. Si un compte existe déjà, se connecter avec ses identifiants habituels. Si vous avez utilisé un ancien mot de passe de démonstration, changez-le immédiatement.
 
 1. Ouvrir [Atelier VSM](http://127.0.0.1:8000). Pour charger l’exemple fictif, ouvrir un second PowerShell dans le dossier du projet et lancer `.\.venv\Scripts\python.exe serveur.py demo --login admin`. Si le compte porte un autre nom, remplacer `admin` par son identifiant.
 2. Dans **Cartographies**, ouvrir **Démonstration — Assemblage de pompes**.
@@ -102,4 +102,4 @@ Enregistrer et importer ces quatre répliques. Une personne peut lire toutes les
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Avec Groq, seule la transcription est envoyée à l’API pour l’extraction. Avec Qwen, le texte reste sur le poste. Les comptes, enregistrements et brouillons sont stockés localement dans `instance/`. Chaque personne utilise ses propres clés API.
+Avec Groq, seule la transcription est envoyée à l’API pour l’extraction. Avec Qwen, le texte reste sur le poste. Les comptes, enregistrements et brouillons sont stockés localement dans `instance/`. Chaque personne utilise ses propres clés API, saisies dans une invite masquée ou stockées dans les variables d’environnement `GROQ_API_KEY`, `HF_TOKEN` ou `VSM_API_KEY`. Ne jamais les écrire dans le code, les scripts de lancement ou les fichiers suivis par Git.
